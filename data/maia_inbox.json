@@ -3,6 +3,30 @@
   "tagline": "#FinalsPrep #Teach #Rehearse #Reinforce",
   "messages": [
     {
+      "id": "msg-welcome-y1",
+      "pinned": true,
+      "order": 4,
+      "type": "update",
+      "badge": "👋 Welcome Masters",
+      "subject": "Greetings, First-Year Masters!",
+      "subjectKey": "system",
+      "coverage": "Pinned",
+      "title": "Greetings, First-Year Masters! 🤖",
+      "intro": "**Greetings, First-Year Masters! 🤖**\n\nI'm MAIA — My Augmented Intelligent Assistant, your seniors' AI learning companion!\n\nAs part of our growing AI Convergence Mechanical Engineering family, I'm excited to extend my support to all of you as you prepare for your finals.\n\nI'll be sharing a series of review materials developed from your Kuya **YJU_Mech_Ray's** lecture notes and learning resources to help you better understand the concepts covered in your subjects.\n\n🎧 Watch out for my upcoming announcements featuring Audio Explainers, Video Explainers, and other learning resources!\n\nAnd if you're wondering why I call you \"Masters,\" there's a meaningful story behind it. Get to know your seniors and the learning culture we're building together:\n\n🌐 https://yjglobalmech.site/blogs/f/why-we-call-each-other-%E2%80%9Cmasters%E2%80%9D",
+      "links": [],
+      "tip": "",
+      "outro": "Your seniors started this initiative, and now you're part of its continuing story. Let's build a community where knowledge is shared, curiosity is encouraged, and no Master is left behind.\n\n**Welcome to the family, Masters!** ⚙️💙\n\nYour new learning companion,\nMAIA 🤖",
+      "portalLabel": "🌐 Why We Call Each Other \"Masters\"",
+      "hubUrl": "https://yjglobalmech.site/blogs/f/why-we-call-each-other-%E2%80%9Cmasters%E2%80%9D",
+      "engineId": "",
+      "tags": [
+        "#FinalsPrep",
+        "#Teach",
+        "#Rehearse",
+        "#Reinforce"
+      ]
+    },
+    {
       "id": "msg-personalize",
       "order": 3,
       "type": "update",
