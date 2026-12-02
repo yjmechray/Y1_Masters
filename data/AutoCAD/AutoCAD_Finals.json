@@ -1,0 +1,1010 @@
+{
+"AutoCAD Finals": {
+"Week 9: CAD Basics & Core Modifiers": {
+"Lesson 1: General CAD Features": [
+{
+"qE": "Which statement accurately describes the 'Zoom' function in AutoCAD?",
+"qK": "CAD의 용어 중 'Zoom' 기능에 대한 설명으로 옳은 것은?",
+"o": [
+"It enlarges or reduces the actual physical size of the object without dimensions",
+"It only enlarges or reduces the screen display magnification without changing the object's actual size",
+"It permanently rescales both the object and its dimensions",
+"It crops out unused portions of the drawing file"
+],
+"a": 1,
+"eE": "ZOOM only changes how closely you view the drawing on screen. It never alters the object's real geometric size (that is what SCALE does).",
+"eK": "Zoom 기능은 화면상에서 원하는 부분을 확대·축소하여 보기만 할 뿐, 대상물의 실제 크기나 치수는 변경하지 않습니다.",
+"memoryHook": "Zoom = Magnifying Glass (view only). Scale = Shrink Ray (actual size)."
+},
+{
+"qE": "What is the most fundamental role of CAD software?",
+"qK": "CAD 소프트웨어의 가장 기본적인 역할은 무엇입니까?",
+"o": [
+"Controlling CNC machining feed rates",
+"Managing factory inventory and supply chains",
+"Defining geometric shapes (기하 형상의 정의)",
+"Generating raw material cost invoices"
+],
+"a": 2,
+"eE": "The most basic role of CAD software is creating and defining precise digital geometric shapes.",
+"eK": "CAD 소프트웨어의 가장 기본적인 역할은 2D/3D 기하 형상을 정확하게 정의하는 것입니다.",
+"memoryHook": "CAD's core job #1: Define Geometry first, everything else builds on it."
+},
+{
+"qE": "True or False: Manufacturing process control (제조공정 제어) is NOT performed inside CAD software.",
+"qK": "CAD 소프트웨어에서 제조공정 제어는 되지 않는다.",
+"o": [
+"True — Manufacturing process control is handled by CAM, not CAD",
+"False — AutoCAD directly runs CNC spindles and factory robots",
+"False — CAD controls all manufacturing schedules automatically",
+"True — Only 3D printers can run CAD files"
+],
+"a": 0,
+"eE": "CAD is strictly for drafting and design. Controlling manufacturing processes and toolpaths is the role of CAM (Computer-Aided Manufacturing) software.",
+"eK": "맞습니다(O). 제조공정 제어 및 가공 경로 생성은 CAD가 아닌 CAM(Computer-Aided Manufacturing) 소프트웨어의 영역입니다.",
+"memoryHook": "CAD = Design on screen. CAM = Manufacturing on the machine."
+},
+{
+"qE": "In CAD software, what is the UI element that groups commands turned into icons by category for convenient access?",
+"qK": "CAD 소프트웨어에서 명령어를 아이콘으로 만들어 아이템 별로 묶어 명령을 편리하게 이용할 수 있도록 한 것을 무엇이라 합니까?",
+"o": [
+"Command Prompt (명령행)",
+"Status Bar (상태 막대)",
+"Layer Manager (도면층 관리자)",
+"Toolbar (툴바)"
+],
+"a": 3,
+"eE": "A Toolbar organizes related command icons into logical groups so users can invoke commands quickly with a click.",
+"eK": "명령어를 아이콘 형태로 만들어 기능별·아이템별로 묶어 편리하게 사용하는 UI 요소를 툴바(Toolbar)라고 합니다.",
+"memoryHook": "Icons grouped like tools on a pegboard = Toolbar."
+}
+],
+"Lesson 2: Line Properties & Editing": [
+{
+"qE": "Which trio represents the general properties of a line in a CAD system?",
+"qK": "CAD 시스템에서 일반적인 선의 속성으로 올바르게 짝지어진 것은?",
+"o": [
+"Line length, coordinate origin, and hatch angle",
+"Lineweight, line color, and linetype (선의 굵기, 색상, 종류)",
+"Line layer, text height, and plot scale",
+"Line opacity, 3D thickness, and material density"
+],
+"a": 1,
+"eE": "In CAD systems, the three standard line properties are Lineweight (굵기), Line Color (색상), and Linetype (종류).",
+"eK": "CAD에서 선의 대표적인 일반 속성은 선의 굵기, 선의 색상, 선의 종류 세 가지입니다.",
+"memoryHook": "Line Properties = W-C-T (Weight, Color, Type)."
+},
+{
+"qE": "Which command relocates an object by a specified displacement entered via two points or numerical values?",
+"qK": "객체를 이동시키는 명령어로 두 점 또는 숫자를 입력해서 그 변위만큼 물체를 이동시키는 명령어는?",
+"o": [
+"Offset (O)",
+"Stretch (S)",
+"Move (M)",
+"Copy (CO)"
+],
+"a": 2,
+"eE": "The MOVE (M) command shifts selected objects from a base point to a second point or by an entered numerical displacement.",
+"eK": "Move 명령은 기준점과 목표점(두 점) 또는 수치 변위를 입력해 객체를 이동시킵니다.",
+"memoryHook": "M = Move by vector (two points or displacement distance)."
+},
+{
+"qE": "Which command is most appropriate for creating concentric circles spaced at regular intervals, like an archery target?",
+"qK": "양궁 과녁과 같이 일정 간격을 가진 여러 개의 동심원으로 구성되는 형상을 만들 때 가장 적절한 명령어는?",
+"o": [
+"Offset (O)",
+"Array (AR)",
+"Mirror (MI)",
+"Scale (SC)"
+],
+"a": 0,
+"eE": "OFFSET (O) creates parallel copies of lines, arcs, or concentric circles at an exact specified interval.",
+"eK": "Offset(간격띄우기) 명령은 양궁 과녁 같은 일정 간격의 동심원이나 평행선을 작성할 때 가장 적합합니다.",
+"memoryHook": "Archery target rings = Think OFFSET (O)!"
+},
+{
+"qE": "Which command uses a reference boundary to divide an object into two or more segments and cut away the unnecessary portion?",
+"qK": "기준을 가지고 2부분 또는 여러 부분으로 나눠 필요 없는 부분을 잘라내는 명령어는?",
+"o": [
+"Erase (E)",
+"Explode (X)",
+"Extend (EX)",
+"Trim (TR)"
+],
+"a": 3,
+"eE": "TRIM (TR) uses cutting edges to cleanly snip away unwanted overhanging segments of objects.",
+"eK": "Trim(자르기) 명령은 기준선을 바탕으로 불필요한 도면 요소의 일부분을 잘라내는 편집 명령입니다.",
+"memoryHook": "Trim (TR) = Digital scissors using a cutting edge."
+}
+],
+"Lesson 3: MAIA's Pick (Extra Knowledge)": [
+{
+"qE": "When setting up an A2 basic drawing sheet (기본도면 작성), what are the standard paper limits (a × b) and how should the outer border limits be printed?",
+"qK": "A2 기본도면 작성 시 용지 크기(a × b) 설정과 외곽 한계선(a, b)의 출력 규칙으로 옳은 것은?",
+"o": [
+"210 × 297, printed with thick continuous lines",
+"420 × 594, with the outer paper limits excluded from printing",
+"841 × 1189, printed with hidden dashed lines",
+"297 × 420, printed on the center line layer"
+],
+"a": 1,
+"eE": "An A2 sheet uses Limits 420 × 594 (with center marks c = 10, d = 5), and the outer paper limit frame is set to No-Plot so it does not print.",
+"eK": "A2 도면은 420×594로 설정하며(중심마크 c=10, d=5), 용지 외곽선(a, b)은 출력(인쇄)에서 제외해야 합니다.",
+"memoryHook": "A2 Limits = 420 × 594, Center Marks c=10 / d=5, Outer Limit = No-Plot!"
+},
+{
+"qE": "How do 'Window' and 'Crossing' selection methods differ when dragging a selection box in AutoCAD?",
+"qK": "AutoCAD에서 도면요소 선택 방법인 'Window'와 'Crossing'의 차이점으로 옳은 것은?",
+"o": [
+"Window drags Right-to-Left (dashed); Crossing drags Left-to-Right (solid)",
+"Both methods select any object merely touched by the box",
+"Window drags Left-to-Right (solid, fully enclosed only); Crossing drags Right-to-Left (dashed, includes partially touched objects)",
+"Window selects only text; Crossing selects only lines"
+],
+"a": 2,
+"eE": "Dragging Left-to-Right creates a solid blue Window box (selects ONLY completely enclosed items). Dragging Right-to-Left creates a dashed green Crossing box (selects anything inside OR touched).",
+"eK": "Window는 왼쪽→오른쪽(실선)으로 완전히 포함된 요소만 선택하고, Crossing은 오른쪽→왼쪽(파선)으로 일부만 걸쳐도 선택됩니다.",
+"memoryHook": "Left-to-Right = Window (Whole object inside). Right-to-Left = Crossing (Crosses edge = caught!)."
+}
+]
+},
+"Week 10: Arcs, Circles & Ellipses": {
+"Lesson 1: Defining Circles, Arcs & Ellipses": [
+{
+"qE": "Which combination of parameters can be used to define an Arc in a CAD system?",
+"qK": "CAD 시스템에서 호(Arc)를 정의할 수 있는 조건으로 옳은 것은?",
+"o": [
+"Only a single point and a layer name",
+"Center point, start point, end point, and the drawing direction from the start point",
+"Two parallel lines with no radius value",
+"Only the total perimeter length"
+],
+"a": 1,
+"eE": "An arc can be uniquely defined when the center point, start point, end point, and the direction drawn from the start point are given.",
+"eK": "중심점, 호의 시작점과 끝점, 그리고 시작점에서 원호가 그려지는 방향이 주어지면 CAD에서 호를 정확히 정의할 수 있습니다.",
+"memoryHook": "Center + Start + End + Direction locks an Arc's exact curve."
+},
+{
+"qE": "On a 2D plane, how can a Circle be directly defined using two points?",
+"qK": "2차원 평면에서 원을 정의하는 기본 방법으로 옳은 것은?",
+"o": [
+"By specifying its center point and one point on its circumference",
+"By specifying two points outside the circle",
+"By specifying one tangent line and an angle",
+"By specifying a single midpoint only"
+],
+"a": 0,
+"eE": "A 2D circle is defined by its center point plus one point on the circumference (which automatically establishes the exact radius).",
+"eK": "2차원 평면에서 원은 중심점과 원주상의 한 점(반지름 거리)을 지정하여 정의할 수 있습니다.",
+"memoryHook": "Center + 1 point on the rim = Instant radius & circle."
+},
+{
+"qE": "When constructing an Ellipse using 3 points, what geometric relationship must exist among the three points?",
+"qK": "3점을 사용하여 타원(Ellipse)을 구성할 때 세 점의 기하학적 관계로 옳은 것은?",
+"o": [
+"All three points must lie on the same straight line",
+"All three points must form an equilateral triangle",
+"Two points are collinear (on one straight line), and the third point is perpendicular to that line",
+"All three points must be placed at 45-degree diagonals"
+],
+"a": 2,
+"eE": "Two collinear points define one axis of the ellipse, while the remaining point perpendicular to that line defines the second axis distance.",
+"eK": "타원을 3점으로 구성할 때는 2점이 일직선상(한 축)에 존재하고, 남은 1점은 그 직선과 수직 관계(다른 축 거리)를 이룹니다.",
+"memoryHook": "3-Point Ellipse = 2 points on Axis A + 1 point perpendicular for Axis B."
+},
+{
+"qE": "In AutoCAD, which command category does the 'ARC' (A) command belong to?",
+"qK": "CAD에서 사용되는 'ARC' 명령은 어떤 유형의 명령어입니까?",
+"o": [
+"Editing command (편집 명령)",
+"Dimensioning command (치수 명령)",
+"Display control command (화면 제어 명령)",
+"Drawing command (그리기 명령)"
+],
+"a": 3,
+"eE": "ARC (shortcut A) creates new curved geometric geometry, making it a core Drawing command.",
+"eK": "ARC(호 그리기) 명령은 새로운 도면 요소를 생성하는 그리기(Drawing) 명령어입니다.",
+"memoryHook": "Line, Circle, Arc, Ellipse, Polygon = Drawing Commands (creating new geometry)."
+}
+],
+"Lesson 2: Advanced Circle & Arc Options": [
+{
+"qE": "Which Circle (C) option creates a circle tangent to three existing lines or objects without manually typing a radius?",
+"qK": "기존의 3개 도면요소(선 등)에 모두 접하는 원을 그리는 원 그리기 옵션은?",
+"o": [
+"TTR (Tangent, Tangent, Radius)",
+"TTT (Tangent, Tangent, Tangent)",
+"3P (3 Points)",
+"Center, Diameter"
+],
+"a": 1,
+"eE": "The TTT option picks three tangent objects (Line 1, Line 2, Line 3) and automatically calculates the unique inscribed circle tangent to all three.",
+"eK": "TTT(접선, 접선, 접선) 옵션은 3개의 객체에 모두 접하는 원을 반지름 입력 없이 자동으로 작도합니다.",
+"memoryHook": "TTR = 2 Tangents + Radius. TTT = 3 Tangents (Triple Touch!)."
+},
+{
+"qE": "When drawing an arc with 'Start, End, Direction' (시작점, 끝점, 방향), what toggle should be turned OFF to freely set non-orthogonal tangent angles?",
+"qK": "'시작점, 끝점, 방향' 옵션으로 호를 그릴 때 접선 방향 각도를 자유롭게 지정하려면 어떤 기능을 꺼야(OFF) 합니까?",
+"o": [
+"Grid (F7)",
+"Osnap (F3)",
+"Ortho (F8)",
+"Limits"
+],
+"a": 2,
+"eE": "Ortho mode (F8) locks cursor movement to 0°/90°/180°/270°, so turning F8 OFF lets you aim the start-point tangent direction at any diagonal angle.",
+"eK": "직교 모드(Ortho, F8)가 켜져 있으면 수직·수평 방향만 지정되므로, 임의의 접선 방향 각도를 주려면 F8을 OFF 해야 합니다.",
+"memoryHook": "Free tangent angle = Turn F8 (Ortho) OFF!"
+},
+{
+"qE": "In the 'Start, End, Angle' (시작점, 끝점, 각도) arc method, how does AutoCAD determine the arc's curvature?",
+"qK": "'시작점, 끝점, 각도' 호 그리기 방법에서 입력하는 각도의 역할은 무엇입니까?",
+"o": [
+"It sets the included angle (사이각), which determines the arc's center point and radius",
+"It rotates the entire drawing sheet",
+"It tilts the arc into 3D space",
+"It sets the hatch angle inside the arc"
+],
+"a": 0,
+"eE": "Providing the included angle (사이각) between the start and end points uniquely calculates the arc's center and radius.",
+"eK": "시작점과 끝점 사이의 사이각(포함 각도)을 입력하면 호의 중심점과 반지름이 결정됩니다.",
+"memoryHook": "Included angle (사이각) bends the arc more tightly as the angle increases."
+},
+{
+"qE": "By default in AutoCAD, which rotation direction is treated as positive (+) for angles and arc drawing?",
+"qK": "AutoCAD에서 각도 입력 및 호 작도의 기본 양(+)의 방향은 어느 방향입니까?",
+"o": [
+"Clockwise (시계방향)",
+"Downward vertical only",
+"Random depending on zoom level",
+"Counter-clockwise (반시계방향)"
+],
+"a": 3,
+"eE": "AutoCAD follows the standard mathematical coordinate rule: Counter-Clockwise (CCW) is positive (+), and Clockwise (CW) is negative (-).",
+"eK": "AutoCAD에서는 반시계방향이 양(+), 시계방향이 음(-)의 각도로 정의됩니다.",
+"memoryHook": "CCW = Positive (+), CW = Negative (-)."
+}
+],
+"Lesson 3: MAIA's Pick (Extra Knowledge)": [
+{
+"qE": "What is the key difference between the Circle 'TTR' and 'TTT' options?",
+"qK": "원 그리기(Circle)에서 TTR 옵션과 TTT 옵션의 가장 큰 차이점은 무엇입니까?",
+"o": [
+"TTR is only for 3D; TTT is only for 2D",
+"TTR requires 2 tangent objects plus a radius value; TTT requires 3 tangent objects and calculates the radius automatically",
+"TTR draws an ellipse; TTT draws a triangle",
+"TTT requires typing three different radii"
+],
+"a": 1,
+"eE": "Use TTR when you know the desired radius between two lines/circles; use TTT when a circle must touch three bounding objects.",
+"eK": "TTR은 2개의 접선 객체와 반지름 값을 입력하고, TTT는 3개의 접선 객체를 선택하면 반지름이 자동 결정됩니다.",
+"memoryHook": "See 'R' in TTR? You type the Radius. All 'T's in TTT? Just click 3 Tangents."
+},
+{
+"qE": "Which three standard creation options are available under the ELLIPSE (EL) command?",
+"qK": "타원 그리기 명령어 ELLIPSE(EL)의 표준 작성 옵션 3가지는 무엇입니까?",
+"o": [
+"2P, 3P, TTR",
+"Edge, Inscribed, Circumscribed",
+"Center, Axis/End, and Elliptical Arc (중심점 / 축, 끝점 / 타원형 호)",
+"Start, Direction, Chord Length"
+],
+"a": 2,
+"eE": "AutoCAD's ELLIPSE (EL) command provides Center (중심점), Axis/End (축, 끝점), and Elliptical Arc (타원형 호).",
+"eK": "타원(EL) 명령어는 '중심점', '축, 끝점', '타원형 호' 세 가지 옵션으로 작성합니다.",
+"memoryHook": "EL = Center, Axis/End, or Elliptical Arc."
+}
+]
+},
+"Week 11: Setup, Hatching & Dimension Basics": {
+"Lesson 1: Precision Setup & Hatching": [
+{
+"qE": "Which command allows you to accurately specify the intersection point of two non-parallel straight lines?",
+"qK": "평행하지 않는 두 직선의 교점을 정확한 점으로 지정할 수 있게 해주는 명령어와 단축키는?",
+"o": [
+"OSNAP (OS / F3)",
+"ORTHO (F8)",
+"GRID (F7)",
+"LIMITS"
+],
+"a": 0,
+"eE": "OSNAP (Object Snap, toggled with F3) locks precisely onto geometric landmarks such as Intersections (교점), Endpoints (끝점), and Midpoints (중간점).",
+"eK": "OSNAP(객체 스냅, 단축키 OS/F3)을 사용하면 평행하지 않은 두 직선의 교점, 끝점, 중간점 등을 정확히 잡을 수 있습니다.",
+"memoryHook": "OSNAP (F3) = Magnetic lock on Endpoints, Midpoints & Intersections."
+},
+{
+"qE": "After selecting the region to hatch in a CAD system, which three parameters are commonly adjusted?",
+"qK": "CAD 시스템에서 해칭할 도형을 지정한 후 수정해야 할 주요 파라미터 3가지는 무엇입니까?",
+"o": [
+"Font height, arrow style, and paper size",
+"Layer freeze state, snap grid, and ortho angle",
+"Hatch pattern type, hatch angle, and hatch spacing (해칭선의 종류, 각도, 간격)",
+"Plotter DPI, file format, and mouse speed"
+],
+"a": 2,
+"eE": "The core hatch properties you configure are Pattern Type (종류, e.g., ANSI31), Angle (각도), and Scale/Spacing (간격).",
+"eK": "해칭 영역을 지정한 뒤에는 해칭선의 종류(패턴), 해칭선의 각도, 해칭선의 간격(축척)을 주로 조절합니다.",
+"memoryHook": "Hatch 3 Settings = P-A-S (Pattern, Angle, Spacing)."
+},
+{
+"qE": "When starting a new drawing in AutoCAD, which command should you execute first to define the drawing area?",
+"qK": "도면을 그리고자 할 때 가장 먼저 작업해야 할 명령어는 무엇입니까?",
+"o": [
+"HATCH (H)",
+"LIMITS",
+"DIMSTYLE (D)",
+"MIRROR (MI)"
+],
+"a": 1,
+"eE": "LIMITS sets the virtual paper boundaries (e.g., A2 or A3 sheet size) so your drawing environment is properly framed before drafting.",
+"eK": "도면 작성 시 가장 먼저 용지 크기(작업 영역)를 설정하는 LIMITS 명령어를 실행합니다.",
+"memoryHook": "Step #1 of every CAD drawing: Set the paper size with LIMITS!"
+},
+{
+"qE": "Which of the following are valid methods for drawing a straight line in a CAD system?",
+"qK": "CAD 시스템에서 직선을 작성하는 올바른 방법으로 해당하는 것은?",
+"o": [
+"Specifying two arbitrary points only",
+"Connecting the endpoints of two existing elements only",
+"Entering absolute coordinate values (X,Y) only",
+"All of the above (arbitrary points, connecting endpoints, and entering absolute coordinates)"
+],
+"a": 3,
+"eE": "AutoCAD's LINE command supports arbitrary clicks, OSNAP endpoint connections, absolute coordinates (X,Y), relative (@dX,dY), and polar (@dist<angle) inputs.",
+"eK": "직선은 임의의 두 점 지정, 두 요소의 끝점 연결, 절대좌표(및 상대·극좌표) 입력 등 다양한 방법으로 작성할 수 있습니다.",
+"memoryHook": "LINE is flexible: Click points, snap endpoints, or type coordinates!"
+}
+],
+"Lesson 2: CAD Functions & Dimensions": [
+{
+"qE": "Which statement is true regarding the boundary requirements for Hatching (해칭) in AutoCAD?",
+"qK": "AutoCAD에서 해칭(Hatch) 실행 조건에 대한 설명으로 옳은 것은?",
+"o": [
+"The boundary can stay open as long as all sides are straight lines",
+"The selected region must be completely closed, and hatching also works when the outline is formed by curves",
+"Hatching only works inside rectangles and squares, never curves",
+"Curves must be converted to straight lines before hatching"
+],
+"a": 1,
+"eE": "Hatching requires a completely closed boundary without gaps, and it works seamlessly on curved outlines such as circles, arcs, and splines.",
+"eK": "해칭은 선택된 영역이 빈틈없이 모두 닫혀 있어야 실행되며, 윤곽선이 원·호·스플라인 같은 곡선으로 작성된 경우에도 정상적으로 해칭됩니다.",
+"memoryHook": "Closed loop = Hatch works! Curves are totally fine—just no leaks!"
+},
+{
+"qE": "Which list accurately reflects the core functions of a CAD system?",
+"qK": "CAD의 기본 기능으로 올바르게 나열된 것은?",
+"o": [
+"Element creation, editing, transformation, display control, data management, physical property analysis, and plotting",
+"Element creation, CNC G-code execution, welding automation, and warehouse logistics",
+"Photo retouching, video rendering, audio mixing, and web hosting",
+"Only 2D line drawing and printing"
+],
+"a": 0,
+"eE": "CAD encompasses geometry creation, editing, transformation, display control, data management, physical property analysis (area/mass), and plotting.",
+"eK": "CAD의 기본 기능에는 요소 작성, 편집, 변환, 도면화 디스플레이 제어, 데이터 관리, 물리적 특성 해석 및 플로팅 기능이 포함됩니다.",
+"memoryHook": "CAD = Create, Edit, Transform, Display, Manage, Analyze, Plot (No CNC control!)."
+},
+{
+"qE": "What are the four standard components of dimensioning (치수기입의 요소) in a CAD system?",
+"qK": "CAD 시스템에서 치수기입을 할 때 치수기입의 기본 구성 요소로 옳은 것은?",
+"o": [
+"Hatch line, center mark, title block, and border",
+"Grid dot, snap interval, ortho lock, and crosshair",
+"Layer color, linetype, lineweight, and plot scale",
+"Dimension line, extension line, arrowheads, and dimension value (치수선, 치수보조선, 화살표, 치수)"
+],
+"a": 3,
+"eE": "A standard dimension consists of the Dimension Line (치수선), Extension Lines (치수보조선), Arrowheads (화살표), and Dimension Text/Value (치수).",
+"eK": "치수기입의 핵심 요소는 치수선, 치수보조선, 화살표, 치수(수치)입니다.",
+"memoryHook": "4 Parts of a Dimension: Line, Extension, Arrows, Number."
+},
+{
+"qE": "Which editing command lengthens an existing line until it meets a target boundary edge?",
+"qK": "CAD 시스템에서 사용자가 원하는 지점(경계)까지 선을 늘리는 편집 기능은 무엇입니까?",
+"o": [
+"Trim (TR)",
+"Offset (O)",
+"Extend (EX)",
+"Scale (SC)"
+],
+"a": 2,
+"eE": "EXTEND (EX) shoots a line or arc forward until it cleanly intersects the chosen boundary object.",
+"eK": "Extend(연장) 명령은 선이나 호를 사용자가 지정한 경계 지점까지 늘려주는 편집 기능입니다.",
+"memoryHook": "Trim cuts back; Extend (EX) reaches out to touch the boundary."
+}
+],
+"Lesson 3: MAIA's Pick (Extra Knowledge)": [
+{
+"qE": "Why do you run 'Z' (Zoom) followed by 'A' (All) immediately after setting 'LIMITS' for an A2 sheet?",
+"qK": "A2 용지로 LIMITS를 설정한 직후 'Z(Zoom) → A(All)'를 실행하는 이유는 무엇입니까?",
+"o": [
+"To fit and display the entire newly set drawing limits area on the screen",
+"To automatically lock all layers before drawing",
+"To convert absolute coordinates into polar coordinates",
+"To delete existing objects outside the limits"
+],
+"a": 0,
+"eE": "Setting LIMITS changes the virtual boundary, but the viewport doesn't adjust automatically. Running Zoom → All refreshes the screen to show the full paper area.",
+"eK": "LIMITS로 용지 크기를 지정한 뒤 Zoom(Z) → All(A)을 실행해야 설정한 전체 도면 영역이 화면에 맞게 표시됩니다.",
+"memoryHook": "Always pair LIMITS with Z → Enter → A → Enter so you can see your paper!"
+},
+{
+"qE": "How do the 'PL' (Polyline) and 'X' (Explode) commands complement each other?",
+"qK": "폴리라인(PL) 명령과 분해(X, Explode) 명령의 관계로 옳은 것은?",
+"o": [
+"PL deletes lines; X restores deleted lines",
+"PL draws only dashed lines; X changes them to solid lines",
+"PL combines straight and arc segments into 1 single object; X breaks a compound object into individual elements",
+"PL works only on circles; X converts circles into ellipses"
+],
+"a": 2,
+"eE": "PLINE (PL) creates connected line and arc segments as one unified entity, whereas EXPLODE (X) splits a polyline or block back into separate lines and arcs.",
+"eK": "폴리라인(PL)은 직선과 호 세그먼트를 하나의 도면 요소로 작성하며, 분해(X, Explode)는 복합 요소를 개별 요소로 분리합니다.",
+"memoryHook": "PL = Glue segments into 1 object. X (Explode) = Break apart into pieces."
+}
+]
+},
+"Week 12: Transformations & Section Views": {
+"Lesson 1: Move, Copy, Isometric & Layers": [
+{
+"qE": "In CAD commands, what is the fundamental difference between the 'Move' and 'Copy' functions?",
+"qK": "CAD 명령에서 Move 기능과 Copy 기능의 가장 근본적인 차이는 무엇입니까?",
+"o": [
+"Move changes the object's scale; Copy preserves the scale",
+"The resulting total number of objects (오브젝트의 수)",
+"Move works only on lines; Copy works only on circles",
+"Move uses absolute coordinates; Copy uses polar coordinates"
+],
+"a": 1,
+"eE": "MOVE relocates the existing object so the object count stays the same, whereas COPY duplicates it and increases the total number of objects.",
+"eK": "Move는 기존 객체를 이동만 하므로 객체 수가 변하지 않지만, Copy는 복제를 생성하므로 오브젝트의 수가 늘어납니다.",
+"memoryHook": "Move vs. Copy = Object Count (오브젝트의 수)!"
+},
+{
+"qE": "When a circle is projected using Isometric Projection (등각투상법), what shape does it appear as?",
+"qK": "원을 등각투상법으로 투상하면 어떤 도형으로 나타납니까?",
+"o": [
+"A smaller circle (원)",
+"A hexagon (육각형)",
+"An ellipse (타원)",
+"A parabola (포물선)"
+],
+"a": 2,
+"eE": "Because isometric axes are tilted at 30°, any true circle viewed on an isometric plane projects foreshortened as an ellipse (isocircle).",
+"eK": "등각투상법에서는 축이 기울어져 투상되므로 정원(원)이 타원(Ellipse) 형태로 나타납니다.",
+"memoryHook": "Isometric Circle = Ellipse (타원)."
+},
+{
+"qE": "Which statement correctly explains 'Zooming' in CAD?",
+"qK": "'Zooming' 기능에 대한 설명으로 가장 옳은 것은?",
+"o": [
+"It magnifies or reduces a desired portion of the image on screen without manipulating the image's actual size",
+"It increases the physical millimeter length of lines when zooming in",
+"It permanently crops objects outside the monitor screen",
+"It converts a 2D view into a 3D perspective"
+],
+"a": 0,
+"eE": "Zooming adjusts only the display magnification on screen; the actual CAD dimensions and object size remain completely unchanged.",
+"eK": "Zooming은 화면상에 원하는 부분의 이미지를 확대 또는 축소할 뿐, 이미지(객체)의 실제 사이즈는 조작하지 않습니다.",
+"memoryHook": "Zoom changes pixels on screen, NEVER millimeters in your model."
+},
+{
+"qE": "What is the purpose of a 'Layer' (도면층) in CAD?",
+"qK": "CAD에서 레이어(Layer, 도면층)를 사용하는 목적으로 옳은 것은?",
+"o": [
+"To automatically calculate gear tooth modules",
+"To convert metric drawings into inches",
+"To increase the file compression ratio",
+"To divide a drawing into multiple strata to organize and manage different elements (도면을 여러 층으로 나누어 관리)"
+],
+"a": 3,
+"eE": "Layers act like transparent overlays, letting you separate outlines, centerlines, hidden lines, dimensions, and hatching for clean visibility and plot control.",
+"eK": "레이어(도면층)는 도면을 여러 개의 층으로 나누어 외형선, 중심선, 숨은선, 치수 등을 체계적으로 관리하는 방식입니다.",
+"memoryHook": "Layers = Clear plastic sheets stacked to organize your blueprint."
+}
+],
+"Lesson 2: Splines, CAD Effects & Sections": [
+{
+"qE": "Which command draws smooth free-form curves passing through all specified points, commonly used in automotive or aircraft surface design?",
+"qK": "지정된 모든 점을 통과하면서 부드럽게 연결이 필요한 자동차나 항공기 같은 자유곡선 설계에 사용되는 명령어는?",
+"o": [
+"Polyline (PL)",
+"Spline (SPL)",
+"Arc (A)",
+"Polygon (POL)"
+],
+"a": 1,
+"eE": "SPLINE (SPL) generates smooth, continuous free-form curves (NURBS) passing through control/fit points—ideal for aerodynamic profiles and break lines.",
+"eK": "스플라인(Spline)은 지정된 모든 점을 통과하며 부드러운 자유곡선을 그릴 수 있어 자동차·항공기 설계 등에 활용됩니다.",
+"memoryHook": "Smooth car/aircraft curves = SPLINE (SPL)."
+},
+{
+"qE": "Which of the following is NOT an actual benefit of adopting CAD software?",
+"qK": "CAD 소프트웨어의 도입 효과로 올바르지 않은 것은?",
+"o": [
+"Shortening product development time (제품 개발기간 단축)",
+"Improving design productivity (설계 생산성 향상)",
+"Minimizing inter-departmental communication (부서 간의 의사소통 최소화)",
+"Promoting work standardization (업무 표준화 촉진)"
+],
+"a": 2,
+"eE": "CAD improves collaboration and data sharing across teams—it does NOT minimize communication between departments. Its true benefits include faster development, higher productivity, and standardization.",
+"eK": "CAD 도입은 개발기간 단축, 생산성 향상, 업무 표준화 촉진 효과를 가져오지만, 부서 간 의사소통 최소화를 가져오지는 않습니다(오히려 협업을 촉진합니다).",
+"memoryHook": "Exam Trap: CAD improves teamwork—it NEVER 'minimizes communication'!"
+},
+{
+"qE": "When drawing a Section View (단면도), what geometry must be shown?",
+"qK": "단면도(Section View)를 도시할 때 포함해야 하는 형상으로 옳은 것은?",
+"o": [
+"Both the cut surface AND the visible geometry seen behind the cutting plane in the viewing direction",
+"Only the hatched cut surface; everything behind the cutting plane is erased",
+"Only the exterior hidden lines without any hatching",
+"Only the top plan view of the object"
+],
+"a": 0,
+"eE": "A proper section view displays both the cross-sectioned (hatched) material and the visible edges/features located behind the cutting plane.",
+"eK": "단면도는 절단면으로 잘린 부분뿐만 아니라, 단면도를 자른 방향에서 보이는 뒤쪽 형상도 함께 도시합니다.",
+"memoryHook": "Section View = Cut face (hatched) + What you still see behind the cut."
+},
+{
+"qE": "When creating standard hatching in AutoCAD, which pattern and line angle are primarily used?",
+"qK": "AutoCAD에서 일반적인 해칭을 작성할 때 주로 사용하는 패턴과 선의 기준은 무엇입니까?",
+"o": [
+"SOLID pattern filled at 90 degrees",
+"AR-CONC pattern drawn with thick dashed lines at 30 degrees",
+"NET pattern drawn with phantom lines at 60 degrees",
+"ANSI31 pattern drawn as thin continuous lines at 45 degrees to the centerline"
+],
+"a": 3,
+"eE": "ANSI31 is the standard mechanical hatching pattern, drawn with thin continuous lines (가는 실선) inclined at 45° relative to the centerline or main outline.",
+"eK": "AutoCAD에서 해칭은 주로 ANSI31 패턴을 사용하며, 중심선(또는 기준선)에 대하여 45°의 가는 실선으로 작성합니다.",
+"memoryHook": "Standard Hatch = ANSI31 + 45° + Thin Continuous Line (가는 실선)."
+}
+],
+"Lesson 3: MAIA's Pick (Extra Knowledge)": [
+{
+"qE": "Which list correctly names the standard section view types taught in mechanical CAD drafting?",
+"qK": "기계 제도 및 AutoCAD에서 다루는 대표적인 단면도의 종류로 올바르게 구성된 것은?",
+"o": [
+"First-angle, Third-angle, Oblique, and Perspective",
+"Full (전단면도), Half (반단면도), Partial (부분단면도), Revolved (회전단면도), Stepped (계단단면도), and Combined",
+"Window, Crossing, Fence, and Lasso",
+"Linear, Aligned, Baseline, and Ordinate"
+],
+"a": 1,
+"eE": "The six core section view types are Full (온/전단면도), Half (반/한쪽단면도), Partial/Local (부분단면도), Revolved (회전도시 단면도), Stepped/Offset (계단단면도), and Combined (조합에 의한 단면도).",
+"eK": "대표적인 단면도 종류는 전단면도(온단면도), 반단면도(한쪽단면도), 부분단면도, 회전단면도, 계단단면도, 조합에 의한 단면도입니다.",
+"memoryHook": "6 Section Types: Full, Half, Partial, Revolved, Stepped, Combined."
+},
+{
+"qE": "In mechanical drawings, how is SPLINE (SPL) used in a Partial Section View, and which layer should the Hatch pattern be placed on?",
+"qK": "기계도면의 부분단면도에서 SPLINE의 역할과 해칭(Hatch)을 배치해야 하는 도면층(선 종류)은 무엇입니까?",
+"o": [
+"SPLINE draws centerlines; Hatch goes on the hidden line layer",
+"SPLINE draws dimension arrows; Hatch goes on the thick outline layer",
+"SPLINE draws the freehand break/cutting line (파단선/절단선); Hatch goes on the thin continuous line (가는실선) layer",
+"SPLINE is never used in section views; Hatch goes on the No-Plot layer"
+],
+"a": 2,
+"eE": "Partial section views use a freehand wavy break line drawn with SPLINE (SPL), and hatching lines are always placed on the thin continuous line (가는실선) layer.",
+"eK": "부분단면도의 경계(파단선)는 자유곡선 명령인 SPLINE으로 작성하고, 해칭선은 가는 실선 도면층에 배치합니다.",
+"memoryHook": "Partial Section = Wavy SPLINE break line + Thin continuous line Hatch."
+}
+]
+},
+"Week 13: Advanced Sections & Modifiers": {
+"Lesson 1: Section Rules & Hatch Boundaries": [
+{
+"qE": "In a Stepped/Offset Section View (계단단면도), how are the vertical lines where the cutting plane bends or steps handled?",
+"qK": "계단단면도에서 절단면이 꺾이는 수직절단면의 선은 어떻게 처리합니까?",
+"o": [
+"They are drawn as thick solid visible lines",
+"They are NOT drawn because they represent imaginary step planes (가상면의 선이므로 표시하지 않음)",
+"They are drawn as red phantom lines",
+"They are marked with double arrowheads inside the hatch"
+],
+"a": 1,
+"eE": "In an offset/stepped section, the perpendicular transitions between parallel cutting planes are imaginary and must NOT be drawn on the resulting section view.",
+"eK": "계단단면도에서 수직절단면의 선은 실제 모서리가 아닌 가상면의 선이므로 단면도에 표시하지 않습니다.",
+"memoryHook": "Stepped Section Trap: Imaginary step = Invisible line (DO NOT draw!)."
+},
+{
+"qE": "When showing a section view of an assembly where two different mating parts touch, how are the separate parts distinguished?",
+"qK": "도면에서 서로 다른 부품이 결합된 단면도를 표현할 때 부품을 구분하는 방법은?",
+"o": [
+"By changing the direction (angle) of the hatching lines (해칭의 방향변화)",
+"By leaving one part completely unhatched",
+"By drawing a 10 mm empty gap between the parts",
+"By using only text notes without any hatch lines"
+],
+"a": 0,
+"eE": "Adjacent assembled parts are distinguished by reversing the hatch angle (e.g., +45° on part A and -45° on part B) or altering hatch spacing.",
+"eK": "서로 다른 부품이 결합된 단면도에서는 인접한 부품 간 해칭선의 방향(각도)이나 간격을 변화시켜 구분합니다.",
+"memoryHook": "2 Parts Touching? Flip the Hatch Angle (+45° vs. -45°)."
+},
+{
+"qE": "What is the name of a section view that cuts away only a localized portion of an object where internal detail is needed?",
+"qK": "물체에서 단면을 필요로 하는 일부분만 떼어내어 단면도로 표시하는 것을 무엇이라 합니까?",
+"o": [
+"Full section view (전단면도)",
+"Half section view (반단면도)",
+"Partial section view (부분단면도)",
+"Stepped section view (계단단면도)"
+],
+"a": 2,
+"eE": "A Partial (Local) Section View exposes only a small local interior feature (like a keyway or blind hole) bounded by a freehand break line.",
+"eK": "물체에서 내부 표현이 필요한 일부분만 국부적으로 절단하여 나타내는 단면도를 부분단면도라고 합니다.",
+"memoryHook": "Only a small piece cut open = Partial Section (부분단면도)."
+},
+{
+"qE": "When specifying a hatch boundary in AutoCAD, how do 'Pick Points' (선택점) and 'Select' (선택) differ?",
+"qK": "해칭 영역의 경계 지정 시 '선택점(Pick Points)'과 '선택(Select)'의 차이점으로 옳은 것은?",
+"o": [
+"Pick Points deletes edges; Select creates new edges",
+"Pick Points works only on rectangles; Select works only on circles",
+"Both require clicking outside the drawing limits",
+"Pick Points clicks an interior point inside a closed area; Select chooses the enclosing boundary objects directly"
+],
+"a": 3,
+"eE": "Pick Points detects the closed loop surrounding an internal click point, whereas Select lets you manually pick the boundary entities themselves.",
+"eK": "'선택점'은 닫힌 도면요소 내부의 한 점을 클릭해 영역을 자동 인식하고, '선택'은 영역을 둘러싸고 있는 경계 객체들을 직접 선택합니다.",
+"memoryHook": "Pick Points = Click INSIDE. Select = Click the WALLS."
+}
+],
+"Lesson 2: Arrays, Scale, Chamfer & Lengthen": [
+{
+"qE": "In a Polar Array (원형 배열), what happens when the 'Rotate Items' (항목 회전) property is turned ON?",
+"qK": "Array의 원형배열에서 특성의 '항목회전(Rotate Items)'을 ON 할 경우 객체는 어떻게 배열됩니까?",
+"o": [
+"Each arrayed object rotates radially along the circular path as it is copied",
+"Every object stays locked upright in its original horizontal orientation",
+"The objects shrink progressively toward the center",
+"Only half of the circle is arrayed"
+],
+"a": 0,
+"eE": "With Rotate Items ON, each copy turns around the polar center so it maintains the same relative orientation to the radius (like gear teeth or bolt-hole slots).",
+"eK": "원형 배열에서 '항목회전'을 ON 하면 배열되는 각각의 객체도 중심을 기준으로 함께 회전하며 배열됩니다.",
+"memoryHook": "Rotate Items ON = Gear teeth pointing outward all around the circle."
+},
+{
+"qE": "Which command is used to enlarge or reduce selected objects when creating a Detail View (상세도) on a drawing?",
+"qK": "도면의 상세도를 작성할 경우 선택한 객체를 확대 또는 축소하기 위해 사용하는 명령어는?",
+"o": [
+"Zoom (Z)",
+"Pan (P)",
+"Scale (SC)",
+"Offset (O)"
+],
+"a": 2,
+"eE": "SCALE (SC) physically enlarges (> 1) or shrinks (< 1) the selected geometry—essential when placing a magnified Detail View on a drawing sheet.",
+"eK": "상세도 작성을 위해 선택한 객체의 실제 크기를 확대 또는 축소할 때는 Scale(SC) 명령을 사용합니다.",
+"memoryHook": "Detail View (상세도) needs real scaled geometry → Use SCALE (SC), NOT Zoom!"
+},
+{
+"qE": "What are the two standard ways to define a bevel using the CHAMFER (CHA) command?",
+"qK": "Chamfer(모따기) 명령으로 모서리를 가공하는 두 가지 표준 방법은 무엇입니까?",
+"o": [
+"By radius or by diameter",
+"By specifying 2 distances, or by specifying a distance and an angle (2개의 거리 / 거리와 각도)",
+"By picking 3 tangent lines or 1 center point",
+"By entering an X-scale and a Y-scale"
+],
+"a": 1,
+"eE": "CHAMFER supports Distance-Distance (two chamfer leg lengths) and Distance-Angle (one leg length plus the bevel angle).",
+"eK": "Chamfer(모따기)는 2개의 거리를 지정하는 방법(D)과 거리 및 각도를 지정하는 방법(A)이 있습니다.",
+"memoryHook": "Chamfer 2 Ways: (1) Dist + Dist, or (2) Dist + Angle."
+},
+{
+"qE": "Inside the LENGTHEN (LEN) command, what does the sub-command 'DE' (Delta / 증분) do?",
+"qK": "Lengthen 명령에서 서브 명령어 'DE'의 기능으로 옳은 것은?",
+"o": [
+"Deletes the selected line completely",
+"Sets the line's length as a percentage of the original",
+"Matches the line length to a dynamic cursor drag",
+"Increases or decreases the object's length by a specified incremental value (증분값으로 길이 증가/축소)"
+],
+"a": 3,
+"eE": "In LENGTHEN, 'DE' stands for Delta—it adds or subtracts an exact incremental length from the end of a line or arc you click.",
+"eK": "Lengthen 명령의 DE(증분, Delta) 옵션은 지정한 증분값만큼 객체의 길이를 늘리거나 줄이는 기능입니다.",
+"memoryHook": "LEN → DE = Delta (Δ) change in length!"
+}
+],
+"Lesson 3: MAIA's Pick (Extra Knowledge)": [
+{
+"qE": "Even though a Stepped Section (계단단면도) bends along path A–B–C–D–E–A, how should its hatching be drawn?",
+"qK": "계단단면도에서 절단 경로가 여러 번 꺾이더라도 해칭(Hatching)은 어떻게 표현해야 합니까?",
+"o": [
+"Drawn continuously across the cut as if sliced by a single flat cutting plane",
+"Reversed in direction at every bend of the cutting plane",
+"Broken into separate islands with vertical boundary lines",
+"Omitted completely between points C and D"
+],
+"a": 0,
+"eE": "Because the stepped section slices through the same single component, the hatching runs uniformly and continuously as if cut by one flat plane.",
+"eK": "계단단면도는 같은 단일 부품을 절단한 것이므로, 수직절단선 없이 하나의 절단면으로 자른 것처럼 해칭을 연속적으로 나타냅니다.",
+"memoryHook": "Same part in a stepped cut = Same continuous hatch, NO step lines!"
+},
+{
+"qE": "When using LENGTHEN (LEN) with the Delta (DE) option, how do you shorten a line by 5 mm instead of lengthening it?",
+"qK": "Lengthen 명령의 증분(DE) 옵션을 사용하여 선의 길이를 5 mm 줄이려면 어떻게 입력해야 합니까?",
+"o": [
+"Type '5' and press Shift",
+"Type '0.5' as a scale factor",
+"Enter a negative value ('-5') for the Delta increment",
+"Delta can only lengthen objects; it cannot shorten them"
+],
+"a": 2,
+"eE": "In LENGTHEN → DE, a positive value (+) extends the selected end, while a negative value (-) trims/shortens it by that exact amount.",
+"eK": "Lengthen의 증분(DE) 입력에서는 양수(+)가 길이 증가, 음수(-)가 길이 축소를 의미하므로 '-5'를 입력합니다.",
+"memoryHook": "LEN → DE: Plus (+) grows it, Minus (-) shrinks it!"
+}
+]
+},
+"Week 14: Layers, Dimensions & Tolerances": {
+"Lesson 1: Layer Linetypes & States": [
+{
+"qE": "Which set of linetypes typically needs to be additionally loaded inside AutoCAD's Layer settings beyond the default Continuous line?",
+"qK": "AutoCAD의 Layer 설정에서 기본 실선 외에 추가로 로드(Load)해야 할 대표적인 선 종류는?",
+"o": [
+"Arial, Times, and Calibri",
+"Center, Hidden, and Phantom",
+"ANSI31, SOLID, and GRAVEL",
+"DWG, DWT, and DXF"
+],
+"a": 1,
+"eE": "Mechanical drawings require loading standard linetypes such as Center (중심선), Hidden (숨은선), and Phantom (가상선) in the Layer Properties Manager.",
+"eK": "AutoCAD 도면층 설정에서는 기본 실선(Continuous) 외에 Center(중심선), Hidden(숨은선), Phantom(가상선) 등의 선 종류를 추가로 로드하여 사용합니다.",
+"memoryHook": "3 Must-Load Linetypes: Center, Hidden, Phantom (C-H-P)."
+},
+{
+"qE": "How do you prevent a specific layer from appearing on the printed output while keeping it editable in your drawing?",
+"qK": "도면에서 특정 레이어가 출력(인쇄)되지 않게 하려면 Layer 설정에서 어떻게 해야 합니까?",
+"o": [
+"Delete all objects on that layer before printing",
+"Change the layer color to white",
+"Turn OFF the layer's Grid option",
+"Turn OFF the Plot/Print setting (플롯 OFF / 인쇄 제외) for that layer"
+],
+"a": 3,
+"eE": "Clicking the printer (Plot) icon to turn plotting OFF excludes that layer from printed/PDF output while leaving it visible on screen.",
+"eK": "출력되지 않아야 할 도면층의 플롯(Plot/인쇄) 아이콘을 OFF로 설정하여 인쇄 제외 처리를 합니다.",
+"memoryHook": "Keep on screen, hide on paper = Plot OFF (인쇄 제외)!"
+},
+{
+"qE": "What is the exact behavior of turning a Layer 'OFF' (꺼짐) in AutoCAD?",
+"qK": "AutoCAD Layer 설정에서 '꺼짐(Off)' 기능의 동작 특성으로 옳은 것은?",
+"o": [
+"Objects are hidden from the screen, but drawing/editing operations on that layer are still possible",
+"Objects are hidden and completely locked out from selection or drawing",
+"Objects remain faintly visible on screen and cannot be modified",
+"The layer is permanently deleted from the file"
+],
+"a": 0,
+"eE": "When a layer is turned OFF, its elements become invisible on screen, yet AutoCAD still regenerates them and allows drawing/editing on that layer.",
+"eK": "Layer의 '꺼짐(Off)' 기능은 화면에는 표시되지 않지만 도면 작업(작성·선택 등)은 여전히 가능합니다.",
+"memoryHook": "OFF = Invisible on screen, STILL editable/workable."
+},
+{
+"qE": "How does Layer 'Freeze' (동결) behave compared to Layer 'Off'?",
+"qK": "AutoCAD Layer 설정에서 '동결(Freeze)' 기능에 대한 설명으로 옳은 것은?",
+"o": [
+"Objects stay visible on screen in faded gray",
+"Objects are hidden from screen, but can still be drawn on",
+"Objects are hidden from screen AND cannot be selected or worked on (화면에서 감춰지고 작업도 불가)",
+"Objects print twice as thick"
+],
+"a": 2,
+"eE": "Freezing a layer hides its geometry from view AND excludes it from regeneration, selection, and editing operations.",
+"eK": "Layer의 '동결(Freeze)' 기능은 도면 요소가 화면에서 감춰질 뿐만 아니라 선택 및 도면 작업도 불가능합니다.",
+"memoryHook": "Freeze = Frozen solid! Hidden AND untouchable (no work possible)."
+}
+],
+"Lesson 2: Advanced Dimensioning": [
+{
+"qE": "Which dimensioning command places a dimension line strictly parallel to an inclined (oblique) line?",
+"qK": "치수기입에서 사선의 치수선을 사선과 평행하게 기입하는 명령어는 무엇입니까?",
+"o": [
+"Linear (선형 / DIMLINEAR)",
+"Aligned (정렬 / DIMALIGNED)",
+"Angular (각도 / DIMANGULAR)",
+"Radius (반지름 / DIMRADIUS)"
+],
+"a": 1,
+"eE": "Aligned Dimension (정렬, DIMALIGNED / DAL) measures the true slanted length parallel to an inclined edge.",
+"eK": "사선과 평행하게 실제 길이 치수를 기입할 때는 정렬 치수(Aligned / DIMALIGNED) 명령어를 사용합니다.",
+"memoryHook": "Slanted line → Use Aligned (정렬), NOT Linear!"
+},
+{
+"qE": "Which rapid dimensioning command lets you create multiple types of dimensions within a single continuous command session?",
+"qK": "신속한 치수기입 명령어로, 단일 명령 세션 내에서 여러 유형의 치수를 기입할 수 있는 명령어는?",
+"o": [
+"DIM",
+"DIMSTYLE",
+"DIMEDIT",
+"TOLERANCE"
+],
+"a": 0,
+"eE": "The modern DIM command automatically detects lines, arcs, circles, and angles as you hover, letting you place multiple dimension types in one session.",
+"eK": "신속한 치수기입 명령어인 'DIM'을 사용하면 단일 명령 세션 안에서 선형·반지름·각도 등 여러 유형의 치수를 연속 기입할 수 있습니다.",
+"memoryHook": "One command to rule all dimensions = DIM!"
+},
+{
+"qE": "For parallel (baseline) dimensioning, which command is used and how can you adjust the baseline spacing between dimension lines?",
+"qK": "병렬 치수기입에 사용하는 명령어와 치수선 간격을 조절하는 방법으로 옳은 것은?",
+"o": [
+"DIMCONT; adjusted only by dragging manually",
+"DIMORD; adjusted inside the Layer Manager",
+"DIMBASE; spacing is adjusted in DIMSTYLE → Modify → Lines (기준선 간격) or via the DIMDLI command",
+"DIMJOG; spacing is fixed permanently at 1 mm"
+],
+"a": 2,
+"eE": "DIMBASE creates parallel baseline dimensions. You control the spacing between stacked lines via DIMSTYLE → Modify → Lines → Baseline Spacing, or directly with the DIMDLI system variable/command.",
+"eK": "병렬 치수기입에는 기준선 치수 명령어 'DIMBASE'를 사용하며, 치수선 간격은 DIMSTYLE 수정의 '선' 메뉴(기준선 간격) 또는 'DIMDLI' 명령으로 변경할 수 있습니다.",
+"memoryHook": "Parallel = DIMBASE! Spacing = DIMSTYLE (Lines) or DIMDLI!"
+},
+{
+"qE": "On a tapered drawing, which command and sub-command edit the angle of dimension extension lines (치수보조선)?",
+"qK": "테이퍼가 있는 도면의 치수기입에서 치수보조선의 각도를 기울여 편집하는 명령어와 서브 명령어는?",
+"o": [
+"ROTATE → sub-command 'R'",
+"DIMSTYLE → sub-command 'T'",
+"LENGTHEN → sub-command 'DE'",
+"DIMEDIT → sub-command 'O' (Oblique / 기울기)"
+],
+"a": 3,
+"eE": "DIMEDIT (DED) with the 'O' (Oblique / 기울기) sub-command slants extension lines to a custom angle so dimensions stay clean on tapered parts.",
+"eK": "테이퍼 도면에서 치수보조선의 각도를 기울여 편집할 때는 DIMEDIT 명령의 서브 명령어 기울기 'O'(Oblique)를 사용합니다.",
+"memoryHook": "Slant extension lines on tapers = DIMEDIT → O (Oblique)!"
+}
+],
+"Lesson 3: MAIA's Pick (Extra Knowledge)": [
+{
+"qE": "How do you toggle dimensional tolerances ON or format stacked upper/lower tolerances (like +0.2 / 0) in AutoCAD?",
+"qK": "AutoCAD에서 치수공차를 활성화하거나 '+0.2^0' 형태로 상·하한 공차를 쌓아(Stack) 기입하는 방법은?",
+"o": [
+"Use HATCH → ANSI31 and enter '+0.2/0'",
+"Turn DIMTOL → ON, or use DDEDIT with the caret symbol ('+0.2^0') and click the Stack (b/a) button",
+"Use MIRRTEXT = 0 and type '%%c'",
+"Use LIMITS → ON and enter tolerance coordinates"
+],
+"a": 1,
+"eE": "Set DIMTOL to ON to display dimensional tolerances automatically, or edit dimension text with DDEDIT, insert '^' between upper/lower limits (e.g., +0.2^0), and click Stack (b/a).",
+"eK": "DIMTOL 명령을 ON으로 설정하거나, DDEDIT에서 기본치수 뒤에 '+공차값^-공차값'(예: +0.2^0)을 입력 후 스택(b/a) 버튼으로 공차를 기입합니다.",
+"memoryHook": "Dimensional Tolerance = DIMTOL ON, or DDEDIT + '^' + Stack (b/a)!"
+},
+{
+"qE": "Which command inserts Geometric Tolerance frames (기하공차), and how is a Datum triangle symbol created using a Leader?",
+"qK": "기하공차 기입 명령어와 지시선(Leader)을 이용해 데이텀(Datum) 기호를 만드는 방법으로 옳은 것은?",
+"o": [
+"TOLERANCE (TOL); double-click a Leader and change its arrowhead to 'Datum Triangle Filled' (데이텀 삼각형 채우기)",
+"DIMTOL; draw a polygon with 3 sides and hatch it with ANSI31",
+"DIMBASE; change the dimension text color to black",
+"OSNAP; turn F3 ON and click the origin"
+],
+"a": 0,
+"eE": "TOLERANCE (shortcut TOL) creates geometric tolerance feature control frames. To make a Datum indicator, draw a Leader (지시선), double-click it, and set its arrowhead to 'Datum Triangle Filled'.",
+"eK": "기하공차는 TOLERANCE(TOL) 명령으로 기입하며, 데이텀은 지시선 작성 후 더블클릭하여 화살표 모양을 '데이텀 삼각형 채우기'로 변경합니다.",
+"memoryHook": "GD&T Box = TOL. Datum Triangle = Leader → Double-click → Datum Triangle Filled!"
+}
+]
+},
+"Week 15: Finals Comprehensive Review": {
+"Lesson 1: High-Trap Finals Review": [
+{
+"qE": "Which pair of commands is frequently confused on exams, where one only changes screen magnification while the other changes actual object size?",
+"qK": "시험에서 자주 혼동되는 명령어 쌍으로, 화면 표시 배율만 바꾸는 명령어와 실제 객체 크기를 변경하는 명령어가 바르게 짝지어진 것은?",
+"o": [
+"Move (screen) vs. Copy (actual size)",
+"Trim (screen) vs. Extend (actual size)",
+"Zoom (screen magnification only) vs. Scale (actual physical object size)",
+"Grid (screen) vs. Limits (actual size)"
+],
+"a": 2,
+"eE": "ZOOM never alters the true dimensions of an object; SCALE physically resizes the geometry (factor < 1 shrinks, factor > 1 enlarges).",
+"eK": "Zoom은 화면 표시 배율만 확대·축소하고, Scale은 선택한 객체의 실제 크기를 기준값 1(<1 축소, >1 확대)에 따라 변경합니다.",
+"memoryHook": "Classic Finals Trap: Zoom = View only; Scale = Real Size (1 = 100%)."
+},
+{
+"qE": "In the Layer Manager, how does 'Lock' (잠금) differ from 'Off' (꺼짐) and 'Freeze' (동결)?",
+"qK": "도면층(Layer)의 주요 기능 중 '잠금(Lock)'이 '꺼짐(Off)' 및 '동결(Freeze)'과 다른 점은 무엇입니까?",
+"o": [
+"Lock hides objects completely and deletes them on save",
+"Lock keeps objects faintly visible on screen (흐리게 표시) while preventing modification (수정 불가)",
+"Lock excludes the layer from printing automatically",
+"Lock lets you erase objects even while hidden"
+],
+"a": 1,
+"eE": "OFF hides (still workable), FREEZE hides (not workable), and LOCK keeps objects visible/faded on screen as reference while protecting them from edits.",
+"eK": "꺼짐과 동결은 화면에서 감춰지지만, 잠금(Lock)은 화면에 흐리게 표시되어 참조할 수 있으면서 수정은 불가능하게 보호합니다.",
+"memoryHook": "Layer Trio: Off = Hidden/Workable | Freeze = Hidden/Blocked | Lock = Faded/Protected."
+},
+{
+"qE": "How does Continue/Chain Dimensioning (DIMCONT) differ from Baseline Dimensioning (DIMBASE)?",
+"qK": "연속 치수(DIMCONT)와 기준선 치수(DIMBASE)의 차이점으로 옳은 것은?",
+"o": [
+"DIMCONT chains from the previous dimension's extension line; DIMBASE stacks parallel dimensions from one shared baseline",
+"DIMCONT only measures circles; DIMBASE only measures angles",
+"DIMCONT uses DIMDLI spacing; DIMBASE requires zero spacing",
+"They produce the exact same parallel layout"
+],
+"a": 0,
+"eE": "DIMCONT (연속) builds end-to-end chain dimensions starting from the last extension line, while DIMBASE (기준선) creates parallel stacked dimensions from the same base origin.",
+"eK": "DIMCONT(연속)는 직전 치수의 보조선에서 이어지는 직렬 치수를 작성하고, DIMBASE(기준선)는 하나의 공통 기준선에서 병렬로 치수를 작성합니다.",
+"memoryHook": "DIMCONT = Chain (end-to-end). DIMBASE = Parallel stack (same starting wall)."
+},
+{
+"qE": "According to the AutoCAD mouse controls taught in class, what are the functions of MB1, MB2, and MB3?",
+"qK": "AutoCAD 마우스 활용법에서 MB1, MB2, MB3의 기능으로 올바르게 짝지어진 것은?",
+"o": [
+"MB1: Zoom, MB2: Delete, MB3: Print",
+"MB1: Pan, MB2: Draw Line, MB3: Close File",
+"MB1: Quick Pop-up, MB2: Select, MB3: Zoom",
+"MB1: Pointing Select, MB2: Zoom/Pan (축소·확대/이동), MB3: Quick Pop-up Menu (퀵 팝업 창)"
+],
+"a": 3,
+"eE": "MB1 (left button) selects elements, MB2 (wheel/middle button) zooms and pans, and MB3 (right button) opens the quick context pop-up menu.",
+"eK": "MB1은 도면요소 포인팅 선택, MB2(휠)는 화면 축소/확대 및 이동, MB3(우클릭)는 퀵 팝업 창 호출 기능입니다.",
+"memoryHook": "MB1 = Pick | MB2 = Wheel Zoom/Pan | MB3 = Quick Menu."
+}
+],
+"Lesson 2: Tolerances, Specs & Practical Exam": [
+{
+"qE": "From left to right, what three pieces of information appear inside a standard Geometric Tolerance frame (기하공차)?",
+"qK": "기하공차(TOLERANCE) 기입 틀 안에 왼쪽부터 순서대로 들어가는 세 가지 요소는 무엇입니까?",
+"o": [
+"Scale factor, Layer name, and Material code",
+"Tolerance Symbol (공차 종류 기호), Tolerance Value (공차 값), and Datum Letter (데이텀 문자)",
+"Upper limit, Lower limit, and Nominal size",
+"Part number, Quantity, and Projection angle"
+],
+"a": 1,
+"eE": "A Feature Control Frame reads left to right: (1) Geometric characteristic symbol (e.g., parallelism, perpendicularity), (2) Tolerance value (e.g., 0.008), and (3) Reference Datum letter (e.g., A).",
+"eK": "기하공차 기입 틀은 왼쪽부터 '공차의 종류(기호) → 공차 값 → 데이텀을 표시하는 문자' 순서로 구성됩니다.",
+"memoryHook": "Read GD&T Box left-to-right: Symbol | Value | Datum (e.g., ⊥ | 0.008 | A)."
+},
+{
+"qE": "What are the respective roles of the DIMJOG (꺾기 치수) and DIMORD (세로좌표 치수) commands?",
+"qK": "치수기입 명령어인 DIMJOG와 DIMORD의 기능으로 올바르게 짝지어진 것은?",
+"o": [
+"DIMJOG rotates text; DIMORD creates tolerance frames",
+"DIMJOG creates linear dimensions; DIMORD creates angular dimensions",
+"DIMJOG creates jogged radius dimensions for circles/arcs; DIMORD writes X/Y ordinate coordinate values",
+"DIMJOG edits arrowheads; DIMORD sets baseline spacing"
+],
+"a": 2,
+"eE": "DIMJOG (dimjogged) creates a jogged/foreshortened radius dimension when an arc's center is far off-sheet, while DIMORD (dimordinate) labels exact X or Y coordinate distances from an origin.",
+"eK": "DIMJOG는 원과 호의 꺾기 반지름 치수를 작성하고, DIMORD는 기준 원점으로부터의 좌표값을 세로좌표 치수로 기입합니다.",
+"memoryHook": "DIMJOG = Zig-zag Jogged Radius. DIMORD = Ordinate (X/Y coordinates)."
+},
+{
+"qE": "Which statement correctly pairs Polygon (POL) creation methods with the Scale (SC) factor rule?",
+"qK": "정다각형 그리기(POL) 방식과 축척(SC) 배율 기준값에 대한 설명으로 옳은 것은?",
+"o": [
+"POL uses Edge or Center + Inscribed/Circumscribed; Scale < 1 shrinks and Scale > 1 enlarges",
+"POL uses only 2 points; Scale < 1 enlarges and Scale > 1 shrinks",
+"POL requires 3 tangent lines; Scale = 0 keeps original size",
+"POL draws free-form curves; Scale changes only lineweight"
+],
+"a": 0,
+"eE": "POLYGON (POL) draws by Edge (한변으로) or Center + Inscribed (내접) / Circumscribed (외접). For SCALE (SC), base value 1 is 100%: < 1 shrinks, > 1 enlarges.",
+"eK": "정다각형(POL)은 한 변 또는 중심점 기준 원에 내접/외접으로 작성하며, Scale은 기준값 1보다 작으면 축소, 크면 확대됩니다.",
+"memoryHook": "POL = Edge / Inscribed / Circumscribed. Scale 1 = 100% (<1 smaller, >1 bigger)."
+},
+{
+"qE": "When finalizing and plotting a practical exam drawing, which font standards and print shortcut apply?",
+"qK": "실무도면 마무리 및 출력 시 적용되는 문자 글꼴 기준과 출력 단축키로 옳은 것은?",
+"o": [
+"Comic Sans for all text; Ctrl+E to print",
+"Times New Roman for Korean; Ctrl+S to print",
+"Only ISO font for Korean and English; Ctrl+L to print",
+"ISO standard for numbers/Roman letters, Gulim (굴림체) for Korean, and Ctrl+P (PRINT/PLOT) to output"
+],
+"a": 3,
+"eE": "Course drafting specs use ISO fonts for numbers/English, Gulim (굴림/굴림체) for Korean Hangul text, and Ctrl+P (PRINT/PLOT) to plot the finished sheet.",
+"eK": "숫자 및 영문은 ISO 규격, 한글은 굴림(굴림체)을 사용하며, 도면 출력 명령 및 단축키는 print(Ctrl+P)입니다.",
+"memoryHook": "Final Checklist: ISO (Numbers/ABC) + 굴림체 (Hangul) + Ctrl+P to Plot!"
+}
+]
+}
+}
+}

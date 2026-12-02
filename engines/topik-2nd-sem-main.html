@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style id="offline-mobile-fix">
+  html, body { max-width: 100% !important; overflow-x: clip; -webkit-overflow-scrolling: touch; }
+  body { min-height: 100%; padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
+  #app-root { min-height: 0 !important; height: 100vh !important; height: 100dvh !important; }
+</style>
+<script>(function(){
+  const LOCAL_MAP = {"urls": {"https://raw.githubusercontent.com/yjmechray/topikclass-data-set/refs/heads/main/vocabs_data": "topikclass-data-set/vocabs_data.json", "https://raw.githubusercontent.com/yjmechray/topikclass-data-set/main/vocabs_data": "topikclass-data-set/vocabs_data.json"}, "files": {"vocabs_data": "topikclass-data-set/vocabs_data.json"}};
+  const origFetch = window.fetch.bind(window);
+  window.fetch = function(input, init) {
+    try {
+      const raw = typeof input === 'string' ? input : (input && input.url ? input.url : String(input));
+      const clean = raw.split('?')[0].split('#')[0];
+      if (window.parent && window.parent !== window && typeof window.parent.__OFFLINE_HUB_RESOLVE_FETCH__ === 'function') {
+        const synced = window.parent.__OFFLINE_HUB_RESOLVE_FETCH__(clean);
+        if (synced !== null) {
+          return Promise.resolve(new Response(synced, { status: 200, statusText: 'OK', headers: { 'Content-Type': 'application/json; charset=utf-8' } }));
+        }
+      }
+      let key = LOCAL_MAP.urls[clean] || LOCAL_MAP.files[clean.split('/').pop().toLowerCase()];
+      if (key) return origFetch('../data/' + key);
+    } catch (e) {}
+    return origFetch(input, init);
+  };
+})();</script>
+<script src="../vendor/tailwind-3.4.17.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>YJU TOPIK 2 Class Specific VOCABS</title>
+    
+    
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans KR', sans-serif;
+            touch-action: manipulation;
+        }
+        .card-container {
+            perspective: 1000px;
+        }
+        .card {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+        }
+        .card.is-flipped {
+            transform: rotateY(180deg);
+        }
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+        .card-back {
+            transform: rotateY(180deg);
+        }
+        .option-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        #confetti-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <div id="app" class="w-full max-w-2xl mx-auto p-4 md:p-6">
+        <div class="text-center mb-6">
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-800">YJU TOPIK 2 Class Specific VOCABS</h1>
+            <p class="text-slate-600 mt-2 text-sm md:text-base">MAIA: Take this quiz before attending TOPIK 2 Class to help you familiarize with the words being used in the class in advance!</p>
+        </div>
+
+        <!-- Selection Screen -->
+        <div id="selection-container" class="bg-white p-6 rounded-xl shadow-lg transition-opacity duration-300 border border-slate-100">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                <div>
+                    <label for="week-select" class="block text-sm font-medium text-gray-700">Select Week:</label>
+                    <select id="week-select" class="mt-1 block w-full pl-3 pr-10 py-2.5 text-base border border-gray-300 bg-white focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-lg shadow-sm"></select>
+                </div>
+                <div>
+                    <label for="lesson-select" class="block text-sm font-medium text-gray-700">Select Lesson:</label>
+                    <select id="lesson-select" class="mt-1 block w-full pl-3 pr-10 py-2.5 text-base border border-gray-300 bg-white focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-lg shadow-sm"></select>
+                </div>
+            </div>
+            <button id="start-quiz-btn" class="w-full bg-indigo-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-indigo-700 transition duration-300 shadow-md">Start Quiz</button>
+        </div>
+
+        <!-- Quiz Screen (Dynamically populated) -->
+        <div id="quiz-container" class="hidden transition-opacity duration-300 relative">
+            <!-- Content will be injected by JavaScript -->
+        </div>
+    </div>
+
+    <script>
+    (() => {
+        const selectionContainer = document.getElementById('selection-container');
+        const quizContainer = document.getElementById('quiz-container');
+        const startQuizBtn = document.getElementById('start-quiz-btn');
+        const weekSelect = document.getElementById('week-select');
+        const lessonSelect = document.getElementById('lesson-select');
+
+        const correctSound = new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=');
+        const wrongSound = new Audio('data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAAA');
+
+        let allData = {};
+        let currentQuizData = [];
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let answered = false;
+        
+        let selectedWeekText = '';
+        let selectedLessonText = '';
+
+        const fetchData = async () => {
+            try {
+                const response = await fetch('https://raw.githubusercontent.com/yjmechray/topikclass-data-set/main/vocabs_data');
+                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                allData = await response.json();
+                populateDropdowns();
+            } catch (error) {
+                console.error("Could not fetch vocabulary data:", error);
+                const appContainer = document.getElementById('app');
+                if (appContainer) appContainer.innerHTML = `<div class="bg-white p-6 rounded-xl shadow-lg text-center"><p class="text-red-500">Failed to load vocabulary data. Please tap Sync to refresh your study data.</p></div>`;
+            }
+        };
+
+        const populateDropdowns = () => {
+            weekSelect.innerHTML = '<option value="random">Random from All Weeks</option>';
+            Object.keys(allData).forEach(week => {
+                const option = document.createElement('option');
+                option.value = week;
+                option.textContent = week;
+                weekSelect.appendChild(option);
+            });
+            updateLessonDropdown();
+        };
+        
+        const updateLessonDropdown = () => {
+            const selectedWeek = weekSelect.value;
+            lessonSelect.innerHTML = '<option value="random">Random from Selected Week</option>';
+            if (selectedWeek !== 'random' && allData[selectedWeek]) {
+                Object.keys(allData[selectedWeek]).forEach(lesson => {
+                    const option = document.createElement('option');
+                    option.value = lesson;
+                    option.textContent = lesson;
+                    lessonSelect.appendChild(option);
+                });
+            }
+        };
+
+        const getQuizData = () => {
+            const selectedWeek = weekSelect.value;
+            const selectedLesson = lessonSelect.value;
+            selectedWeekText = selectedWeek === 'random' ? 'All Weeks' : selectedWeek;
+            selectedLessonText = selectedLesson === 'random' ? 'All Lessons' : selectedLesson;
+            
+            let vocabPool = [];
+            const addLectureVocab = (lectureData) => {
+                if (!lectureData) return;
+                Object.keys(lectureData).forEach(category => {
+                    if (Array.isArray(lectureData[category])) {
+                        lectureData[category].forEach(word => {
+                             vocabPool.push({ ...word, category });
+                        });
+                    }
+                });
+            };
+
+            if (selectedWeek === 'random') {
+                Object.values(allData).forEach(weekData => Object.values(weekData).forEach(addLectureVocab));
+            } else if (allData[selectedWeek]) {
+                if (selectedLesson === 'random') {
+                    Object.values(allData[selectedWeek]).forEach(addLectureVocab);
+                } else if (allData[selectedWeek][selectedLesson]) {
+                    addLectureVocab(allData[selectedWeek][selectedLesson]);
+                }
+            }
+            return shuffleArray(vocabPool);
+        };
+
+        const startQuiz = () => {
+            currentQuizData = getQuizData();
+            if (currentQuizData.length < 4) {
+                alert("Not enough vocabulary (at least 4 words) to start the quiz for this selection.");
+                return;
+            }
+            currentQuestionIndex = 0;
+            score = 0;
+            selectionContainer.classList.add('hidden');
+            quizContainer.classList.remove('hidden');
+            buildQuizUI();
+            displayQuestion();
+        };
+        
+        const buildQuizUI = () => {
+            quizContainer.innerHTML = `
+                <canvas id="confetti-canvas"></canvas>
+                <div class="sticky top-0 bg-slate-50 py-3 z-10">
+                    <div class="flex justify-between items-center bg-white p-3 rounded-xl shadow-md">
+                        <button id="back-btn" class="bg-slate-200 text-slate-700 font-bold py-2 px-4 rounded-lg hover:bg-slate-300 transition duration-300 text-sm">&larr; Back</button>
+                        <div id="category-display" class="text-center text-xs text-slate-500 font-semibold flex-grow mx-2 truncate"></div>
+                        <div id="score" class="text-sm font-bold text-slate-700 whitespace-nowrap">Score: 0 / 0</div>
+                    </div>
+                </div>
+
+                <div class="card-container h-48 sm:h-56 my-6">
+                    <div id="card" class="card">
+                        <div class="card-face card-front bg-white rounded-xl shadow-lg text-center">
+                            <p id="question-word" class="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-800 px-2"></p>
+                        </div>
+                        <div class="card-face card-back bg-white rounded-xl shadow-lg text-center overflow-y-auto">
+                            <p id="answer-word" class="text-xl md:text-2xl font-bold text-slate-800 mb-2"></p>
+                            <p id="answer-meaning" class="text-md md:text-lg text-slate-600 mb-3"></p>
+                            <p id="sample-sentence-ko" class="text-sm text-slate-500 italic"></p>
+                            <p id="sample-sentence-en" class="text-xs text-slate-400 italic mt-1"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="options-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4"></div>
+                <button id="next-question-btn" class="w-full mt-6 bg-green-500 text-white font-bold py-3 px-4 rounded-lg hover:bg-green-600 transition duration-300 shadow-md hidden">Next Question</button>
+            `;
+            document.getElementById('back-btn').addEventListener('click', goBackToSelection);
+            document.getElementById('next-question-btn').addEventListener('click', nextQuestion);
+        };
+
+        const displayQuestion = () => {
+            if (currentQuestionIndex >= currentQuizData.length) {
+                showFinalScore();
+                return;
+            }
+            answered = false;
+            const card = document.getElementById('card');
+            const nextQuestionBtn = document.getElementById('next-question-btn');
+            
+            if(card) card.classList.remove('is-flipped');
+            if(nextQuestionBtn) nextQuestionBtn.classList.add('hidden');
+            updateScore();
+            
+            const currentWord = currentQuizData[currentQuestionIndex];
+            
+            document.getElementById('category-display').textContent = `${selectedWeekText} / ${selectedLessonText} / ${currentWord.category}`;
+            document.getElementById('question-word').textContent = currentWord.front;
+
+            let options = [currentWord.back];
+            let allButCurrent = currentQuizData.filter(item => item.front !== currentWord.front);
+            allButCurrent = shuffleArray(allButCurrent);
+            for (let i = 0; options.length < 4 && i < allButCurrent.length; i++) {
+                if (!options.includes(allButCurrent[i].back)) {
+                    options.push(allButCurrent[i].back);
+                }
+            }
+            while (options.length < 4) { options.push(`Invalid Option ${options.length}`); }
+            
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            shuffleArray(options).forEach(optionText => {
+                const optionBtn = document.createElement('button');
+                optionBtn.className = 'option-card bg-white p-4 rounded-lg text-center cursor-pointer shadow-md text-slate-700 transition duration-200 border border-slate-100';
+                optionBtn.textContent = optionText;
+                optionBtn.onclick = () => selectAnswer(optionText, currentWord.back);
+                optionsContainer.appendChild(optionBtn);
+            });
+        };
+
+        const selectAnswer = (selected, correct) => {
+            if (answered) return;
+            answered = true;
+            const isCorrect = selected === correct;
+
+            if (isCorrect) {
+                score++;
+                correctSound.play().catch(e => {});
+                triggerConfetti();
+            } else {
+                wrongSound.play().catch(e => {});
+            }
+            
+            revealAnswer();
+            updateScore();
+            highlightOptions(selected, correct);
+            document.getElementById('next-question-btn').classList.remove('hidden');
+        };
+        
+        const highlightOptions = (selected, correct) => {
+            const optionsContainer = document.getElementById('options-container');
+            Array.from(optionsContainer.children).forEach(button => {
+                button.disabled = true;
+                if(button.textContent === correct) {
+                    button.className = 'option-card bg-green-200 border-2 border-green-500 p-4 rounded-lg text-center shadow-lg text-green-800 font-bold';
+                } else if (button.textContent === selected) {
+                    button.className = 'option-card bg-red-200 border-2 border-red-500 p-4 rounded-lg text-center shadow-lg text-red-800';
+                } else {
+                    button.className = 'option-card bg-slate-100 p-4 rounded-lg text-center shadow-md opacity-50 text-slate-500';
+                }
+            });
+        };
+        
+        const revealAnswer = () => {
+            const currentWord = currentQuizData[currentQuestionIndex];
+            if (!currentWord) return;
+            document.getElementById('answer-word').textContent = currentWord.front;
+            document.getElementById('answer-meaning').textContent = currentWord.back;
+            document.getElementById('sample-sentence-ko').textContent = `"${currentWord.sentence_ko || ''}"`;
+            document.getElementById('sample-sentence-en').textContent = `"${currentWord.sentence_en || ''}"`;
+            document.getElementById('card').classList.add('is-flipped');
+        };
+
+        const nextQuestion = () => {
+            currentQuestionIndex++;
+            displayQuestion();
+        };
+
+        const showFinalScore = () => {
+             quizContainer.innerHTML = `
+                <div class="text-center bg-white p-8 rounded-xl shadow-lg">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-800 mb-4">Quiz Complete!</h2>
+                    <p class="text-lg sm:text-xl text-slate-600 mb-6">Your final score is ${score} out of ${currentQuizData.length}.</p>
+                    <button id="restart-quiz-btn" class="w-full bg-indigo-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-indigo-700 transition duration-300">Try Again</button>
+                </div>
+            `;
+            document.getElementById('restart-quiz-btn').addEventListener('click', goBackToSelection);
+        };
+        
+        const goBackToSelection = () => {
+            quizContainer.classList.add('hidden');
+            selectionContainer.classList.remove('hidden');
+            quizContainer.innerHTML = '';
+        };
+
+        const updateScore = () => {
+            const scoreDisplay = document.getElementById('score');
+            if (scoreDisplay) scoreDisplay.textContent = `Score: ${score} / ${currentQuizData.length}`;
+        };
+
+        const shuffleArray = (array) => {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        };
+
+        function triggerConfetti() {
+            const canvas = document.getElementById('confetti-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+            let confetti = [];
+            
+            for (let i = 0; i < 100; i++) {
+                confetti.push({
+                    x: canvas.width / 2, y: canvas.height / 2, r: Math.random() * 3 + 1,
+                    dx: Math.random() * 14 - 7, dy: Math.random() * -15 - 5,
+                    color: `hsl(${Math.random() * 360}, 90%, 60%)`, opacity: 1,
+                });
+            }
+            
+            function animateConfetti() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                let stillAnimating = false;
+                confetti.forEach(c => {
+                    if (c.opacity > 0 && c.y < canvas.height) {
+                        stillAnimating = true;
+                        c.dy += 0.4; c.x += c.dx; c.y += c.dy; c.opacity -= 0.02;
+                        if (c.opacity > 0) {
+                            ctx.globalAlpha = c.opacity;
+                            ctx.beginPath(); ctx.fillStyle = c.color;
+                            ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2, false);
+                            ctx.fill(); ctx.closePath();
+                        }
+                    }
+                });
+                if (stillAnimating) requestAnimationFrame(animateConfetti);
+                else ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+            animateConfetti();
+        }
+        
+        weekSelect.addEventListener('change', updateLessonDropdown);
+        startQuizBtn.addEventListener('click', startQuiz);
+        fetchData();
+    })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+{
+"Basic Mechanics Midterm": {
+"Week 2": {
+"Mechanical Design Process": [
+{
+"qE": "The design process of archaeologists is carried out in the order of preparation, excavation, evaluation, and explanation.",
+"qK": "고고학자들의 설계 프로세스는 준비, 발굴, 평가, 설명의 순으로 수행한다.",
+"o": ["O (True / 참)", "X (False / 거짓)"],
+"a": 0,
+"eE": "This accurately outlines the procedural steps used in archaeological design processes as a comparison to engineering design.",
+"eK": "이는 공학 설계와 비교하여 고고학적 설계 프로세스에서 사용되는 절차적 단계를 정확하게 설명합니다."
+},
+{
+"qE": "During the detailed design stage of mechanical design, product layout, material selection, and system simulation are performed.",
+"qK": "기계설계중에 상세설계단계에서는 제품 배치도, 재료 선택, 시스템 시뮬레이션 등을 수행한다.",
+"o": ["O (True / 참)", "X (False / 거짓)"],
+"a": 0,
+"eE": "The detailed design phase specifically involves finalizing layouts, selecting exact materials, and running CAD/CAE simulations to verify the design.",
+"eK": "상세 설계 단계에서는 레이아웃을 마무리하고 정확한 재료를 선택하며 CAD/CAE 시뮬레이션을 실행하여 설계를 검증합니다."
+},
+{
+"qE": "Filtering ideas, deriving a few optimal design concepts, and analyzing CAD modeling and prototypes correspond to convergent thinking.",
+"qK": "아이디어들을 선별하고 소수의 최적 설계 개념을 도출하고, CAD 모델링 및 시제품등에 분석은 수렴적 사고에 해당된다.",
+"o": ["O (True / 참)", "X (False / 거짓)"],
+"a": 0,
+"eE": "Convergent thinking is the process of narrowing down multiple ideas to select the single best solution for detailed analysis.",
+"eK": "수렴적 사고는 여러 아이디어를 좁혀 상세 분석을 위한 최상의 단일 솔루션을 선택하는 과정입니다."
+},
+{
+"qE": "During a mechanical engineer's documentation work, the act of gaining authority over technology utilizes design patents, utility patents, etc.",
+"qK": "기계공학자의 문서화 작업중에, 기술에 대한 권한을 가지는 행위는 의장특허, 실용특허 등을 활용한다.",
+"o": ["O (True / 참)", "X (False / 거짓)"],
+"a": 0,
+"eE": "Proper documentation is essential for protecting intellectual property and securing exclusive rights through patents.",
+"eK": "적절한 문서화는 지적 재산권을 보호하고 특허를 통해 독점적 권리를 확보하는 데 필수적입니다."
+}
+]
+},
+"Week 4": {
+"Calculations & Consistency": [
+{
+"qE": "It is an incomplete and inaccurate rule-of-thumb calculation, but it is better than nothing. Because this calculation can be performed quickly and informally, it is also called a simple calculation.",
+"qK": "불완전하고 부정확한 주먹구구식 계산이지만 없는 것보다 낫다. 이 계산은 비공식적으로 신속히 수행할 수 있으므로 간이 계산이라고도 한다.",
+"o": ["O (True / 참)", "X (False / 거짓)"],
+"a": 0,
+"eE": "This refers to engineering estimations or 'back-of-the-envelope' calculations, which are crucial for quick feasibility checks.",
+"eK": "이는 공학적 추정 또는 '대략적인 계산'을 의미하며, 빠른 타당성 검토에 매우 중요합니다."
+},
+{
+"qE": "Dimensional consistency means that the numerical values and related units on both sides of the equation's equal sign must match.",
+"qK": "차원 일치(dimensional consistency)란 방정식 등호 양쪽의 수치값과 관련 단위가 일치해야 함을 의미한다.",
+"o": ["O (True / 참)", "X (False / 거짓)"],
+"a": 0,
+"eE": "All terms in an equation must ultimately reduce to identical units to be physically and mathematically valid.",
+"eK": "방정식의 모든 항은 물리적, 수학적으로 유효하려면 궁극적으로 동일한 단위로 환원되어야 합니다."
+},
+{
+"qE": "The precision of a number is half the size of the last significant digit used to represent that number.",
+"qK": "어떤 숫자의 정확도(precision)는 그 숫자를 나타내는 데 사용된 마지막 유효숫자 크기의 절반이다.",
+"o": ["O (True / 참)", "X (False / 거짓)"],
+"a": 0,
+"eE": "Precision defines the level of exactness and is bounded by the smallest measurement unit's fraction.",
+"eK": "정밀도는 정확도의 수준을 정의하며 가장 작은 측정 단위의 비율에 의해 제한됩니다."
+},
+{
+"qE": "Significant digits are numbers known to be accurate and reliable from the perspective of the margin of error present in the given information, approximation process, and the calculation itself.",
+"qK": "유효숫자(significant digits)는 주어진 정보, 근사과정, 계산 자체에 존재하는 오차범위의 관점에서 정확하고 신뢰할 만하다고 알려진 숫자이다.",
+"o": ["O (True / 참)", "X (False / 거짓)"],
+"a": 0,
+"eE": "Significant digits represent the actual meaningful information drawn from an engineering measurement.",
+"eK": "유효숫자는 공학적 측정에서 도출된 실제 의미 있는 정보를 나타냅니다."
+}
+]
+},
+"Week 5": {
+"Data Analysis Methods": [
+{
+"qE": "After inputting the data, organize and match the number of digits for each data value by item.",
+"qK": "데이터를 입력후, 데이터 값을 항목별로 자릿수를 정리하여 일치시킨다.",
+"o": ["O (True / 참)", "X (False / 거짓)"],
+"a": 0,
+"eE": "Formatting data for clarity, such as matching decimal places, is the first step in effective data organization.",
+"eK": "소수점 자리를 맞추는 등 명확성을 위해 데이터를 정리하는 것이 효과적인 데이터 구성의 첫 번째 단계입니다."
+},
+{
+"qE": "In the experimental data, if you first find the mass and then the displacement, you must calculate the load using the mass to be able to obtain the graph for F=kx.",
+"qK": "실험 데이터에서 먼저 질량을 찾고 변위를 찾은 경우, F=kx 그래프를 얻으려면 질량을 사용하여 하중을 계산해야 합니다.",
+"o": ["O (True / 참)", "X (False / 거짓)"],
+"a": 0,
+"eE": "Mass must be converted to a force (Load = mass × gravity) before it can be plotted against displacement to find the spring constant (k).",
+"eK": "변위에 대한 그래프를 그려 스프링 상수(k)를 찾으려면 질량을 힘(하중 = 질량 × 중력가속도)으로 변환해야 합니다."
+},
+{
+"qE": "By using a commercial program to find the equation of the trendline, it is possible to predict values in parts or intervals that were not measured.",
+"qK": "상용프로그램을 활용하여, 추세선의 수식을 구하면 측정하지 않은 부분 혹은 구간에서도 예측이 가능하다.",
+"o": ["O (True / 참)", "X (False / 거짓)"],
+"a": 0,
+"eE": "Trendlines (like Hooke's Law slope) allow engineers to interpolate or extrapolate data reliably.",
+"eK": "추세선(후크의 법칙 기울기 등)을 통해 엔지니어는 데이터를 안정적으로 보간하거나 외삽할 수 있습니다."
+}
+]
+},
+"Week 6": {
+"Trigonometry & Vectors": [
+{
+"qE": "The Law of Sines for trigonometric functions is A/sin a = B/sin b = C/sin c.",
+"qK": "삼각함수의 사인법칙은 A/sin a=B/sin b=C/sin c 이다.",
+"o": ["O (True / 참)", "X (False / 거짓)"],
+"a": 0,
+"eE": "The law of sines is crucial for calculating the resultant force of non-right angled triangles in vector additions.",
+"eK": "사인 법칙은 벡터 덧셈에서 직각이 아닌 삼각형의 합력을 계산하는 데 중요합니다."
+},
+{
+"qE": "A scalar represents only magnitude, and includes mass, length, etc.",
+"qK": "스칼라는 크기만을 나타내며, 질량, 길이등이 있다.",
+"o": ["O (True / 참)", "X (False / 거짓)"],
+"a": 0,
+"eE": "Scalars are defined completely by size alone, requiring no directional context.",
+"eK": "스칼라는 오직 크기로만 완전히 정의되며 방향 컨텍스트가 필요하지 않습니다."
+},
+{
+"qE": "The components of a vector include magnitude, direction, and point of application.",
+"qK": "벡터의 구성요소는 크기, 방향, 작용점을 가지고 있다.",
+"o": ["O (True / 참)", "X (False / 거짓)"],
+"a": 0,
+"eE": "Unlike scalars, physical force vectors must be anchored to an origin and have a specified angle and strength.",
+"eK": "스칼라와 달리 물리적 힘 벡터는 원점에 고정되어야 하며 지정된 각도와 강도를 가져야 합니다."
+},
+{
+"qE": "Vector A and Vector -A have the same magnitude but opposite directions.",
+"qK": "벡터 A 와 벡터 -A는 크기는 같고, 방향이 반대이다.",
+"o": ["O (True / 참)", "X (False / 거짓)"],
+"a": 0,
+"eE": "A negative sign applied to a vector flips its direction 180 degrees while preserving its length.",
+"eK": "벡터에 적용된 음수 기호는 길이를 유지하면서 방향을 180도 뒤집습니다."
+},
+{
+"qE": "To find the resultant vector of two or more vectors, the parallelogram method or the polygon method can be used.",
+"qK": "2개이상의 벡터의 합성 벡터를 구하기 위하여, 평행사변형법 혹은 다각형법을 사용하면 된다.",
+"o": ["O (True / 참)", "X (False / 거짓)"],
+"a": 0,
+"eE": "These graphical and algebraic methods form the foundation of resolving multiple acting forces.",
+"eK": "이러한 그래픽 및 대수적 방법은 여러 작용력을 해결하는 기반을 형성합니다."
+}
+]
+},
+"Week 7": {
+"Force Vectors": [
+{
+"qE": "The design process for a mechanical system is generally system modeling, system analysis, and system behavior prediction.",
+"qK": "기계시스템 설계 순서는 일반적으로 시스템 모델링, 시스템 해석, 시스템 거동 예측으로 한다.",
+"o": ["O (True / 참)", "X (False / 거짓)"],
+"a": 0,
+"eE": "These three stages are the core lifecycle for transitioning a concept into a verified physical reality.",
+"eK": "이 세 가지 단계는 개념을 검증된 물리적 현실로 전환하기 위한 핵심 라이프사이클입니다."
+},
+{
+"qE": "Newton's 3 laws are the law of inertia, the law of acceleration, and the law of action-reaction.",
+"qK": "뉴턴의 3개 법칙은 관성의 법칙, 가속도의 법칙, 작용 반작용의 법칙이다.",
+"o": ["O (True / 참)", "X (False / 거짓)"],
+"a": 0,
+"eE": "These form the absolute foundation of classical mechanics and static equilibrium.",
+"eK": "이들은 고전 역학 및 정적 평형의 절대적인 기초를 형성합니다."
+},
+{
+"qE": "The Cartesian vector notation method is a way of expressing vectors using unit vectors i and j.",
+"qK": "카테시안 벡터 표기방법은 단위벡터 i, j를 활용하여 표기하는 것이다.",
+"o": ["O (True / 참)", "X (False / 거짓)"],
+"a": 0,
+"eE": "Decomposition into unit vectors 'i' (x-axis) and 'j' (y-axis) simplifies the addition of complex angled forces.",
+"eK": "단위 벡터 'i'(x축)와 'j'(y축)로의 분해는 복잡한 각도 힘의 덧셈을 단순화합니다."
+}
+]
+},
+"Week 8": {
+"Midterm Preparations": [
+{
+"qE": "The problem-solving process is based on three main steps: approach, solution, and discussion.",
+"qK": "문제해결 풀이 단계는 접근방법, 풀이, 검토의 3단계가 기본이다.",
+"o": ["O (True / 참)", "X (False / 거짓)"],
+"a": 0,
+"eE": "This workflow prevents calculation errors and ensures theoretical findings match real-world expectations.",
+"eK": "이 워크플로우는 계산 오류를 방지하고 이론적 결과가 실제 기대치와 일치하도록 보장합니다."
+},
+{
+"qE": "The Mars Climate Orbiter loss incident is a famous case caused by a communication problem involving unit conversion.",
+"qK": "화성 기후 탐사위성 실종 사건은 단위환산의 의사소통 문제로 발생한 유명한 사건이다.",
+"o": ["O (True / 참)", "X (False / 거짓)"],
+"a": 0,
+"eE": "The loss was directly attributed to a mismatch between pound-seconds (USCS) and Newton-seconds (SI).",
+"eK": "이 손실은 파운드-초(USCS)와 뉴턴-초(SI) 간의 불일치에 직접적으로 기인했습니다."
+},
+{
+"qE": "There are two systems of units: the International System of Units (SI) and the U.S. Customary System (USCS).",
+"qK": "단위계에는 국제단위계(SI)와 미국전통단위계(USCS)가 있다.",
+"o": ["O (True / 참)", "X (False / 거짓)"],
+"a": 0,
+"eE": "Engineers must be fluent in converting between these two globally dominant systems.",
+"eK": "엔지니어는 세계적으로 우세한 이 두 시스템 간의 변환에 능숙해야 합니다."
+},
+{
+"qE": "In the International System of Units, if it is represented as length (m), mass (kg), and time (s), it is a base unit.",
+"qK": "국제단위계에서 길이(m), 질량(kg), 시간(s) 등으로 표시되면 기본단위계이다.",
+"o": ["O (True / 참)", "X (False / 거짓)"],
+"a": 0,
+"eE": "These form the MKS system, serving as the foundation for all derived engineering units (like Newtons and Joules).",
+"eK": "이것들은 MKS 시스템을 형성하며 모든 파생 공학 단위(뉴턴, 줄 등)의 기초가 됩니다."
+}
+]
+}
+}
+}

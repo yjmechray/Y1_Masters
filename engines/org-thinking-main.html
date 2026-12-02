@@ -1,0 +1,472 @@
+<!-- Created by YJU_Mech_RAY for the Greater Glory and Honor to GOD!!! -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style id="offline-mobile-fix">
+  html, body { max-width: 100% !important; overflow-x: clip; -webkit-overflow-scrolling: touch; }
+  body { min-height: 100%; padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
+  #app-root { min-height: 0 !important; height: 100vh !important; height: 100dvh !important; }
+</style>
+<script>(function(){
+  const LOCAL_MAP = {"urls": {"https://raw.githubusercontent.com/yjmechray/Organizational_Behavior/refs/heads/main/Org_Behavior_Midterms.json": "Organizational_Behavior/Org_Behavior_Midterms.json", "https://raw.githubusercontent.com/yjmechray/Organizational_Behavior/main/Org_Behavior_Midterms.json": "Organizational_Behavior/Org_Behavior_Midterms.json", "https://raw.githubusercontent.com/yjmechray/Organizational_Behavior/refs/heads/main/Org_Behavior_Finals.json": "Organizational_Behavior/Org_Behavior_Finals.json", "https://raw.githubusercontent.com/yjmechray/Organizational_Behavior/main/Org_Behavior_Finals.json": "Organizational_Behavior/Org_Behavior_Finals.json"}, "files": {"org_behavior_midterms.json": "Organizational_Behavior/Org_Behavior_Midterms.json", "org_behavior_finals.json": "Organizational_Behavior/Org_Behavior_Finals.json"}};
+  const origFetch = window.fetch.bind(window);
+  window.fetch = function(input, init) {
+    try {
+      const raw = typeof input === 'string' ? input : (input && input.url ? input.url : String(input));
+      const clean = raw.split('?')[0].split('#')[0];
+      if (window.parent && window.parent !== window && typeof window.parent.__OFFLINE_HUB_RESOLVE_FETCH__ === 'function') {
+        const synced = window.parent.__OFFLINE_HUB_RESOLVE_FETCH__(clean);
+        if (synced !== null) {
+          return Promise.resolve(new Response(synced, { status: 200, statusText: 'OK', headers: { 'Content-Type': 'application/json; charset=utf-8' } }));
+        }
+      }
+      let key = LOCAL_MAP.urls[clean] || LOCAL_MAP.files[clean.split('/').pop().toLowerCase()];
+      if (key) return origFetch('../data/' + key);
+    } catch (e) {}
+    return origFetch(input, init);
+  };
+})();</script>
+<script src="../vendor/tailwind-3.4.17.js"></script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Organisational Thinking Exam Review Hub</title>
+
+
+<style>
+body{font-family:'Inter',sans-serif;background:radial-gradient(circle at top left,#eef2ff 0%,#f3f4f6 45%,#f8fafc 100%);color:#1f2937}
+.glass{background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-radius:1.25rem;border:1px solid rgba(226,232,240,.9);box-shadow:0 10px 25px -5px rgba(15,23,42,.06)}
+.mode-card{transition:all .22s ease}
+.mode-card:hover:not(.off){transform:translateY(-3px);box-shadow:0 14px 26px -8px rgba(79,70,229,.18)}
+.correct{border-color:#10b981!important;background:#ecfdf5!important;color:#065f46!important}
+.incorrect{border-color:#ef4444!important;background:#fef2f2!important;color:#991b1b!important}
+.hidden{display:none!important}
+.fade{animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.fbtn{padding:.32rem .85rem;border-radius:9999px;font-size:.8rem;font-weight:600;transition:all .15s;background:#fff;color:#475569;border:1px solid #e2e8f0;cursor:pointer}
+.fbtn:hover{background:#f1f5f9;border-color:#cbd5e1}
+.fbtn.act-i{background:#4f46e5;color:#fff;border-color:#4f46e5;box-shadow:0 2px 6px rgba(79,70,229,.3)}
+.fbtn.act-t{background:#0f766e;color:#fff;border-color:#0f766e;box-shadow:0 2px 6px rgba(15,118,110,.3)}
+.obadge{min-width:1.7rem;height:1.7rem;border-radius:.45rem;display:inline-flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;background:#f1f5f9;color:#475569;margin-right:.75rem;flex-shrink:0}
+.correct .obadge{background:#10b981;color:#fff}
+.incorrect .obadge{background:#ef4444;color:#fff}
+</style>
+</head>
+<body class="min-h-screen flex flex-col items-center py-7 px-4 sm:px-6">
+
+<header class="mb-6 text-center max-w-4xl w-full">
+  <div id="h-badge" class="inline-block bg-indigo-100 text-indigo-800 text-xs px-3.5 py-1.5 rounded-full font-bold tracking-wider uppercase mb-2.5">ORGANISATIONAL THINKING • MASTER REVIEW HUB</div>
+  <h1 id="h-title" class="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-1.5 tracking-tight">Organisational Thinking Review</h1>
+  <p id="h-sub" class="text-slate-500 text-sm sm:text-base">Choose your exam deck below — Updated</p>
+</header>
+
+<main class="w-full max-w-4xl glass p-5 sm:p-8 flex flex-col min-h-[580px]">
+
+  <!-- 1. LANDING / MODE SELECTION -->
+  <section id="scr-home" class="fade flex flex-col justify-between flex-grow py-1">
+    <div class="text-center mb-7">
+      <h2 class="text-2xl font-bold text-slate-800 mb-1.5">Welcome back! I am MAIA.</h2>
+      <p class="text-slate-600 max-w-2xl mx-auto text-sm sm:text-base">Select either the <strong>Midterm Archive</strong> (Weeks 1–7) or <strong>Finals Mode</strong> (Week 7 overlap through Week 14).</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-7">
+      <!-- Midterm Card -->
+      <div id="card-midterms" class="mode-card flex flex-col justify-between bg-white rounded-2xl border-2 border-indigo-100 p-6 shadow-sm">
+        <div>
+          <div class="flex items-center justify-between mb-3.5">
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">WEEKS 1 – 7</span>
+            <span id="st-midterms" class="text-xs font-semibold text-slate-500">Syncing...</span>
+          </div>
+          <h3 class="text-xl font-extrabold text-slate-900 mb-1.5">Midterm Mode</h3>
+          <p class="text-sm text-slate-500 leading-relaxed mb-4">Foundational organisational thinking &amp; behavior concepts, culture, global mindset, perception, attribution, personality, EQ, and motivation theories.</p>
+          <div id="meta-midterms" class="flex flex-wrap gap-2 mb-5 text-xs text-slate-500"><span class="bg-slate-100 px-2.5 py-1 rounded-md">Loading deck...</span></div>
+        </div>
+        <button id="btn-midterms" onclick="launchMode('midterms')" disabled class="w-full py-3.5 px-5 rounded-xl font-bold text-sm text-white bg-slate-300 cursor-not-allowed transition-all">Syncing Midterms...</button>
+      </div>
+
+      <!-- Finals Card -->
+      <div id="card-finals" class="mode-card flex flex-col justify-between bg-white rounded-2xl border-2 border-teal-100 p-6 shadow-sm">
+        <div>
+          <div class="flex items-center justify-between mb-3.5">
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-teal-50 text-teal-800 border border-teal-200">WEEKS 7 – 14 • FINALS</span>
+            <span id="st-finals" class="text-xs font-semibold text-slate-500">Syncing...</span>
+          </div>
+          <h3 class="text-xl font-extrabold text-slate-900 mb-1.5">Finals Mode</h3>
+          <p class="text-sm text-slate-500 leading-relaxed mb-4">Covers Week 7 overlap through Week 14 (Lessons 1 &amp; 2), combining official True/False drills and curated Multiple Choice concepts.</p>
+          <div id="meta-finals" class="flex flex-wrap gap-2 mb-5 text-xs text-slate-500"><span class="bg-slate-100 px-2.5 py-1 rounded-md">Checking repository...</span></div>
+        </div>
+        <button id="btn-finals" onclick="launchMode('finals')" disabled class="w-full py-3.5 px-5 rounded-xl font-bold text-sm text-white bg-slate-300 cursor-not-allowed transition-all">Syncing Finals...</button>
+      </div>
+    </div>
+
+    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="flex flex-wrap justify-center sm:justify-start gap-x-4 gap-y-1.5 text-xs font-medium text-slate-600">
+        <span>⚡ Week, Lesson &amp; Format Filters</span>
+        <span>🧠 Dedicated Memory Hooks</span>
+        <span>⇄ Shuffle &amp; Retry Missed</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-2 shrink-0">
+        <a href="https://drive.google.com/drive/folders/1tIpwFol_WNjFv0Gw3J1K7wx5IuoYegaS?usp=drive_link" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-teal-700 hover:text-teal-900 bg-teal-50 hover:bg-teal-100 border border-teal-200 px-3.5 py-2 rounded-lg transition-colors">🎬 Video &amp; Audio Explainers ↗</a>
+        <button id="btn-sync" onclick="syncAll()" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 bg-white border border-indigo-200 px-3.5 py-2 rounded-lg transition-colors">↻ Update Question Pool</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ACTIVE QUIZ SCREEN -->
+  <section id="scr-quiz" class="hidden fade flex-grow flex-col">
+    <div class="flex flex-wrap items-center justify-between gap-2.5 mb-4 pb-3.5 border-b border-slate-200">
+      <button onclick="goHome()" class="text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 px-3.5 py-2 rounded-lg transition-colors">← Switch Exam Mode</button>
+      <div class="flex items-center gap-2 flex-wrap">
+        <span id="retry-tag" class="hidden text-xs font-bold bg-rose-100 text-rose-700 border border-rose-200 px-3 py-1 rounded-full">Retrying Missed</span>
+        <button id="btn-shuf" onclick="toggleShuffle()" class="text-xs font-semibold px-3 py-2 rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition-all">⇄ Shuffle: OFF</button>
+        <button id="btn-fvis" onclick="toggleFilters()" class="text-xs font-semibold px-3 py-2 rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition-all">Hide Filters</button>
+      </div>
+    </div>
+
+    <div id="f-panel" class="mb-5 bg-slate-50 border border-slate-200 p-4 rounded-xl space-y-3.5">
+      <div>
+        <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">1. Select Week</p>
+        <div id="f-week" class="flex flex-wrap gap-1.5"></div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-2 border-t border-slate-200">
+        <div>
+          <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">2. Select Lesson</p>
+          <div id="f-lesson" class="flex flex-wrap gap-1.5"></div>
+        </div>
+        <div>
+          <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">3. Question Format</p>
+          <div id="f-type" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap justify-between items-center gap-3 mb-5 pb-3.5 border-b border-slate-100">
+      <div>
+        <span id="q-track" class="text-xs sm:text-sm font-bold text-slate-400 tracking-wider uppercase block"></span>
+        <div class="flex items-center gap-2 mt-1">
+          <span id="q-tag" class="text-xs font-bold text-indigo-700 bg-indigo-50 border border-indigo-100 px-2.5 py-0.5 rounded-md"></span>
+          <span id="q-type" class="text-xs font-semibold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-md"></span>
+        </div>
+      </div>
+      <div class="flex flex-col items-end">
+        <span id="q-score" class="text-sm font-bold text-slate-700 mb-1">Score: 0</span>
+        <div class="h-2.5 w-36 bg-slate-200 rounded-full overflow-hidden">
+          <div id="q-prog" class="h-full bg-indigo-600 transition-all duration-300 rounded-full" style="width:0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 id="q-text" class="text-lg sm:text-2xl font-bold mb-5 text-slate-900 leading-snug"></h3>
+    <div id="q-opts" class="grid grid-cols-1 gap-3 mb-5 flex-grow content-start"></div>
+
+    <!-- MAIA Explanation + Memory Hook Callout -->
+    <div id="exp-wrap" class="hidden fade mb-5 space-y-2.5">
+      <div class="border-l-4 border-indigo-500 bg-indigo-50/85 p-4 rounded-r-xl">
+        <h4 class="font-bold text-indigo-950 text-sm mb-1">ⓘ MAIA's Explanation</h4>
+        <p id="exp-main" class="text-indigo-900 text-sm leading-relaxed whitespace-pre-line"></p>
+      </div>
+      <div id="hook-box" class="hidden border-l-4 border-amber-500 bg-amber-50/90 p-4 rounded-r-xl">
+        <h4 class="font-bold text-amber-900 text-xs uppercase tracking-wider mb-1">🧠 Memory Hook</h4>
+        <p id="hook-txt" class="text-amber-950 text-sm leading-relaxed font-medium"></p>
+      </div>
+    </div>
+
+    <div class="flex justify-between items-center mt-auto pt-4 border-t border-slate-100">
+      <button id="btn-prev" onclick="move(-1)" class="text-slate-500 hover:text-indigo-600 font-semibold px-4 py-2 rounded-lg transition-colors opacity-40 cursor-not-allowed text-sm" disabled>← Previous</button>
+      <span class="hidden sm:inline text-xs text-slate-400">Keys: 1–4 to answer • Enter for next</span>
+      <button id="btn-next" onclick="move(1)" class="bg-slate-900 hover:bg-black text-white font-semibold py-2.5 px-6 rounded-xl transition-all hidden shadow-md text-sm">Next Question →</button>
+    </div>
+  </section>
+
+  <!-- 3. RESULTS SCREEN -->
+  <section id="scr-res" class="hidden text-center fade py-8 flex-col items-center justify-center flex-grow">
+    <div class="inline-flex items-center justify-center w-16 h-16 bg-indigo-100 text-indigo-600 text-3xl font-bold rounded-full mb-4">✓</div>
+    <h2 class="text-3xl font-extrabold text-slate-900 mb-1.5">Review Complete!</h2>
+    <p id="res-label" class="text-xs font-bold uppercase tracking-wider text-indigo-600 mb-4"></p>
+    <div id="res-score" class="text-xl mb-5 text-slate-700 font-medium max-w-lg"></div>
+    <div id="res-chips" class="flex flex-wrap justify-center gap-2.5 mb-7 text-xs font-semibold"></div>
+    <div class="flex flex-wrap justify-center gap-3">
+      <button id="btn-retry" onclick="retryMissed()" class="hidden bg-rose-600 hover:bg-rose-700 text-white font-bold py-3 px-5 rounded-xl shadow-md transition-all text-sm">Retry Missed</button>
+      <button onclick="retake()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-5 rounded-xl shadow-md transition-all text-sm">Retake Selection</button>
+      <button onclick="goHome()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3 px-5 rounded-xl transition-all text-sm">Back to Modes</button>
+    </div>
+  </section>
+</main>
+
+<footer class="mt-6 text-center text-xs text-slate-400 pb-6">YJU Global Engineering Masters • Powered by MAIA (v3)</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const MODES={
+  midterms:{
+    name:'Midterm Mode',badge:'MIDTERM ARCHIVE • WEEKS 1–7',title:'Organisational Thinking — Midterms Review',
+    sub:'Master Deck (Weeks 1–7 • Lectures & ETC Expansion)',accent:'i',
+    url:'https://raw.githubusercontent.com/yjmechray/Organizational_Behavior/refs/heads/main/Org_Behavior_Midterms.json'
+  },
+  finals:{
+    name:'Finals Mode',badge:'FINALS EXAM PREP • WEEKS 7–14',title:'Organisational Thinking — Finals Review',
+    sub:'Weeks 7–14 (Lesson 1 & 2 • True/False + Curated MCQs)',accent:'t',
+    url:'https://raw.githubusercontent.com/yjmechray/Organizational_Behavior/refs/heads/main/Org_Behavior_Finals.json'
+  }
+};
+
+// App State
+const decks={midterms:null,finals:null};
+let mode=null,master=[],quiz=[],missedSrc=[],idx=0,ans=[],answered=false,retryMode=false;
+let fW='ALL',fL='ALL',fT='ALL',shuf=false,fOpen=true;
+
+// Utilities
+const isTF=q=>q&&Array.isArray(q.options)&&q.options.length===2&&q.options.map(o=>String(o).trim().toUpperCase()).includes('TRUE')&&q.options.map(o=>String(o).trim().toUpperCase()).includes('FALSE');
+const hasTok=(s,t)=>!!s&&new RegExp(`\\b${t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}\\b`,'i').test(s);
+const sortTags=(set,p)=>Array.from(set).sort((a,b)=>{
+  if(a==='ALL')return -1;if(b==='ALL')return 1;if(a==='ETC')return 1;if(b==='ETC')return -1;
+  const na=parseInt(a.replace(p,''),10),nb=parseInt(b.replace(p,''),10);
+  return(!isNaN(na)&&!isNaN(nb))?na-nb:a.localeCompare(b);
+});
+function shufArr(a){const c=[...a];for(let i=c.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[c[i],c[j]]=[c[j],c[i]];}return c;}
+function prepDeck(list){
+  let out=list.map(q=>{
+    const c={...q,options:Array.isArray(q.options)?[...q.options]:[]};
+    if(shuf&&!isTF(c)&&c.options.length>1){
+      const paired=shufArr(c.options.map((t,i)=>({t,ok:i===c.correctAnswerIndex})));
+      c.options=paired.map(x=>x.t);c.correctAnswerIndex=paired.findIndex(x=>x.ok);
+    }
+    return c;
+  });
+  return shuf?shufArr(out):out;
+}
+function parseExp(raw){
+  const txt=raw||'No explanation provided.';
+  const m=txt.match(/(?:^|\s*)\u{1F9E0}\s*MEMORY HOOK:\s*/u);
+  if(!m)return{main:txt.trim(),hook:null};
+  return{main:txt.slice(0,m.index).trim()||txt.trim(),hook:txt.slice(m.index+m[0].length).trim()||null};
+}
+
+// GitHub Repository Sync
+async function fetchDeck(k){
+  const m=MODES[k],st=$(`st-${k}`),meta=$(`meta-${k}`),btn=$(`btn-${k}`),card=$(`card-${k}`);
+  st.innerHTML='<span class="text-slate-400">● Syncing...</span>';
+  btn.disabled=true;btn.className='w-full py-3.5 px-5 rounded-xl font-bold text-sm text-white bg-slate-300 cursor-not-allowed transition-all';
+  btn.textContent=`Syncing ${m.name}...`;
+  try{
+    const res=await fetch(`${m.url}?t=${Date.now()}`,{headers:{Accept:'application/json'}});
+    if(!res.ok)throw new Error(res.status===404?'NOT_FOUND':`HTTP ${res.status}`);
+    const data=await res.json();
+    if(!Array.isArray(data)||!data.length)throw new Error('EMPTY');
+    decks[k]=data;
+    const tf=data.filter(isTF).length,mcq=data.length-tf,ws=new Set();
+    data.forEach(q=>{const x=(q.tag||'').match(/\b(W\d+)\b/i);if(x)ws.add(x[1].toUpperCase());});
+    const sw=sortTags(ws,'W'),rng=sw.length>1?`${sw[0]}–${sw[sw.length-1]}`:(sw[0]||'Deck');
+    card.classList.remove('off');
+    st.innerHTML='<span class="text-emerald-600">● Live &amp; Synced</span>';
+    meta.innerHTML=`<span class="bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md font-semibold">${data.length} Qs</span><span class="bg-slate-100 px-2.5 py-1 rounded-md">${mcq} MCQ</span><span class="bg-slate-100 px-2.5 py-1 rounded-md">${tf} T/F</span><span class="bg-slate-100 px-2.5 py-1 rounded-md">${rng}</span>`;
+    const cls=m.accent==='t'?'bg-teal-600 hover:bg-teal-700':'bg-indigo-600 hover:bg-indigo-700';
+    btn.disabled=false;btn.className=`w-full py-3.5 px-5 rounded-xl font-bold text-sm text-white ${cls} shadow-md cursor-pointer transition-all`;
+    btn.textContent=`Launch ${m.name} →`;
+  }catch(e){
+    decks[k]=null;card.classList.add('off');
+    if(e.message==='NOT_FOUND'){
+      st.innerHTML='<span class="text-amber-600">● Awaiting JSON</span>';
+      meta.innerHTML='<span class="bg-amber-50 text-amber-800 border border-amber-200 px-2.5 py-1 rounded-md">Tap Sync to activate</span>';
+      btn.textContent='Waiting for Deck';
+    }else{
+      st.innerHTML='<span class="text-rose-600">● Sync Error</span>';
+      meta.innerHTML=`<span class="bg-rose-50 text-rose-700 px-2.5 py-1 rounded-md">Failed to load (${e.message})</span>`;
+      btn.textContent='Unavailable';
+    }
+  }
+}
+async function syncAll(){
+  const b=$('btn-sync');b.disabled=true;b.classList.add('opacity-50');
+  await Promise.allSettled([fetchDeck('midterms'),fetchDeck('finals')]);
+  b.disabled=false;b.classList.remove('opacity-50');
+}
+window.onload=syncAll;
+
+// Mode Launch & Navigation
+function showScreen(id){
+  ['scr-home','scr-quiz','scr-res'].forEach(s=>{
+    const el=$(s),on=s===id;
+    el.classList.toggle('hidden',!on);
+    if(s!=='scr-home')el.classList.toggle('flex',on);
+  });
+}
+function launchMode(k){
+  if(!decks[k])return;
+  mode=k;master=decks[k];retryMode=false;$('retry-tag').classList.add('hidden');
+  const m=MODES[k],isT=m.accent==='t';
+  $('h-badge').textContent=m.badge;$('h-title').textContent=m.title;$('h-sub').textContent=m.sub;
+  $('h-badge').className=`inline-block ${isT?'bg-teal-100 text-teal-800':'bg-indigo-100 text-indigo-800'} text-xs px-3.5 py-1.5 rounded-full font-bold tracking-wider uppercase mb-2.5`;
+  $('q-prog').className=`h-full ${isT?'bg-teal-600':'bg-indigo-600'} transition-all duration-300 rounded-full`;
+  fW=fL=fT='ALL';buildFilters();showScreen('scr-quiz');applyFilters();
+}
+function goHome(){
+  mode=null;retryMode=false;
+  $('h-badge').className='inline-block bg-indigo-100 text-indigo-800 text-xs px-3.5 py-1.5 rounded-full font-bold tracking-wider uppercase mb-2.5';
+  $('h-badge').textContent='ORGANISATIONAL THINKING • MASTER REVIEW HUB';
+  $('h-title').textContent='Organisational Thinking Review';
+  $('h-sub').textContent='Choose your exam deck below — Updated';
+  showScreen('scr-home');
+}
+
+// Filters
+const actCls=()=>mode==='finals'?'act-t':'act-i';
+function mkPill(box,label,active,cb){
+  const b=document.createElement('button');
+  b.className=`fbtn ${active?actCls():''}`;b.textContent=label;
+  b.onclick=()=>{
+    box.querySelectorAll('.fbtn').forEach(x=>x.classList.remove('act-i','act-t'));
+    b.classList.add(actCls());retryMode=false;$('retry-tag').classList.add('hidden');cb();
+  };
+  box.appendChild(b);
+}
+function buildFilters(){
+  const bw=$('f-week'),bl=$('f-lesson'),bt=$('f-type');
+  bw.innerHTML=bl.innerHTML=bt.innerHTML='';
+  const ws=new Set(['ALL']),ls=new Set(['ALL']);let hM=false,hTF=false;
+  master.forEach(q=>{
+    const t=q.tag||'';
+    const wm=t.match(/\b(W\d+)\b/i);if(wm)ws.add(wm[1].toUpperCase());
+    const lm=t.match(/\b(L\d+)\b/i);if(lm)ls.add(lm[1].toUpperCase());
+    if(/\bETC\b/i.test(t))ls.add('ETC');
+    if(isTF(q))hTF=true;else hM=true;
+  });
+  sortTags(ws,'W').forEach(w=>mkPill(bw,w==='ALL'?'All Weeks':`Week ${w.slice(1)}`,w==='ALL',()=>{fW=w;applyFilters();}));
+  sortTags(ls,'L').forEach(l=>mkPill(bl,l==='ALL'?'All Lessons':(l==='ETC'?'ETC / Extra':`Lesson ${l.slice(1)}`),l==='ALL',()=>{fL=l;applyFilters();}));
+  [{k:'ALL',l:'All Types',s:true},{k:'MCQ',l:'Multiple Choice',s:hM},{k:'TF',l:'True / False',s:hTF}]
+    .filter(x=>x.s).forEach(x=>mkPill(bt,x.l,x.k==='ALL',()=>{fT=x.k;applyFilters();}));
+}
+function applyFilters(){
+  const sub=master.filter(q=>{
+    const t=q.tag||'';
+    const okW=fW==='ALL'||hasTok(t,fW),okL=fL==='ALL'||hasTok(t,fL);
+    const okT=fT==='ALL'||(fT==='TF'?isTF(q):!isTF(q));
+    return okW&&okL&&okT;
+  });
+  quiz=prepDeck(sub);idx=0;ans=new Array(quiz.length).fill(null);renderQ();
+}
+function toggleShuffle(){
+  shuf=!shuf;const b=$('btn-shuf');
+  b.textContent=`⇄ Shuffle: ${shuf?'ON':'OFF'}`;
+  b.className=shuf?'text-xs font-semibold px-3 py-2 rounded-lg border border-indigo-300 bg-indigo-50 text-indigo-700 transition-all':'text-xs font-semibold px-3 py-2 rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition-all';
+  if(retryMode){quiz=prepDeck(missedSrc);idx=0;ans=new Array(quiz.length).fill(null);renderQ();}else applyFilters();
+}
+function toggleFilters(){fOpen=!fOpen;$('f-panel').classList.toggle('hidden',!fOpen);$('btn-fvis').textContent=fOpen?'Hide Filters':'Show Filters';}
+
+// Quiz Rendering & Interaction
+const getScore=()=>ans.reduce((s,a,i)=>s+(a!==null&&quiz[i]&&a===quiz[i].correctAnswerIndex?1:0),0);
+function renderQ(){
+  const opts=$('q-opts'),prev=$('btn-prev'),next=$('btn-next');
+  if(!quiz.length){
+    $('q-text').textContent='No questions match your selected filters.';
+    opts.innerHTML='<div class="bg-slate-50 border border-dashed border-slate-300 rounded-xl p-7 text-center text-slate-500 text-sm">Try adjusting the Week, Lesson, or Question Format filter above.</div>';
+    $('q-track').textContent='0 OF 0';$('q-tag').textContent='N/A';$('q-type').textContent='—';
+    $('q-score').textContent='Score: 0';$('q-prog').style.width='0%';
+    $('exp-wrap').classList.add('hidden');next.classList.add('hidden');
+    prev.disabled=true;prev.classList.add('opacity-40','cursor-not-allowed');return;
+  }
+  const q=quiz[idx],tf=isTF(q);answered=ans[idx]!==null;
+  $('q-track').textContent=`QUESTION ${idx+1} OF ${quiz.length}`;
+  $('q-tag').textContent=q.tag||'Uncategorized';
+  $('q-type').textContent=tf?'True / False':'Multiple Choice';
+  $('q-score').textContent=`Score: ${getScore()} / ${quiz.length}`;
+  $('q-prog').style.width=`${((idx+1)/quiz.length)*100}%`;
+  $('q-text').textContent=q.question;
+  $('exp-wrap').classList.add('hidden');
+  prev.disabled=idx===0;prev.classList.toggle('opacity-40',idx===0);prev.classList.toggle('cursor-not-allowed',idx===0);
+
+  opts.innerHTML='';
+  opts.className=tf?'grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5 flex-grow content-start':'grid grid-cols-1 gap-3 mb-5 flex-grow content-start';
+  const abc=['A','B','C','D','E','F'];
+  (q.options||[]).forEach((txt,i)=>{
+    const b=document.createElement('button');
+    b.className='w-full text-left p-4 rounded-xl border-2 border-slate-200 bg-white transition-all font-medium text-slate-700 flex items-center focus:outline-none';
+    const bg=document.createElement('span');bg.className='obadge';bg.textContent=tf?(i+1):(abc[i]||i+1);
+    const sp=document.createElement('span');sp.className='leading-snug';sp.textContent=txt;
+    b.append(bg,sp);
+    if(answered){
+      b.disabled=true;
+      if(i===q.correctAnswerIndex)b.classList.add('correct');
+      else if(i===ans[idx])b.classList.add('incorrect');
+      else b.classList.add('opacity-55');
+    }else{
+      b.classList.add('cursor-pointer',mode==='finals'?'hover:border-teal-400':'hover:border-indigo-400',mode==='finals'?'hover:bg-teal-50/40':'hover:bg-indigo-50/40');
+      b.onclick=()=>pick(i);
+    }
+    opts.appendChild(b);
+  });
+  if(answered){showExp(q.explanation);updateNext();next.classList.remove('hidden');}else next.classList.add('hidden');
+}
+function pick(sel){
+  if(answered)return;answered=true;ans[idx]=sel;
+  const q=quiz[idx],btns=$('q-opts').children;
+  for(let i=0;i<btns.length;i++){
+    btns[i].disabled=true;
+    btns[i].classList.remove('cursor-pointer','hover:border-indigo-400','hover:bg-indigo-50/40','hover:border-teal-400','hover:bg-teal-50/40');
+    if(i===q.correctAnswerIndex)btns[i].classList.add('correct');
+    else if(i===sel)btns[i].classList.add('incorrect');
+    else btns[i].classList.add('opacity-55');
+  }
+  $('q-score').textContent=`Score: ${getScore()} / ${quiz.length}`;
+  showExp(q.explanation);updateNext();$('btn-next').classList.remove('hidden');
+}
+function showExp(raw){
+  const p=parseExp(raw);
+  $('exp-main').textContent=p.main;
+  if(p.hook){$('hook-txt').textContent=p.hook;$('hook-box').classList.remove('hidden');}
+  else $('hook-box').classList.add('hidden');
+  $('exp-wrap').classList.remove('hidden');
+}
+function updateNext(){
+  const last=idx===quiz.length-1,b=$('btn-next');
+  const finCls=mode==='finals'?'bg-teal-600 hover:bg-teal-700':'bg-indigo-600 hover:bg-indigo-700';
+  b.textContent=last?'View Results ✓':'Next Question →';
+  b.className=`${last?finCls:'bg-slate-900 hover:bg-black'} text-white font-semibold py-2.5 px-6 rounded-xl transition-all shadow-md text-sm`;
+}
+function move(d){
+  if(d<0&&idx>0){idx--;renderQ();}
+  else if(d>0){if(idx<quiz.length-1){idx++;renderQ();}else showResults();}
+}
+
+// Results & Retry Missed
+function showResults(){
+  showScreen('scr-res');
+  let sc=0,mT=0,mC=0,tT=0,tC=0;const missed=[];
+  quiz.forEach((q,i)=>{
+    const ok=ans[i]===q.correctAnswerIndex;
+    if(ok)sc++;else missed.push(q);
+    if(isTF(q)){tT++;if(ok)tC++;}else{mT++;if(ok)mC++;}
+  });
+  const pct=quiz.length?Math.round(sc/quiz.length*100):0;
+  const msg=pct>=90?'Exceptional mastery! You are exam-ready for this section.':pct>=75?'Strong performance! Drill the missed items to lock in an A+.':pct>=60?"Good progress. Revisit MAIA's Memory Hooks on tricky theories.":'Keep pushing! Use Retry Missed to turn weak spots into strengths.';
+  $('res-label').textContent=`${MODES[mode]?.name||'Review'} • ${retryMode?'Missed Drill':'Selected Deck'}`;
+  $('res-score').innerHTML=`You scored <span class="font-extrabold text-indigo-700">${sc} / ${quiz.length}</span> <span class="text-slate-300 mx-1.5">|</span> <span class="font-extrabold text-slate-900">${pct}%</span><span class="block mt-2.5 text-sm text-slate-500 font-normal">${msg}</span>`;
+  let chips='';
+  if(mT)chips+=`<span class="bg-indigo-50 text-indigo-800 border border-indigo-200 px-3 py-1 rounded-lg">MCQ: ${mC}/${mT}</span>`;
+  if(tT)chips+=`<span class="bg-teal-50 text-teal-800 border border-teal-200 px-3 py-1 rounded-lg">True/False: ${tC}/${tT}</span>`;
+  chips+=`<span class="bg-slate-100 text-slate-700 px-3 py-1 rounded-lg">Missed: ${missed.length}</span>`;
+  $('res-chips').innerHTML=chips;
+  const rb=$('btn-retry');
+  if(missed.length){rb.classList.remove('hidden');rb.textContent=`Retry Missed (${missed.length})`;}
+  else rb.classList.add('hidden');
+}
+function retryMissed(){
+  missedSrc=quiz.filter((q,i)=>ans[i]!==q.correctAnswerIndex);
+  if(!missedSrc.length)return;
+  retryMode=true;$('retry-tag').classList.remove('hidden');
+  quiz=prepDeck(missedSrc);idx=0;ans=new Array(quiz.length).fill(null);
+  showScreen('scr-quiz');renderQ();
+}
+function retake(){retryMode=false;$('retry-tag').classList.add('hidden');showScreen('scr-quiz');applyFilters();}
+
+// Keyboard Navigation
+document.addEventListener('keydown',e=>{
+  if($('scr-quiz').classList.contains('hidden')||!quiz.length)return;
+  const q=quiz[idx],n=parseInt(e.key,10);
+  if(!answered&&q&&!isNaN(n)&&n>=1&&n<=(q.options||[]).length){pick(n-1);return;}
+  if((e.key==='Enter'||e.key==='ArrowRight')&&answered){e.preventDefault();move(1);}
+  else if(e.key==='ArrowLeft'&&idx>0){e.preventDefault();move(-1);}
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,538 @@
+[
+{
+"tag": "[W1 L1]",
+"question": "What are the two foundational qualities required for effective 21st-century leadership, and how are they distinguished?",
+"options": [
+"Authority and Control",
+"Integrity and Credibility",
+"Seniority and Hierarchy",
+"Technical Skill and Power"
+],
+"correctAnswerIndex": 1,
+"explanation": "Integrity means doing what is right and being honest. Credibility means earning trust through proven competence.\n\n🧠 MEMORY HOOK: Integrity is your 'Inner Compass' (admitting a coding error). Credibility is your 'Track Record' (delivering the software on time)."
+},
+{
+"tag": "[W1 L1]",
+"question": "Which of the following describes the shift in communication patterns from past managers to future managers?",
+"options": [
+"From horizontal to vertical",
+"From vertical top-down command to multidirectional cross-communication",
+"From digital platforms to paper-based memos",
+"From open debate to strict command-and-control"
+],
+"correctAnswerIndex": 1,
+"explanation": "Past managers relied on vertical communication. Future managers utilize multidirectional communication.\n\n🧠 MEMORY HOOK: Old managers acted like 'Traffic Cops' shouting orders down a one-way street. New managers act like 'Network Hubs' connecting everyone in the system."
+},
+{
+"tag": "[W1 L1 ETC]",
+"question": "An assembly line worker notices a minor inefficiency and proactively proposes a workflow tweak that reduces material waste by 15%. In the context of a 21st-Century Horizontal Network Organization, this employee is acting as a:",
+"options": [
+"Top-down Manager",
+"Value Creator",
+"Sense-Making Device",
+"Social Insider"
+],
+"correctAnswerIndex": 1,
+"explanation": "A 'Value Creator' takes initiative to generate tangible worth, a core feature of modern horizontal organizations.\n\n🧠 MEMORY HOOK: Don't just be a 'Gear' in the machine; be the 'Engineer' who improves it. Creating worth = Value Creator."
+},
+{
+"tag": "[W1 L2]",
+"question": "According to research discussed in class (like Diana Karanza's findings), what is among the top reasons that nine out of ten startups fail?",
+"options": [
+"Lack of financial capital",
+"Poor technical talent",
+"Lack of social capital",
+"Weak product-market fit"
+],
+"correctAnswerIndex": 2,
+"explanation": "A lack of social capital (interpersonal connections, networks, mutual trust) causes 9 out of 10 startups to fail.\n\n🧠 MEMORY HOOK: Great code (Human Capital) won't save your startup if nobody trusts you enough to fund you or buy from you (Social Capital)."
+},
+{
+"tag": "[W1 L2]",
+"question": "In the model of workplace ethical behavior, which factor includes the organization's corporate strategy, ethical codes, and perceived pressure for results?",
+"options": [
+"External Organizational Influences",
+"Internal Organizational Influences",
+"Neutralizing Factors",
+"Individual Demographics"
+],
+"correctAnswerIndex": 1,
+"explanation": "Internal Organizational Influences consist of ethical codes, culture, strategy, and perceived pressure for results.\n\n🧠 MEMORY HOOK: 'Pressure to hit the monthly quota' comes from INSIDE the building. Therefore, it's an Internal Influence."
+},
+{
+"tag": "[W1 L2]",
+"question": "Lack of financial capital is among the top reasons that nine out of ten startups fail?",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 1,
+"explanation": "FALSE. According to Diana Karanza's research, a lack of social capital is a primary reason startups fail.\n\n🧠 MEMORY HOOK: 'Cash' runs out, but 'Connections' save the day. It's lack of Social Capital that kills the 90%."
+},
+{
+"tag": "[W1 L2]",
+"question": "Corporate Social Responsibility refers to the responsibility of enterprises for their impacts on society, making companies socially accountable to themselves, stakeholders, and the public?",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 0,
+"explanation": "TRUE. CSR is exactly this: full accountability for environmental, social, and economic impact.\n\n🧠 MEMORY HOOK: CSR = Company's Social Report Card. It's how society grades a business on playing nice."
+},
+{
+"tag": "[W1 L2 ETC]",
+"question": "Which form of capital represents the network of interpersonal relationships, trust, and shared vision, the lack of which is cited as the reason 90% of startups fail?",
+"options": [
+"Human Capital",
+"Financial Capital",
+"Intellectual Capital",
+"Social Capital"
+],
+"correctAnswerIndex": 3,
+"explanation": "Social Capital is 'who you know'—the trust and network of relationships.\n\n🧠 MEMORY HOOK: Human Capital is what is in your brain. Social Capital is who is in your phone contacts."
+},
+{
+"tag": "[W2 L1]",
+"question": "According to Edgar Schein’s model, corporate logos, office layouts, dress codes, and employee uniforms belong to which level of culture?",
+"options": [
+"Espoused Values",
+"Underlying Assumptions",
+"Artifacts",
+"Sense-Making Devices"
+],
+"correctAnswerIndex": 2,
+"explanation": "Artifacts represent the visible, overt, and physical manifestations of an organization.\n\n🧠 MEMORY HOOK: Think 'Artifacts' like Indiana Jones—physical objects you can see and touch (like ID badges, lanyards, and open-glass offices)."
+},
+{
+"tag": "[W2 L1]",
+"question": "Which concept of organizational analysis provides frameworks or communication tools to resolve confusion and manage uncertainty during a crisis?",
+"options": [
+"Organizational Identity",
+"Collective Commitment",
+"Social System Stability",
+"Sense-Making Device"
+],
+"correctAnswerIndex": 3,
+"explanation": "A sense-making device functions as a tool or framework that helps employees interpret complex data and navigate crisis.\n\n🧠 MEMORY HOOK: When the factory alarm blares and you are confused, the emergency manual 'makes sense' of the chaos."
+},
+{
+"tag": "[W2 L1]",
+"question": "Organizational culture refers to a system of shared assumptions, values, and beliefs that show people what is appropriate and inappropriate behavior?",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 0,
+"explanation": "TRUE. This is the foundational definition of organizational culture.\n\n🧠 MEMORY HOOK: Culture is the company's 'Operating System'. It runs in the background and dictates how every program (employee) behaves."
+},
+{
+"tag": "[W2 L1]",
+"question": "Artefacts is any overt, visible, describable aspects of the organization such as branding and logos, office design, dress code, policies and tools?",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 0,
+"explanation": "TRUE. According to Edgar Schein's model, artifacts are the top, visible level of culture.\n\n🧠 MEMORY HOOK: If you can photograph it or wear it, it's an Artifact."
+},
+{
+"tag": "[W2 L1 ETC]",
+"question": "When analyzing Williams-Sonoma's organizational culture, their explicit formal commitment to 100% eco-friendly paper sourcing and employee well-being is an example of which level of Edgar Schein’s model?",
+"options": [
+"Artifacts",
+"Underlying Assumptions",
+"Espoused Values",
+"Sense-Making Devices"
+],
+"correctAnswerIndex": 2,
+"explanation": "Espoused Values are explicitly stated, aspirational principles and missions published by leadership.\n\n🧠 MEMORY HOOK: 'Espoused' sounds like 'Exposed' or 'Spoken'. It's the values they proudly talk about on their website."
+},
+{
+"tag": "[W2 L2]",
+"question": "According to the principles of culture change (Chris Williams' insight), what is the most critical requirement for a shift in corporate culture to actually succeed?",
+"options": [
+"Issuing new policy memos",
+"Leaders actively modeling the desired behavior themselves",
+"Changing the company logo",
+"Increasing financial rewards"
+],
+"correctAnswerIndex": 1,
+"explanation": "Simply issuing memos produces little effect; leaders must actively model the desired behavior.\n\n🧠 MEMORY HOOK: You can't just email a team to 'be more creative'—the boss has to start brainstorming with them. Actions > Memos."
+},
+{
+"tag": "[W2 L2]",
+"question": "What are the three sequential stages of the organizational socialization process that turn an outsider into a social insider?",
+"options": [
+"Recruitment, Selection, Onboarding",
+"Anticipatory Socialization, Encounter, and Change & Acquisition",
+"Action, Response, and Perception of Response",
+"Identification, Commitment, and Stability"
+],
+"correctAnswerIndex": 1,
+"explanation": "Socialization occurs in three phases: Anticipatory, Encounter, and Change & Acquisition.\n\n🧠 MEMORY HOOK: A E C -> Anticipate (before job), Encounter (first day reality check), Change (mastering the job)."
+},
+{
+"tag": "[W2 L2]",
+"question": "Social insider is an employee who has successfully transitioned from an outsider to a fully integrated member of a workplace network as the core outcome of organizational management?",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 0,
+"explanation": "TRUE. This is the successful end-state of the 3-stage organizational socialization process.\n\n🧠 MEMORY HOOK: An 'Insider' is someone who finally knows all the unwritten rules and office shortcuts."
+},
+{
+"tag": "[W2 L2]",
+"question": "Stating the organizational philosophy, mission, vision are the most important parts in the process of culture change?",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 1,
+"explanation": "FALSE. Chris Williams emphasizes that merely stating values or issuing memos is not enough. Leaders must actively model it.\n\n🧠 MEMORY HOOK: Talk is cheap! Changing the mission statement on the wall does nothing if the boss doesn't change."
+},
+{
+"tag": "[W2 L2 ETC]",
+"question": "A new hire is currently undergoing orientation, figuring out how to navigate team dynamics, and managing initial reality checks about the job. Which stage of the organizational socialization process are they in?",
+"options": [
+"Anticipatory Socialization",
+"Encounter Stage",
+"Change and Acquisition",
+"Internalization Stage"
+],
+"correctAnswerIndex": 1,
+"explanation": "The Encounter Stage occurs upon initial job entry where newcomers undergo onboarding and manage role conflicts.\n\n🧠 MEMORY HOOK: The 'Encounter' stage is like a first date with the company—you are facing the reality of what you signed up for."
+},
+{
+"tag": "[W3 L1]",
+"question": "Which dimension of a Global Mindset involves emotional energy, a positive attitude toward diversity, and a willingness to engage cross-culturally?",
+"options": [
+"Intellectual Capital",
+"Psychological Capital",
+"Social Capital",
+"Financial Capital"
+],
+"correctAnswerIndex": 1,
+"explanation": "Psychological capital refers to a leader's emotional energy and positive attitude toward diversity.\n\n🧠 MEMORY HOOK: 'Psychology' deals with emotions and attitudes. It's your 'cultural battery' determining if you are excited or afraid of new cultures."
+},
+{
+"tag": "[W3 L1]",
+"question": "According to Hofstede's dimensions, how is South Korea classified?",
+"options": [
+"Individualist with Low Uncertainty Avoidance",
+"Collectivist with High Uncertainty Avoidance",
+"Individualist with High Uncertainty Avoidance",
+"Collectivist with Low Uncertainty Avoidance"
+],
+"correctAnswerIndex": 1,
+"explanation": "Hofstede classifies South Korea as Collectivist (group loyalty) and High in Uncertainty Avoidance (strict rules/structure).\n\n🧠 MEMORY HOOK: Collectivist = 'We' instead of 'I'. High Uncertainty Avoidance = 'Please give me a manual so I don't make a mistake!'"
+},
+{
+"tag": "[W3 L1]",
+"question": "Individualist cultures rely on group consultation and consensus?",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 1,
+"explanation": "FALSE. Collectivist cultures rely on group consultation. Individualist cultures prioritize personal autonomy.\n\n🧠 MEMORY HOOK: Individual = Solo. Collectivist = Group chat before making a decision."
+},
+{
+"tag": "[W3 L1]",
+"question": "Intellectual capital is one of the three important dimensions for having a global mindset?",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 0,
+"explanation": "TRUE. A global mindset requires Intellectual (knowledge), Psychological (openness), and Social (relationships) capital.\n\n🧠 MEMORY HOOK: I.P.S. -> Intellect to know, Psychology to accept, Social to connect."
+},
+{
+"tag": "[W3 L2]",
+"question": "What term describes a situation where a society displays two opposing values at the same time, such as being deeply traditional while maintaining cutting-edge digital technology?",
+"options": [
+"Culture Shock",
+"Cultural Paradox",
+"Sense-Making Device",
+"Cognitive Bias"
+],
+"correctAnswerIndex": 1,
+"explanation": "A cultural paradox exists when a society displays two opposing values at the same time.\n\n🧠 MEMORY HOOK: 'Paradox' means a contradiction. Example: Respecting 500-year-old traditions while using 5G smartphones."
+},
+{
+"tag": "[W3 L2]",
+"question": "What is the psychological and emotional disorientation experienced when an employee returns to their origin country after living abroad?",
+"options": [
+"Anticipatory Socialization",
+"Culture Shock",
+"Burnout",
+"Reentry Shock / Reverse Culture Shock"
+],
+"correctAnswerIndex": 3,
+"explanation": "Reentry shock is the disorientation experienced when returning to the origin country.\n\n🧠 MEMORY HOOK: Imagine moving back into your childhood bedroom after college—it looks the same, but YOU changed, making it feel totally weird."
+},
+{
+"tag": "[W3 L2]",
+"question": "Cultural Paradox is the ability to understand, interpret, and adapt effectively to people from different cultural backgrounds?",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 1,
+"explanation": "FALSE. That is the definition of Cross-Cultural Competence. A Cultural Paradox refers to a culture exhibiting opposing traits simultaneously.\n\n🧠 MEMORY HOOK: Adapting = Competence. Being two opposite things at once = Paradox."
+},
+{
+"tag": "[W3 L2]",
+"question": "Asocial means having a lack of motivation or desire to engage in social interaction, along with a strong preference for solitary activities?",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 0,
+"explanation": "TRUE. An asocial person prefers solitary activities.\n\n🧠 MEMORY HOOK: Anti-social means against society (hostile). Asocial just means 'I want to stay home and play video games alone.'"
+},
+{
+"tag": "[W4 L1]",
+"question": "What is the second stage of the Social Information Processing Model of Perception, where the brain organizes information into schemata and stereotypes?",
+"options": [
+"Selective Attention / Comprehension",
+"Encoding and Simplification",
+"Storage and Retention",
+"Retrieval and Response"
+],
+"correctAnswerIndex": 1,
+"explanation": "In Stage 2 (Encoding and Simplification), sensory cues are translated using schemata and stereotypes.\n\n🧠 MEMORY HOOK: Imagine taking a massive raw video file and 'Encoding' it into a small MP4 so your brain can watch it quickly."
+},
+{
+"tag": "[W4 L1]",
+"question": "When the information is selected and translated into a mental representation that the brain can understand is called Encoding and Simplification?",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 0,
+"explanation": "TRUE. This is the exact definition of the second stage of perception.\n\n🧠 MEMORY HOOK: Translating chaos into a simple mental file = Encoding/Simplifying."
+},
+{
+"tag": "[W4 L1]",
+"question": "Social Perception is the idea of recognizing and understanding the emotions of others in your environment?",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 1,
+"explanation": "FALSE. Recognizing emotions is Empathy. Social Perception is the broader process of interpreting environmental stimuli and actions.\n\n🧠 MEMORY HOOK: Emotion reading = Empathy. Reading the whole situation/room = Perception."
+},
+{
+"tag": "[W4 L1 ETC]",
+"question": "In the Social Perception model, what term describes the mental structures of stored knowledge that the brain uses to organize and interpret information quickly?",
+"options": [
+"Artifacts",
+"Espoused Values",
+"Schemata",
+"Internal Attributions"
+],
+"correctAnswerIndex": 2,
+"explanation": "Schemata (or schemas) are mental structures used to quickly categorize stimuli.\n\n🧠 MEMORY HOOK: A 'Schemata' is like a mental blueprint. When you walk into a classroom, your 'classroom schemata' tells you to sit down and face the board."
+},
+{
+"tag": "[W4 L2]",
+"question": "Under Kelley’s Covariation Model of Attribution, if an employee performs poorly on a task, but all other colleagues performing the exact same task also perform poorly, what is the consensus level and attribution?",
+"options": [
+"Low consensus; Internal attribution",
+"High consensus; External attribution",
+"High consensus; Internal attribution",
+"Low consensus; External attribution"
+],
+"correctAnswerIndex": 1,
+"explanation": "When everyone behaves the same way, consensus is HIGH. High consensus points to an external situational cause.\n\n🧠 MEMORY HOOK: If ONE guy crashes the forklift, he's a bad driver (Internal). If EVERYONE crashes the forklift, the brakes are broken (High Consensus -> External)."
+},
+{
+"tag": "[W4 L2]",
+"question": "An employee attributes their project success to personal intelligence but blames poor weather and equipment failure for project delays. What cognitive bias is this employee displaying?",
+"options": [
+"Fundamental Attribution Bias",
+"Self-Serving Bias",
+"Halo Effect",
+"Horn Effect"
+],
+"correctAnswerIndex": 1,
+"explanation": "Self-serving bias is taking personal credit for success while attributing failures to external factors.\n\n🧠 MEMORY HOOK: 'I am a genius when we win, but it was the software's fault when we lost.' That serves the ego -> Self-Serving Bias."
+},
+{
+"tag": "[W4 L2]",
+"question": "External attributions explains that link an action to a person's inner traits, abilities, or motives.",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 1,
+"explanation": "FALSE. External attributions link actions to environmental forces.\n\n🧠 MEMORY HOOK: External = Outside the body (weather, broken tools). Internal = Inside the body (lazy, smart)."
+},
+{
+"tag": "[W4 L2]",
+"question": "Personality is your age, gender, sexual orientation, physical ability, ethnicity, and race.",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 1,
+"explanation": "FALSE. Age, gender, and race are considered 'Internal Dimensions' of diversity, not personality.\n\n🧠 MEMORY HOOK: Personality is how you act (introvert/extrovert). Internal dimensions are demographics you are born with."
+},
+{
+"tag": "[W5 L1]",
+"question": "Self-Concept answers the question, 'How should I act here?'",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 1,
+"explanation": "FALSE. Self-Concept answers 'Who am I?'. Self-Monitoring answers 'How should I act here?'\n\n🧠 MEMORY HOOK: Concept = Who am I? Monitoring = Scanning the room to figure out how to behave."
+},
+{
+"tag": "[W5 L1]",
+"question": "Self-Monitoring answers the question, 'Can I do this?'",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 1,
+"explanation": "FALSE. Self-Efficacy answers 'Can I do this?'.\n\n🧠 MEMORY HOOK: Efficacy = Efficiency/Ability. Do I have the ability to fix this motor? That's Self-Efficacy."
+},
+{
+"tag": "[W5 L1 ETC]",
+"question": "Which Big Five personality trait reflects dependability, responsibility, achievement orientation, and persistence, serving as the strongest predictor of job performance?",
+"options": [
+"Extraversion",
+"Agreeableness",
+"Conscientiousness",
+"Openness to Experience"
+],
+"correctAnswerIndex": 2,
+"explanation": "Conscientiousness reflects dependability and persistence.\n\n🧠 MEMORY HOOK: A 'Conscientious' student is the one who always brings the safety goggles, checks the code twice, and never misses a deadline."
+},
+{
+"tag": "[W5 L2]",
+"question": "Self-awareness, self-regulation, empathy, and social skills are the four pillars of emotional intelligence?",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 1,
+"explanation": "FALSE. There are FIVE pillars of emotional intelligence: Self-awareness, Self-regulation, Motivation, Empathy, and Social skills.\n\n🧠 MEMORY HOOK: Don't forget 'Motivation'! Without it, the other 4 pillars collapse."
+},
+{
+"tag": "[W5 L2]",
+"question": "Spatial visualization remember pairs of ideas and facts?",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 1,
+"explanation": "FALSE. Associative memory remembers pairs of ideas. Spatial visualization is the ability to mentally manipulate shapes.\n\n🧠 MEMORY HOOK: Spatial = Space/Shapes (like mentally rotating a 3D CAD design). Associative = Associating two facts together."
+},
+{
+"tag": "[W5 L2 ETC]",
+"question": "What is the primary difference between Cognitive Intelligence (IQ) and Emotional Intelligence (EQ)?",
+"options": [
+"EQ is stable from birth, IQ is trained.",
+"IQ stays relatively stable throughout life, whereas EQ can be deliberately trained and strengthened over time.",
+"Both are fixed at birth.",
+"Both are easily trained in adulthood."
+],
+"correctAnswerIndex": 1,
+"explanation": "Unlike IQ, which stays relatively stable, EQ is a flexible discipline that can be improved over time.\n\n🧠 MEMORY HOOK: Your brain processor speed (IQ) is mostly hardware. Your empathy (EQ) is software that gets frequent updates with practice."
+},
+{
+"tag": "[W6 L1]",
+"question": "Employee motivation rests on a combination of baseline financial security, intrinsic psychological fulfillment, and a supportive workplace culture?",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 0,
+"explanation": "TRUE. Employee motivation is holistic, requiring both extrinsic security and intrinsic fulfillment.\n\n🧠 MEMORY HOOK: You need the 'Bread' (paycheck security) AND the 'Roses' (psychological fulfillment) to stay motivated."
+},
+{
+"tag": "[W6 L1]",
+"question": "The second stage of Maslow's Need Hierarchy Theory is about Love and Belonging?",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 1,
+"explanation": "FALSE. The second stage is Safety Needs. Love and Belonging is the third stage.\n\n🧠 MEMORY HOOK: Maslow's order: 1. Food/Water -> 2. Lock the Door (Safety) -> 3. Hug someone (Love)."
+},
+{
+"tag": "[W6 L2]",
+"question": "Intrinsic motivation comes from personal satisfaction or the enjoyment of a task.",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 0,
+"explanation": "TRUE. Intrinsic motivation comes from within, such as pure enjoyment.\n\n🧠 MEMORY HOOK: 'IN-trinsic' = 'IN-side'. Doing it because it's fun, not because you are getting paid."
+},
+{
+"tag": "[W6 L2]",
+"question": "Job satisfaction is an employee's overall sense of contentment, fulfillment, and positive emotional alignment with their career.",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 0,
+"explanation": "TRUE. Job satisfaction broadly encompasses emotional and psychological contentment regarding work.\n\n🧠 MEMORY HOOK: Satisfaction isn't just not quitting; it's genuinely feeling aligned and positive about Monday mornings."
+},
+{
+"tag": "[W7 L1]",
+"question": "Valence is the belief that successful performance will lead to a specific outcome or reward?",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 1,
+"explanation": "FALSE. The belief that performance leads to reward is 'Instrumentality'. Valence refers to the actual value or desire placed on that reward.\n\n🧠 MEMORY HOOK: 'Valence' sounds like 'Value'. Do I actually value the free pizza they are offering as a reward?"
+},
+{
+"tag": "[W7 L1]",
+"question": "In Adam's Equity Theory of Motivation, the employee calculate the ratio of what they put into their job versus what they get out of it, and then compare this ratio to their peers or colleagues?",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 0,
+"explanation": "TRUE. Adam's Equity theory relies on comparing one's input-to-output ratio to referent others.\n\n🧠 MEMORY HOOK: 'Equity' = 'Equal'. If I work 10 hours and get $10, and my coworker works 2 hours and gets $10, it's unequal and my motivation dies."
+},
+{
+"tag": "[W7 L2]",
+"question": "Motivation through goal setting has been developed primarily by psychologists Edwin Latham and Gary Locke?",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 1,
+"explanation": "FALSE. The Goal-Setting Theory was primarily developed by Edwin Locke and Gary Latham, not the other way around!\n\n🧠 MEMORY HOOK: The names are Locke & Latham (L&L), but make sure you match the right first names: Edwin Locke, Gary Latham."
+},
+{
+"tag": "[W7 L2]",
+"question": "Leaders must break complex goals down into smaller, manageable sub-targets so the employee stays confident?",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 0,
+"explanation": "TRUE. Breaking large, overwhelming goals into sub-targets maintains motivation and builds self-efficacy.\n\n🧠 MEMORY HOOK: You can't eat an elephant in one bite. 'Task Complexity' requires breaking it down so the team doesn't panic."
+},
+{
+"tag": "[W7 L2 ETC]",
+"question": "Under Goal-Setting theory, which term describes the deep personal dedication and determination an employee maintains toward reaching a set target, even when facing obstacles?",
+"options": [
+"Expectancy",
+"Goal Commitment",
+"Valence",
+"Self-Monitoring"
+],
+"correctAnswerIndex": 1,
+"explanation": "Goal Commitment is the level of personal dedication applied to reaching a goal.\n\n🧠 MEMORY HOOK: You can set a goal to go to the gym, but turning off your phone and actually going requires 'Commitment'."
+}
+]

@@ -1,0 +1,551 @@
+<!-- Created by YJU_Mech_RAY for the Greater Glory and Honor to GOD!!! -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style id="offline-mobile-fix">
+  html, body { max-width: 100% !important; overflow-x: clip; -webkit-overflow-scrolling: touch; }
+  body { min-height: 100%; padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
+  #app-root { min-height: 0 !important; height: 100vh !important; height: 100dvh !important; }
+</style>
+<script>(function(){
+  const LOCAL_MAP = {"urls": {"https://raw.githubusercontent.com/yjmechray/Mechatronics/refs/heads/main/Mechatronics_Midterms.json": "Mechatronics/Mechatronics_Midterms.json", "https://raw.githubusercontent.com/yjmechray/Mechatronics/main/Mechatronics_Midterms.json": "Mechatronics/Mechatronics_Midterms.json", "https://raw.githubusercontent.com/yjmechray/Mechatronics/refs/heads/main/Mechatronics_Finals.json": "Mechatronics/Mechatronics_Finals.json", "https://raw.githubusercontent.com/yjmechray/Mechatronics/main/Mechatronics_Finals.json": "Mechatronics/Mechatronics_Finals.json", "https://raw.githubusercontent.com/yjmechray/Mechatronics/refs/heads/main/Mechatronics_Glossary.json": "Mechatronics/Mechatronics_Glossary.json", "https://raw.githubusercontent.com/yjmechray/Mechatronics/main/Mechatronics_Glossary.json": "Mechatronics/Mechatronics_Glossary.json"}, "files": {"mechatronics_midterms.json": "Mechatronics/Mechatronics_Midterms.json", "mechatronics_finals.json": "Mechatronics/Mechatronics_Finals.json", "mechatronics_glossary.json": "Mechatronics/Mechatronics_Glossary.json"}};
+  const origFetch = window.fetch.bind(window);
+  window.fetch = function(input, init) {
+    try {
+      const raw = typeof input === 'string' ? input : (input && input.url ? input.url : String(input));
+      const clean = raw.split('?')[0].split('#')[0];
+      if (window.parent && window.parent !== window && typeof window.parent.__OFFLINE_HUB_RESOLVE_FETCH__ === 'function') {
+        const synced = window.parent.__OFFLINE_HUB_RESOLVE_FETCH__(clean);
+        if (synced !== null) {
+          return Promise.resolve(new Response(synced, { status: 200, statusText: 'OK', headers: { 'Content-Type': 'application/json; charset=utf-8' } }));
+        }
+      }
+      let key = LOCAL_MAP.urls[clean] || LOCAL_MAP.files[clean.split('/').pop().toLowerCase()];
+      if (key) return origFetch('../data/' + key);
+    } catch (e) {}
+    return origFetch(input, init);
+  };
+})();</script>
+<script src="../vendor/tailwind-3.4.17.js"></script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>MAIA Mechatronics Quiz Engine</title>
+
+<style>
+/* Google Fonts removed for instant offline loading */
+#maia-app{font-family:'Inter','Noto Sans KR',sans-serif;background:#f8fafc;color:#0f172a;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+#maia-app button{touch-action:manipulation}
+.no-sb::-webkit-scrollbar{display:none}.no-sb{-ms-overflow-style:none;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.wk-pill{transition:all .2s ease}
+.wk-pill.act-m{background:#2563eb;color:#fff;border-color:#2563eb;box-shadow:0 4px 12px -2px rgba(37,99,235,.35)}
+.wk-pill.act-f{background:#4f46e5;color:#fff;border-color:#4f46e5;box-shadow:0 4px 12px -2px rgba(79,70,229,.35)}
+.wk-pill.act-g{background:#059669;color:#fff;border-color:#059669;box-shadow:0 4px 12px -2px rgba(5,150,105,.35)}
+.ls-tab.act-m{color:#2563eb;border-bottom-color:#2563eb;font-weight:800}
+.ls-tab.act-f{color:#4f46e5;border-bottom-color:#4f46e5;font-weight:800}
+.ls-tab.act-g{color:#059669;border-bottom-color:#059669;font-weight:800}
+.opt-btn{transition:all .2s ease}
+@media(hover:hover){.opt-btn:not(:disabled):hover{border-color:#93c5fd;background:#eff6ff;transform:translateY(-1px)}}
+.opt-btn.ok{border-color:#22c55e;background:#f0fdf4;box-shadow:0 0 0 2px #22c55e}
+.opt-btn.bad{border-color:#ef4444;background:#fef2f2;box-shadow:0 0 0 2px #ef4444}
+.fade{animation:mFade .3s ease-out forwards}@keyframes mFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.spin{border:4px solid #e2e8f0;border-top-color:#4f46e5;border-radius:50%;width:44px;height:44px;animation:mSpin .8s linear infinite}
+@keyframes mSpin{to{transform:rotate(360deg)}}
+.persp{perspective:1200px}.flip3d{transform-style:preserve-3d;transition:transform .55s cubic-bezier(.4,.2,.2,1)}
+.bf-hide{backface-visibility:hidden;-webkit-backface-visibility:hidden}.rot180{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;display:flex;flex-direction:column}
+</style>
+</head>
+<body class="bg-slate-50 m-0 p-0 overflow-x-hidden">
+<div id="maia-app" class="min-h-screen flex flex-col">
+
+<!-- Sticky Study Header -->
+<header id="hdr" class="hidden bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+  <div class="max-w-5xl mx-auto px-3 sm:px-4 pt-2.5 sm:pt-3">
+    <div class="flex items-center justify-between gap-2 mb-2 sm:mb-3">
+      <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
+        <button id="home-btn" type="button" aria-label="Back to Modes" class="flex items-center gap-1 bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 font-extrabold text-xs sm:text-sm px-2.5 sm:px-3 py-2 rounded-xl shrink-0 min-h-[38px]">
+          <span>&#8592;</span><span class="hidden sm:inline">Modes</span>
+        </button>
+        <span id="term-badge" class="text-[10px] sm:text-xs font-black uppercase px-2 sm:px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 shrink-0">Midterms</span>
+        <h1 class="text-sm sm:text-xl font-black text-slate-800 truncate">Mechatronics</h1>
+      </div>
+      <button id="mode-btn" type="button" class="text-[11px] sm:text-sm font-black bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white py-2 px-3 sm:py-2.5 sm:px-4 rounded-xl shadow-md flex items-center gap-1.5 shrink-0 uppercase tracking-wider min-h-[38px]">
+        <span>&#8635;</span><span id="mode-txt">Flashcards</span>
+      </button>
+    </div>
+    <!-- Compact W1/W2/W3 Week Pills -->
+    <div id="wk-nav" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-sb snap-x pb-1.5 sm:pb-2 -mx-3 px-3 sm:mx-0 sm:px-0"></div>
+    <!-- External Active Week Description Strip -->
+    <div id="wk-bar" class="hidden flex items-start sm:items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-2.5 sm:px-3 py-1.5 mb-1.5 sm:mb-2">
+      <div class="flex items-start sm:items-center gap-2 min-w-0">
+        <span id="wk-tag" class="text-[10px] sm:text-[11px] font-black uppercase px-2 py-0.5 rounded-md bg-blue-600 text-white shrink-0 mt-0.5 sm:mt-0">W1</span>
+        <p id="wk-desc" class="text-xs sm:text-sm font-bold text-slate-700 leading-snug break-words"></p>
+      </div>
+      <span id="wk-cnt" class="text-[10px] sm:text-[11px] font-bold text-slate-400 shrink-0 pt-0.5 sm:pt-0"></span>
+    </div>
+    <!-- Lesson Tabs -->
+    <div id="ls-nav" class="flex overflow-x-auto no-sb snap-x gap-4 sm:gap-6 -mx-3 px-3 sm:mx-0 sm:px-0"></div>
+  </div>
+</header>
+
+<main class="flex-grow max-w-5xl mx-auto w-full px-2.5 sm:px-4 py-4 sm:py-8">
+
+  <!-- 1. Landing Page (Midterms, Finals, Terminology Flashcards) -->
+  <section id="land" class="fade max-w-5xl mx-auto py-1 sm:py-6">
+    <div class="text-center mb-5 sm:mb-8">
+      <div class="inline-flex items-center gap-2 bg-white border border-slate-200 shadow-sm px-3.5 py-1 rounded-full mb-2.5 sm:mb-3">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span class="text-[11px] sm:text-xs font-extrabold uppercase tracking-widest text-slate-600">MAIA Study Hub &bull; Mechatronics</span>
+      </div>
+      <h1 class="text-2xl sm:text-5xl font-black text-slate-900 tracking-tight mb-2">Mechatronics Quiz Engine</h1>
+      <p class="text-xs sm:text-base font-medium text-slate-500 max-w-xl mx-auto px-2">"I'm here to make your study lighter!" Pick an exam track or drill the full semester glossary.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-5">
+      <button id="go-mid" type="button" class="group text-left bg-white rounded-3xl p-5 sm:p-7 border-2 border-slate-200 hover:border-blue-500 active:scale-[0.99] sm:hover:-translate-y-1 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3 sm:mb-4">
+            <span class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-blue-50 text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-colors flex items-center justify-center text-lg sm:text-xl font-black">M</span>
+            <span class="text-[10px] sm:text-[11px] font-black uppercase px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200">Live Archive</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-black text-slate-900 mb-1.5 sm:mb-2 group-hover:text-blue-600 transition-colors">Midterms Mode</h2>
+          <p class="text-xs sm:text-sm font-medium text-slate-500 mb-4 sm:mb-6 leading-relaxed">Foundations, engineering materials, microstructures, heat treatments, and casting basics.</p>
+        </div>
+        <div class="flex items-center justify-between pt-3 sm:pt-4 border-t border-slate-100">
+          <span class="text-[11px] sm:text-xs font-extrabold uppercase text-slate-400">Weeks 1 &ndash; 7</span>
+          <span class="text-xs sm:text-sm font-black text-blue-600">Launch &#8594;</span>
+        </div>
+      </button>
+
+      <button id="go-fin" type="button" class="group text-left bg-white rounded-3xl p-5 sm:p-7 border-2 border-indigo-200 hover:border-indigo-600 active:scale-[0.99] sm:hover:-translate-y-1 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3 sm:mb-4">
+            <span class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-indigo-50 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-colors flex items-center justify-center text-lg sm:text-xl font-black">F</span>
+            <span class="text-[10px] sm:text-[11px] font-black uppercase px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">Live Finals</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-black text-slate-900 mb-1.5 sm:mb-2 group-hover:text-indigo-600 transition-colors">Finals Mode</h2>
+          <p class="text-xs sm:text-sm font-medium text-slate-500 mb-4 sm:mb-6 leading-relaxed">Injection molding, lathe &amp; milling, CNC systems, NC programming, machining centers &amp; CAM.</p>
+        </div>
+        <div class="flex items-center justify-between pt-3 sm:pt-4 border-t border-slate-100">
+          <span class="text-[11px] sm:text-xs font-extrabold uppercase text-slate-400">Weeks 8 &ndash; 14</span>
+          <span class="text-xs sm:text-sm font-black text-indigo-600">Launch &#8594;</span>
+        </div>
+      </button>
+
+      <button id="go-glo" type="button" class="group text-left bg-white rounded-3xl p-5 sm:p-7 border-2 border-emerald-200 hover:border-emerald-600 active:scale-[0.99] sm:hover:-translate-y-1 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3 sm:mb-4">
+            <span class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-emerald-50 text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white transition-colors flex items-center justify-center text-lg sm:text-xl font-black">T</span>
+            <span class="text-[10px] sm:text-[11px] font-black uppercase px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">215 Terms</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-black text-slate-900 mb-1.5 sm:mb-2 group-hover:text-emerald-600 transition-colors">Terminology Cards</h2>
+          <p class="text-xs sm:text-sm font-medium text-slate-500 mb-4 sm:mb-6 leading-relaxed">Master bilingual EN/KR technical glossary flashcards with instant practice quiz mode.</p>
+        </div>
+        <div class="flex items-center justify-between pt-3 sm:pt-4 border-t border-slate-100">
+          <span class="text-[11px] sm:text-xs font-extrabold uppercase text-slate-400">Weeks 1 &ndash; 14</span>
+          <span class="text-xs sm:text-sm font-black text-emerald-600">Study Cards &#8594;</span>
+        </div>
+      </button>
+    </div>
+    <p class="text-center text-[11px] sm:text-xs font-semibold text-slate-400 mt-5 sm:mt-7">Bilingual Quizzes (EN / KR) &bull; 3D Flip Flashcards &bull; Instant MAIA Analysis</p>
+  </section>
+
+  <!-- 2. Loading UI -->
+  <div id="load" class="hidden flex flex-col items-center justify-center py-20 fade">
+    <div class="spin mb-5"></div>
+    <p id="load-txt" class="text-indigo-600 font-black text-lg mb-1 text-center">MAIA is loading...</p>
+    <p class="text-slate-400 font-medium text-sm">"I'm here to make your study lighter!"</p>
+  </div>
+
+  <!-- 3. Error UI -->
+  <div id="err" class="hidden bg-white border-2 border-red-200 rounded-3xl p-7 text-center max-w-lg mx-auto mt-8 fade shadow-sm">
+    <h2 id="err-h" class="text-2xl font-black text-slate-800 mb-2">Connection Error</h2>
+    <p id="err-msg" class="text-slate-600 mb-6 text-sm font-medium whitespace-pre-line"></p>
+    <div class="flex flex-col sm:flex-row justify-center gap-3">
+      <button id="err-home" type="button" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3 px-6 rounded-xl">Back to Modes</button>
+      <button id="retry-btn" type="button" class="bg-slate-800 hover:bg-slate-900 text-white font-bold py-3 px-6 rounded-xl shadow">Retry</button>
+    </div>
+  </div>
+
+  <!-- 4. Quiz UI -->
+  <div id="quiz" class="hidden bg-white rounded-2xl sm:rounded-3xl shadow-sm border border-slate-200 p-4 sm:p-9 fade">
+    <div class="flex flex-wrap justify-between items-center gap-2 mb-4 sm:mb-5">
+      <div class="flex items-center gap-1.5 sm:gap-2 min-w-0 max-w-full">
+        <span id="q-title" class="font-black text-blue-700 bg-blue-50 px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-sm truncate max-w-[185px] sm:max-w-md"></span>
+        <button id="shuf-btn" type="button" title="Shuffle" class="text-[11px] sm:text-xs font-extrabold text-slate-500 hover:text-indigo-600 bg-slate-100 hover:bg-indigo-50 px-2.5 py-1 rounded-full shrink-0">&#8646; Shuffle</button>
+      </div>
+      <div class="flex items-center gap-2 shrink-0 ml-auto">
+        <span class="text-[11px] sm:text-xs font-extrabold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">Score: <b id="q-score">0</b></span>
+        <span class="text-xs sm:text-sm font-black text-slate-400">Q <span id="q-cur" class="text-blue-600 text-sm sm:text-base">1</span>/<span id="q-tot">0</span></span>
+      </div>
+    </div>
+    <div class="w-full bg-slate-100 rounded-full h-2 sm:h-2.5 mb-4 sm:mb-6 overflow-hidden">
+      <div id="q-bar" class="bg-gradient-to-r from-blue-500 to-indigo-500 h-full rounded-full transition-all duration-300" style="width:25%"></div>
+    </div>
+    <div class="mb-4 sm:mb-6 bg-slate-50 p-4 sm:p-6 rounded-2xl border border-slate-100">
+      <h2 id="q-en" class="text-base sm:text-2xl font-black text-slate-900 mb-1.5 sm:mb-2 leading-snug break-words"></h2>
+      <h3 id="q-ko" class="text-xs sm:text-base text-slate-500 font-semibold leading-relaxed break-words"></h3>
+    </div>
+    <div id="opts" class="space-y-2.5 sm:space-y-3 mb-5 sm:mb-6"></div>
+    <div id="fb" class="hidden rounded-2xl p-4 sm:p-5 mb-5 sm:mb-6 border-2">
+      <div class="flex items-start gap-3">
+        <span id="fb-ico" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white shadow-sm flex items-center justify-center font-black text-base sm:text-lg shrink-0"></span>
+        <div class="min-w-0">
+          <h4 id="fb-h" class="font-black mb-1 text-xs sm:text-base uppercase tracking-wider"></h4>
+          <p id="fb-en" class="text-xs sm:text-base font-bold text-slate-800 mb-1 leading-relaxed break-words"></p>
+          <p id="fb-ko" class="text-xs sm:text-sm font-semibold text-slate-500 leading-relaxed break-words"></p>
+        </div>
+      </div>
+    </div>
+    <div class="flex justify-end pt-3 border-t border-slate-100">
+      <button id="next-btn" type="button" class="hidden w-full sm:w-auto bg-slate-800 hover:bg-slate-900 active:scale-[0.98] text-white font-black py-3.5 px-8 rounded-2xl shadow-md uppercase text-sm min-h-[48px]">Next Question</button>
+    </div>
+  </div>
+
+  <!-- 5. 3D Flashcards UI -->
+  <div id="fc" class="hidden w-full max-w-4xl mx-auto flex flex-col items-center fade">
+    <div class="w-full flex justify-between items-center gap-2 mb-3 sm:mb-4 px-1">
+      <div class="flex items-center gap-2">
+        <span class="text-xs sm:text-sm font-black text-slate-400 uppercase">Card <span id="fc-cur" class="text-indigo-600 text-base sm:text-lg">1</span> / <span id="fc-tot">0</span></span>
+        <button id="fc-shuf" type="button" title="Shuffle Cards" class="text-[11px] sm:text-xs font-extrabold text-slate-500 hover:text-indigo-600 bg-white border border-slate-200 hover:border-indigo-200 px-2.5 py-1 rounded-full shrink-0">&#8646; Shuffle</button>
+      </div>
+      <span class="text-[11px] sm:text-xs font-black text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">
+        <span class="sm:hidden">Tap to flip &bull; Swipe</span>
+        <span class="hidden sm:inline">Tap card / Space to flip</span>
+      </span>
+    </div>
+    <div id="flip-box" role="button" tabindex="0" class="w-full h-[min(58vh,420px)] min-h-[330px] sm:h-[470px] persp cursor-pointer select-none">
+      <div id="fc-in" class="relative w-full h-full flip3d rounded-3xl shadow-xl">
+        <div class="fc-face bf-hide p-5 sm:p-10 text-center bg-white rounded-3xl border-2 border-slate-100">
+          <div class="w-full h-full overflow-y-auto no-sb flex flex-col justify-center items-center">
+            <span id="fc-ico" class="px-3 min-w-[40px] h-10 sm:h-12 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center font-black text-base sm:text-xl mb-3 sm:mb-4 shrink-0">?</span>
+            <h2 id="fc-qe" class="text-base sm:text-3xl font-black text-slate-800 mb-2 sm:mb-3 leading-snug break-words"></h2>
+            <h3 id="fc-qk" class="text-xs sm:text-base text-slate-400 font-bold leading-relaxed break-words"></h3>
+          </div>
+        </div>
+        <div class="fc-face bf-hide rot180 p-4 sm:p-10 bg-gradient-to-br from-indigo-50 to-blue-50 rounded-3xl border-4 border-indigo-100">
+          <div class="w-full h-full overflow-y-auto no-sb flex flex-col justify-center">
+            <div class="text-center mb-4 sm:mb-5">
+              <p id="fc-albl" class="text-[11px] sm:text-xs font-black text-indigo-400 uppercase tracking-widest mb-1.5">Correct Answer</p>
+              <div class="bg-white inline-block px-4 py-2.5 sm:px-5 sm:py-3 rounded-2xl shadow-sm border border-indigo-100 max-w-full">
+                <h2 id="fc-ae" class="text-base sm:text-2xl font-black text-indigo-900 leading-tight break-words"></h2>
+                <h3 id="fc-ak" class="text-xs sm:text-sm font-bold text-indigo-400 mt-0.5 break-words"></h3>
+              </div>
+            </div>
+            <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-100 text-left">
+              <p id="fc-elbl" class="text-[11px] sm:text-xs font-black text-amber-500 uppercase tracking-widest mb-1.5 sm:mb-2">&#9889; MAIA's Analysis</p>
+              <p id="fc-ee" class="text-xs sm:text-base font-bold text-slate-800 mb-1.5 leading-relaxed break-words"></p>
+              <p id="fc-ek" class="text-xs sm:text-sm font-semibold text-slate-500 leading-relaxed break-words"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="flex justify-center gap-3 mt-4 sm:mt-6 w-full max-w-md">
+      <button id="fc-prev" type="button" class="w-1/2 bg-white border-2 border-slate-200 hover:border-slate-300 active:scale-[0.98] text-slate-600 font-black py-3.5 rounded-2xl disabled:opacity-35 uppercase text-xs sm:text-sm min-h-[48px]">Previous</button>
+      <button id="fc-next" type="button" class="w-1/2 bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white font-black py-3.5 rounded-2xl shadow-md uppercase text-xs sm:text-sm min-h-[48px]">Next Card</button>
+    </div>
+  </div>
+
+  <!-- 6. Results UI -->
+  <div id="res" class="hidden bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-12 text-center fade max-w-3xl mx-auto">
+    <div class="w-16 h-16 sm:w-20 sm:h-20 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl sm:text-4xl font-black">&#10003;</div>
+    <h2 id="res-h" class="text-2xl sm:text-4xl font-black text-slate-900 mb-2">Module Mastered!</h2>
+    <p class="text-xs sm:text-base text-slate-500 font-semibold mb-6 break-words">You completed <span id="res-title" class="font-black text-blue-600"></span>.</p>
+    <div class="bg-slate-50 rounded-3xl p-6 mb-7 inline-block min-w-[220px] border-2 border-slate-100">
+      <p id="res-lbl" class="text-xs font-black text-slate-400 uppercase tracking-widest mb-1">Final Score</p>
+      <p class="text-4xl sm:text-5xl font-black text-blue-600"><span id="res-sc">0</span><span class="text-2xl text-slate-300 mx-1">/</span><span id="res-tot" class="text-2xl text-slate-400">0</span></p>
+      <p id="res-pct" class="text-xs font-extrabold text-emerald-600 mt-1.5"></p>
+    </div>
+    <div class="flex flex-col sm:flex-row justify-center gap-2.5 sm:gap-3">
+      <button id="again-btn" type="button" class="w-full sm:w-auto bg-white border-2 border-slate-200 hover:border-slate-300 active:scale-[0.98] text-slate-700 font-black py-3.5 px-7 rounded-2xl uppercase text-xs sm:text-sm min-h-[48px]">Try Again</button>
+      <button id="sw-btn" type="button" class="w-full sm:w-auto bg-indigo-50 hover:bg-indigo-100 active:scale-[0.98] text-indigo-700 font-black py-3.5 px-7 rounded-2xl uppercase text-xs sm:text-sm min-h-[48px]">Flashcards</button>
+      <button id="nmod-btn" type="button" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white font-black py-3.5 px-7 rounded-2xl shadow-md uppercase text-xs sm:text-sm min-h-[48px]">Next Module</button>
+    </div>
+  </div>
+</main>
+</div>
+
+<script>
+(()=>{
+'use strict';
+// GitHub Raw JSON Sources
+const REPOS={
+  midterms:{url:"https://raw.githubusercontent.com/yjmechray/Mechatronics/refs/heads/main/Mechatronics_Midterms.json",key:"Mechatronics Midterms",lbl:"Midterms",cls:"m",badge:"bg-blue-100 text-blue-700",tag:"bg-blue-600"},
+  finals:{url:"https://raw.githubusercontent.com/yjmechray/Mechatronics/refs/heads/main/Mechatronics_Finals.json",key:"Mechatronics Finals",lbl:"Finals",cls:"f",badge:"bg-indigo-100 text-indigo-700",tag:"bg-indigo-600"},
+  glossary:{url:"https://raw.githubusercontent.com/yjmechray/Mechatronics/refs/heads/main/Mechatronics_Glossary.json",key:"Mechatronics Glossary",lbl:"Glossary",cls:"g",badge:"bg-emerald-100 text-emerald-700",tag:"bg-emerald-600"}
+};
+
+const app=document.getElementById('maia-app');
+if(!app)return;
+const $=id=>app.querySelector('#'+id);
+const views=['land','load','err','quiz','fc','res'];
+let term='midterms',data={},wk=null,ls=null,qs=[],qi=0,sc=0,ans=false,fcMode=false,flipped=false,tx=0,ty=0,swiped=false;
+
+// Show only target view(s)
+const showView=(v,hdr)=>{views.forEach(x=>$(x).classList.toggle('hidden',x!==v));$('hdr').classList.toggle('hidden',!hdr);};
+const centerTab=(nav,btn)=>{if(nav&&btn)nav.scrollTo({left:Math.max(0,btn.offsetLeft-nav.clientWidth/2+btn.clientWidth/2),behavior:'smooth'});};
+// Parse "Week 9: Injection Molding" -> {s:"W9", t:"Injection Molding"}
+function parseWk(raw,i){
+  const s=String(raw||'').trim();
+  let m=s.match(/^(?:Week|W)\s*(\d+)\s*[:\-–—]?\s*(.*)$/i)||s.match(/^(\d+)\s*주차\s*[:\-–—]?\s*(.*)$/);
+  if(m)return{s:'W'+m[1],t:m[2].trim()||'Week '+m[1]};
+  if(s.includes(':')){const p=s.split(':');return{s:p[0].trim().slice(0,8),t:p.slice(1).join(':').trim()||p[0].trim()};}
+  return{s:s.length<=6?s:'W'+(i+1),t:s};
+}
+
+// Parse legacy underscore, natural bilingual, True/False, pipe, paren, or {en,ko} options
+function parseLang(raw){
+  if(!raw)return{e:'',k:''};
+  if(typeof raw==='object')return{e:String(raw.en||raw.eng||'').replace(/_/g,' ').trim(),k:String(raw.ko||raw.kor||'').replace(/_/g,' ').trim()};
+  const t=String(raw).trim(),hasK=x=>/[가-힣]/.test(x);
+  if(t.includes('|')){const[a,b]=t.split('|').map(x=>x.replace(/_/g,' ').trim());return hasK(a)&&!hasK(b)?{e:b,k:a}:{e:a,k:b||''};}
+  if(/^True\s+O$/i.test(t))return{e:'True',k:'O (맞음)'};
+  if(/^False\s+X$/i.test(t))return{e:'False',k:'X (틀림)'};
+  const pm=t.match(/^(.+?)\s*\(([^()]*[가-힣][^()]*)\)\s*$/);
+  if(pm&&!hasK(pm[1]))return{e:pm[1].replace(/_/g,' ').trim(),k:pm[2].replace(/_/g,' ').trim()};
+  const tk=t.split(/\s+/);
+  if(tk.length>1&&tk[0].includes('_')&&!hasK(tk[0])){const r=tk.slice(1).join(' ');if(hasK(r))return{e:tk[0].replace(/_/g,' ').trim(),k:r.replace(/_/g,' ').trim()};}
+  let f=-1,l=-1;tk.forEach((w,i)=>{if(hasK(w)){if(f<0)f=i;l=i;}});
+  if(f>0)return{e:tk.slice(0,f).join(' ').replace(/_/g,' ').trim(),k:tk.slice(f).join(' ').replace(/_/g,' ').trim()};
+  if(f===0&&l<tk.length-1)return{e:tk.slice(l+1).join(' ').replace(/_/g,' ').trim(),k:tk.slice(0,l+1).join(' ').replace(/_/g,' ').trim()};
+  return{e:t.replace(/_/g,' ').trim(),k:''};
+}
+
+// Fetch selected term JSON from GitHub
+async function loadData(){
+  const cfg=REPOS[term],lbl=cfg.lbl;
+  if(!cfg.url||cfg.url.includes('PASTE_YOUR_')){
+    $('err-h').textContent=`${lbl} Repo Not Linked Yet`;
+    $('err-msg').textContent=`Upload Mechatronics_Glossary.json to your new GitHub repo, then paste its raw GitHub URL into REPOS.glossary.url inside this HTML block.`;
+    showView('err',false);return;
+  }
+  $('load-txt').textContent=`MAIA is loading Mechatronics (${lbl})...`;
+  showView('load',false);
+  try{
+    const sep=cfg.url.includes('?')?'&':'?';
+    const r=await fetch(`${cfg.url}${sep}t=${Date.now()}`);
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const j=await r.json();
+    if(cfg.key&&j[cfg.key])data=j[cfg.key];
+    else{const ks=Object.keys(j);data=(ks.length===1&&typeof j[ks[0]]==='object'&&!Array.isArray(Object.values(j[ks[0]])[0]))?j[ks[0]]:j;}
+    const wks=Object.keys(data);
+    if(!wks.length)throw new Error('Empty dataset');
+    wk=wks[0];ls=Object.keys(data[wk])[0]||null;
+    $('term-badge').textContent=lbl;
+    $('term-badge').className=`text-[10px] sm:text-xs font-black uppercase px-2.5 py-0.5 rounded-full shrink-0 ${cfg.badge}`;
+    renderNav();startSession(true);
+  }catch(e){
+    $('err-h').textContent='Connection Error';
+    $('err-msg').textContent=`Could not load Mechatronics (${lbl}). Check GitHub visibility & JSON syntax.\nDetails: ${e.message}`;
+    showView('err',false);
+  }
+}
+
+// Render compact W1/W2/W3 pills, external week title strip, and lesson tabs
+function renderNav(){
+  const cfg=REPOS[term],aCls='act-'+cfg.cls;
+  const wNav=$('wk-nav'),lNav=$('ls-nav');
+  wNav.innerHTML='';lNav.innerHTML='';
+  let actW=null,actL=null;
+  Object.keys(data).forEach((k,i)=>{
+    const p=parseWk(k,i),act=k===wk,b=document.createElement('button');
+    b.type='button';b.textContent=p.s;b.title=`${p.s}: ${p.t}`;
+    b.className=`wk-pill snap-center whitespace-nowrap px-3.5 sm:px-4 py-1.5 text-xs sm:text-sm font-black rounded-xl border-2 shrink-0 min-h-[36px] ${act?aCls:'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'}`;
+    b.onclick=()=>{if(wk===k)return;wk=k;ls=Object.keys(data[wk])[0]||null;renderNav();startSession(true);};
+    wNav.appendChild(b);
+    if(act){
+      actW=b;
+      $('wk-bar').classList.remove('hidden');
+      $('wk-tag').textContent=p.s;
+      $('wk-tag').className=`text-[10px] sm:text-[11px] font-black uppercase px-2 py-0.5 rounded-md text-white shrink-0 mt-0.5 sm:mt-0 ${cfg.tag}`;
+      $('wk-desc').textContent=p.t;
+      const cnt=Object.values(data[k]||{}).reduce((s,a)=>s+(Array.isArray(a)?a.length:0),0);
+      $('wk-cnt').textContent=`${cnt} ${cnt===1?'item':'items'}`;
+    }
+  });
+  Object.keys(data[wk]||{}).forEach(k=>{
+    const cnt=(data[wk][k]||[]).length,act=k===ls,b=document.createElement('button');
+    b.type='button';
+    b.className=`ls-tab snap-start whitespace-nowrap pb-2.5 pt-1 text-xs sm:text-sm font-bold flex items-center gap-1.5 border-b-[3px] border-transparent ${act?aCls:'text-slate-400 hover:text-slate-700'}`;
+    const sp1=document.createElement('span');sp1.textContent=k;
+    const sp2=document.createElement('span');sp2.textContent=cnt;
+    sp2.className=`text-[10px] font-black px-1.5 py-0.5 rounded-md ${act?cfg.badge:'bg-slate-100 text-slate-400'}`;
+    b.append(sp1,sp2);
+    b.onclick=()=>{if(ls===k)return;ls=k;renderNav();startSession(true);};
+    lNav.appendChild(b);
+    if(act)actL=b;
+  });
+  requestAnimationFrame(()=>{centerTab(wNav,actW);centerTab(lNav,actL);});
+}
+
+// Convert glossary {k, e, d} items into quiz items when Quiz Mode is toggled
+function normItems(raw){
+  if(!raw.length||raw[0].d===undefined)return raw.slice();
+  const wkPool=Object.values(data[wk]||{}).flat().filter(x=>x&&x.d!==undefined);
+  const allPool=wkPool.length>=4?wkPool:Object.values(data).flatMap(w=>Object.values(w||{}).flat()).filter(x=>x&&x.d!==undefined);
+  return raw.map(item=>{
+    const dist=allPool.filter(x=>x.e!==item.e).sort(()=>Math.random()-.5).slice(0,3);
+    const opts=[item,...dist].sort(()=>Math.random()-.5);
+    return{
+      isG:true,tE:item.e,tK:item.k,tD:item.d,
+      qE:item.d,qK:'알맞은 메카트로닉스 전문용어를 선택하세요.',
+      o:opts.map(x=>({en:x.e,ko:x.k})),
+      a:opts.findIndex(x=>x.e===item.e),
+      eE:`${item.e} (${item.k}) — ${item.d}`,eK:''
+    };
+  });
+}
+
+function startSession(ordered){
+  qs=normItems((data[wk]&&data[wk][ls])||[]);
+  if(!ordered)for(let i=qs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[qs[i],qs[j]]=[qs[j],qs[i]];}
+  qi=0;sc=0;ans=false;
+  const p=parseWk(wk,Math.max(Object.keys(data).indexOf(wk),0));
+  $('q-title').textContent=`${p.s} • ${ls||''}`;
+  $('q-tot').textContent=qs.length;$('fc-tot').textContent=qs.length;$('q-score').textContent='0';
+  if(!qs.length)return;
+  if(fcMode){showView('fc',true);renderFC();}else{showView('quiz',true);renderQ();}
+}
+
+function renderQ(){
+  ans=false;const q=qs[qi],box=$('opts');
+  $('q-cur').textContent=qi+1;
+  $('q-bar').style.width=((qi+1)/qs.length*100)+'%';
+  $('q-en').textContent=q.qE||'';
+  $('q-ko').textContent=q.qK||'';$('q-ko').classList.toggle('hidden',!q.qK);
+  box.innerHTML='';
+  (q.o||[]).forEach((o,i)=>{
+    const p=parseLang(o),b=document.createElement('button');
+    b.type='button';
+    b.className='opt-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-100 bg-white shadow-sm flex items-center gap-3 sm:gap-3.5 active:scale-[0.99] min-h-[54px]';
+    const letSp=document.createElement('span');
+    letSp.className='ol flex-shrink-0 w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-50 text-slate-400 font-black flex items-center justify-center border-2 border-slate-100 text-xs sm:text-sm';
+    letSp.textContent=String.fromCharCode(65+i);
+    const wrap=document.createElement('div');wrap.className='flex-grow min-w-0';
+    const eSp=document.createElement('span');eSp.className='block font-extrabold text-slate-800 text-sm sm:text-base leading-snug break-words';eSp.textContent=p.e;
+    wrap.appendChild(eSp);
+    if(p.k){const kSp=document.createElement('span');kSp.className='block text-xs sm:text-sm font-semibold text-slate-400 mt-0.5 break-words';kSp.textContent=p.k;wrap.appendChild(kSp);}
+    b.append(letSp,wrap);b.onclick=()=>pick(i);box.appendChild(b);
+  });
+  $('fb').classList.add('hidden');$('next-btn').classList.add('hidden');
+}
+
+function pick(idx){
+  if(ans)return;ans=true;
+  const q=qs[qi],ok=idx===q.a;
+  if(ok){sc++;$('q-score').textContent=sc;}
+  $('opts').querySelectorAll('button').forEach((b,i)=>{
+    b.disabled=true;const sp=b.querySelector('.ol');
+    if(i===q.a){b.classList.add('ok');sp.className='ol flex-shrink-0 w-9 h-9 rounded-xl bg-emerald-500 text-white font-black flex items-center justify-center border-2 border-emerald-500 text-sm';}
+    else if(i===idx&&!ok){b.classList.add('bad');sp.className='ol flex-shrink-0 w-9 h-9 rounded-xl bg-red-500 text-white font-black flex items-center justify-center border-2 border-red-500 text-sm';}
+    else b.classList.add('opacity-45');
+  });
+  $('fb').className=`fade rounded-2xl p-5 mb-6 border-2 ${ok?'bg-emerald-50/70 border-emerald-200':'bg-red-50/70 border-red-200'}`;
+  $('fb-ico').textContent=ok?'✓':'✕';
+  $('fb-ico').className=`w-8 h-8 rounded-full bg-white shadow-sm flex items-center justify-center font-black text-lg shrink-0 ${ok?'text-emerald-600':'text-red-500'}`;
+  $('fb-h').textContent=ok?'Spot On!':'MAIA Analysis';
+  $('fb-h').className=`font-black mb-1.5 text-sm sm:text-base uppercase tracking-wider ${ok?'text-emerald-700':'text-red-700'}`;
+  $('fb-en').textContent=q.eE||'';$('fb-ko').textContent=q.eK||'';$('fb-ko').classList.toggle('hidden',!q.eK);
+  $('next-btn').textContent=qi===qs.length-1?'View Results':'Next Question';
+  $('next-btn').classList.remove('hidden');
+}
+
+function renderFC(){
+  flipped=false;$('fc-in').classList.remove('rot180');
+  const q=qs[qi];
+  $('fc-cur').textContent=qi+1;
+  if(q.isG){
+    $('fc-ico').textContent='TERM';
+    $('fc-ico').className='px-3.5 h-9 sm:h-10 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center font-black text-xs sm:text-sm tracking-widest mb-3 sm:mb-4 shrink-0';
+    $('fc-qe').textContent=q.tE||'';
+    $('fc-qk').textContent=q.tK||'';$('fc-qk').classList.toggle('hidden',!q.tK);
+    $('fc-albl').textContent='Terminology';
+    $('fc-ae').textContent=q.tE||'';$('fc-ak').textContent=q.tK||'';$('fc-ak').classList.toggle('hidden',!q.tK);
+    $('fc-elbl').textContent='Engineering Definition';
+    $('fc-ee').textContent=q.tD||'';$('fc-ek').textContent='';$('fc-ek').classList.add('hidden');
+  }else{
+    const a=parseLang((q.o||[])[q.a]||'');
+    $('fc-ico').textContent='?';
+    $('fc-ico').className='w-10 h-10 sm:w-12 sm:h-12 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center font-black text-xl sm:text-2xl mb-3 sm:mb-4 shrink-0';
+    $('fc-qe').textContent=q.qE||'';$('fc-qk').textContent=q.qK||'';$('fc-qk').classList.toggle('hidden',!q.qK);
+    $('fc-albl').textContent='Correct Answer';
+    $('fc-ae').textContent=a.e;$('fc-ak').textContent=a.k;$('fc-ak').classList.toggle('hidden',!a.k);
+    $('fc-elbl').textContent='⚡ MAIA\'s Analysis';
+    $('fc-ee').textContent=q.eE||'';$('fc-ek').textContent=q.eK||'';$('fc-ek').classList.toggle('hidden',!q.eK);
+  }
+  $('fc-prev').disabled=qi===0;
+  $('fc-next').textContent=qi===qs.length-1?'Finish Cards':'Next Card';
+}
+
+function flipFC(){flipped=!flipped;$('fc-in').classList.toggle('rot180',flipped);}
+function stepFC(d){
+  const n=qi+d;if(n<0)return;
+  if(n>=qs.length){sc=qs.length;showRes();return;}
+  const wait=flipped?200:0;flipped=false;$('fc-in').classList.remove('rot180');
+  setTimeout(()=>{qi=n;renderFC();},wait);
+}
+
+function showRes(){
+  showView('res',true);
+  const wks=Object.keys(data),lss=Object.keys(data[wk]||{}),p=parseWk(wk,Math.max(wks.indexOf(wk),0));
+  const pct=qs.length?Math.round(sc/qs.length*100):0;
+  $('res-title').textContent=`${p.s}: ${p.t} | ${ls}`;
+  $('res-sc').textContent=sc;$('res-tot').textContent=qs.length;
+  $('res-lbl').textContent=fcMode?'Cards Reviewed':'Final Score';
+  $('res-pct').textContent=fcMode?'Great flashcard session!':(pct===100?'100% — Perfect Mastery!':pct+'% Accuracy');
+  $('res-h').textContent=fcMode?'Deck Complete!':(pct>=80?'Module Mastered!':'Good Practice Run!');
+  $('sw-btn').textContent=fcMode?'Take Quiz Now':'Review Flashcards';
+  const nb=$('nmod-btn'),nl=lss.indexOf(ls)+1,nw=wks.indexOf(wk)+1;
+  if(nl<lss.length){nb.textContent='Next Lesson';nb.onclick=()=>{ls=lss[nl];renderNav();startSession(true);};nb.classList.remove('hidden');}
+  else if(nw<wks.length){const np=parseWk(wks[nw],nw);nb.textContent='Continue to '+np.s;nb.onclick=()=>{wk=wks[nw];ls=Object.keys(data[wk])[0];renderNav();startSession(true);};nb.classList.remove('hidden');}
+  else nb.classList.add('hidden');
+}
+
+function syncModeBtn(){
+  $('mode-txt').textContent=fcMode?'Quiz Mode':'Flashcards';
+  $('mode-btn').className=`text-[11px] sm:text-sm font-black active:scale-95 text-white py-2 px-3 sm:py-2.5 sm:px-4 rounded-xl shadow-md flex items-center gap-1.5 shrink-0 uppercase tracking-wider min-h-[38px] ${fcMode?'bg-emerald-500 hover:bg-emerald-600':'bg-indigo-600 hover:bg-indigo-700'}`;
+}
+
+function init(){
+  $('go-mid').onclick=()=>{term='midterms';fcMode=false;syncModeBtn();loadData();};
+  $('go-fin').onclick=()=>{term='finals';fcMode=false;syncModeBtn();loadData();};
+  $('go-glo').onclick=()=>{term='glossary';fcMode=true;syncModeBtn();loadData();};
+  $('home-btn').onclick=()=>showView('land',false);
+  $('err-home').onclick=()=>showView('land',false);
+  $('retry-btn').onclick=loadData;
+  $('mode-btn').onclick=()=>{fcMode=!fcMode;syncModeBtn();startSession(true);};
+  $('shuf-btn').onclick=()=>startSession(false);
+  $('fc-shuf').onclick=()=>startSession(false);
+  $('next-btn').onclick=()=>{if(qi<qs.length-1){qi++;renderQ();if(window.scrollY>100)window.scrollTo({top:0,behavior:'smooth'});}else showRes();};
+  const fb=$('flip-box');
+  fb.onclick=()=>{if(swiped){swiped=false;return;}flipFC();};
+  fb.addEventListener('touchstart',e=>{if(e.touches.length===1){tx=e.touches[0].clientX;ty=e.touches[0].clientY;swiped=false;}},{passive:true});
+  fb.addEventListener('touchend',e=>{
+    if(!e.changedTouches.length)return;
+    const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
+    if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.4){swiped=true;stepFC(dx<0?1:-1);}
+  },{passive:true});
+  $('fc-prev').onclick=()=>stepFC(-1);
+  $('fc-next').onclick=()=>stepFC(1);
+  $('again-btn').onclick=()=>startSession(true);
+  $('sw-btn').onclick=()=>{fcMode=!fcMode;syncModeBtn();startSession(true);};
+  document.addEventListener('keydown',e=>{
+    if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+    if(!$('quiz').classList.contains('hidden')){
+      if(!ans){const k=e.key.toUpperCase(),i='1234'.includes(k)?+k-1:'ABCD'.indexOf(k);if(i>=0&&i<(qs[qi]?.o||[]).length){e.preventDefault();pick(i);}}
+      else if(e.key==='Enter'||e.key===' '){e.preventDefault();$('next-btn').click();}
+    }else if(!$('fc').classList.contains('hidden')){
+      if(e.key===' '||e.key==='Enter'){e.preventDefault();flipFC();}
+      else if(e.key==='ArrowRight'){e.preventDefault();stepFC(1);}
+      else if(e.key==='ArrowLeft'){e.preventDefault();stepFC(-1);}
+    }
+  });
+  syncModeBtn();showView('land',false);
+}
+document.readyState==='loading'?document.addEventListener('DOMContentLoaded',init):init();
+})();
+</script>
+</body>
+</html>

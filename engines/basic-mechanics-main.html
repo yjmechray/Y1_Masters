@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style id="offline-mobile-fix">
+  html, body { max-width: 100% !important; overflow-x: clip; -webkit-overflow-scrolling: touch; }
+  body { min-height: 100%; padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
+  #app-root { min-height: 0 !important; height: 100vh !important; height: 100dvh !important; }
+</style>
+<script>(function(){
+  const LOCAL_MAP = {"urls": {"https://raw.githubusercontent.com/yjmechray/Basic_Mechanics/refs/heads/main/Mech_Midterms_Reviewer": "Basic_Mechanics/Mech_Midterms_Reviewer.json", "https://raw.githubusercontent.com/yjmechray/Basic_Mechanics/main/Mech_Midterms_Reviewer": "Basic_Mechanics/Mech_Midterms_Reviewer.json", "https://raw.githubusercontent.com/yjmechray/Basic_Mechanics/refs/heads/main/Mech_Finals_Reviewer.json": "Basic_Mechanics/Mech_Finals_Reviewer.json", "https://raw.githubusercontent.com/yjmechray/Basic_Mechanics/main/Mech_Finals_Reviewer.json": "Basic_Mechanics/Mech_Finals_Reviewer.json"}, "files": {"mech_midterms_reviewer": "Basic_Mechanics/Mech_Midterms_Reviewer.json", "mech_finals_reviewer.json": "Basic_Mechanics/Mech_Finals_Reviewer.json"}};
+  const origFetch = window.fetch.bind(window);
+  window.fetch = function(input, init) {
+    try {
+      const raw = typeof input === 'string' ? input : (input && input.url ? input.url : String(input));
+      const clean = raw.split('?')[0].split('#')[0];
+      if (window.parent && window.parent !== window && typeof window.parent.__OFFLINE_HUB_RESOLVE_FETCH__ === 'function') {
+        const synced = window.parent.__OFFLINE_HUB_RESOLVE_FETCH__(clean);
+        if (synced !== null) {
+          return Promise.resolve(new Response(synced, { status: 200, statusText: 'OK', headers: { 'Content-Type': 'application/json; charset=utf-8' } }));
+        }
+      }
+      let key = LOCAL_MAP.urls[clean] || LOCAL_MAP.files[clean.split('/').pop().toLowerCase()];
+      if (key) return origFetch('../data/' + key);
+    } catch (e) {}
+    return origFetch(input, init);
+  };
+})();</script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Basic Mechanics Reviewer</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #f1f5f9;
+      min-height: 100vh;
+    }
+    body {
+      padding: 10px;
+    }
+    @media (min-width: 640px) {
+      body { padding: 18px 24px; }
+    }
+  </style>
+</head>
+<body>
+<div id="bm-root">
+  <style>
+    /* Google Fonts removed for instant offline loading */
+    #bm-root,#bm-root *{box-sizing:border-box}
+    #bm-root{
+      --acc:#2563eb;--acc2:#3b82f6;--acc-d:#1d4ed8;--acc-bg:#eff6ff;--acc-bd:#bfdbfe;
+      --ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--card:#ffffff;
+      font-family:'Inter','Noto Sans KR',system-ui,-apple-system,sans-serif;
+      background:#f1f5f9;color:var(--ink);width:100%;min-height:calc(100vh - 36px);
+      display:flex;flex-direction:column;border-radius:20px;overflow:hidden;
+      border:1px solid var(--line);box-shadow:0 12px 32px -10px rgba(15,23,42,.12);
+      -webkit-tap-highlight-color:transparent;line-height:1.5;text-align:left;
+      word-break:keep-all;overflow-wrap:break-word;max-width:980px;margin:0 auto
+    }
+    #bm-root .bm-fin{--acc:#4f46e5;--acc2:#6366f1;--acc-d:#4338ca;--acc-bg:#eef2ff;--acc-bd:#c7d2fe}
+    #bm-root button{font-family:inherit;cursor:pointer;border:none;background:none;padding:0;color:inherit;touch-action:manipulation}
+    #bm-root h1,#bm-root h2,#bm-root h3,#bm-root h4,#bm-root p{margin:0}
+    #bm-root .bm-hide{display:none!important}
+    #bm-root .bm-fade{animation:bmFade .24s cubic-bezier(.16,1,.3,1)}
+    @keyframes bmFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    @keyframes bmSpin{to{transform:rotate(360deg)}}
+
+    /* Landing */
+    #bm-home{
+      flex:1;display:flex;flex-direction:column;justify-content:center;width:100%;
+      padding:44px 20px;
+      background:radial-gradient(circle at 12% 0%,rgba(37,99,235,.10),transparent 42%),
+                 radial-gradient(circle at 88% 10%,rgba(79,70,229,.10),transparent 42%),#f8fafc
+    }
+    .bm-home-in{max-width:760px;width:100%;margin:0 auto}
+    .bm-hero{text-align:center;margin-bottom:32px}
+    .bm-pill{
+      display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:999px;
+      font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+      background:#fff;color:#1d4ed8;border:1px solid #dbeafe;
+      box-shadow:0 2px 6px rgba(37,99,235,.08);margin-bottom:14px
+    }
+    .bm-dot{width:7px;height:7px;border-radius:50%;background:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.2)}
+    .bm-hero h1{font-size:clamp(24px,5vw,36px);font-weight:800;letter-spacing:-.025em;color:var(--ink);margin-bottom:10px;line-height:1.18}
+    .bm-hero p{font-size:clamp(13.5px,2.5vw,15px);color:var(--muted);max-width:440px;margin:0 auto}
+    .bm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .bm-mode-btn{
+      position:relative;overflow:hidden;text-align:left;background:var(--card);
+      border:1.5px solid var(--line)!important;border-radius:18px;padding:24px!important;
+      box-shadow:0 4px 14px -4px rgba(15,23,42,.06);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+      display:flex;flex-direction:column
+    }
+    .bm-mode-btn::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;opacity:.9}
+    .m-mid::before{background:linear-gradient(90deg,#2563eb,#38bdf8)}
+    .m-fin::before{background:linear-gradient(90deg,#4f46e5,#8b5cf6)}
+    .bm-mode-btn:hover{transform:translateY(-3px);box-shadow:0 14px 26px -10px rgba(15,23,42,.14)}
+    .bm-mode-btn:active{transform:scale(.985)}
+    .m-mid:hover{border-color:#93c5fd!important}.m-fin:hover{border-color:#a5b4fc!important}
+    .bm-m-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+    .bm-m-ico{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center}
+    .m-mid .bm-m-ico{background:#eff6ff;color:#2563eb}.m-fin .bm-m-ico{background:#eef2ff;color:#4f46e5}
+    .bm-m-tag{font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:.03em}
+    .m-mid .bm-m-tag{background:#eff6ff;color:#1d4ed8}.m-fin .bm-m-tag{background:#eef2ff;color:#4338ca}
+    .bm-mode-btn h2{font-size:19px;font-weight:800;letter-spacing:-.01em;margin-bottom:6px}
+    .bm-mode-btn p{font-size:13.5px;color:var(--muted);margin-bottom:20px;flex:1}
+    .bm-m-cta{
+      font-size:13.5px;font-weight:700;display:inline-flex;align-items:center;gap:6px;
+      padding:8px 14px;border-radius:10px;align-self:flex-start
+    }
+    .m-mid .bm-m-cta{background:#eff6ff;color:#1d4ed8}.m-fin .bm-m-cta{background:#eef2ff;color:#4338ca}
+
+    /* Sticky Frosted Header */
+    #bm-engine{flex:1;display:flex;flex-direction:column}
+    .bm-hdr{
+      background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+      border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10
+    }
+    .bm-hdr-in{max-width:860px;margin:0 auto;padding:12px 16px 6px}
+    .bm-hdr-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+    .bm-hdr-l{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+    .bm-icon-btn{
+      height:36px;padding:0 11px!important;border-radius:10px;font-size:12.5px;font-weight:700;
+      display:inline-flex;align-items:center;gap:5px;white-space:nowrap;flex-shrink:0;transition:all .15s
+    }
+    .bm-back{background:#f1f5f9!important;color:#334155!important}.bm-back:hover{background:#e2e8f0!important}
+    .bm-ref{background:#fff!important;color:#475569!important;border:1px solid #cbd5e1!important}
+    .bm-ref:hover{border-color:var(--acc)!important;color:var(--acc)!important}
+    #bm-mode-title{font-size:15.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    #bm-mode-badge{font-size:10px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--acc-bg);color:var(--acc);letter-spacing:.05em;flex-shrink:0}
+    .bm-scroll{display:flex;overflow-x:auto;gap:7px;scroll-snap-type:x proximity;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch}
+    .bm-scroll::-webkit-scrollbar{display:none}
+    #bm-weeks{padding:2px 0 8px}
+    #bm-lessons{gap:6px;border-top:1px solid #f1f5f9;padding:8px 0 4px}
+    .bm-wk{
+      scroll-snap-align:center;white-space:nowrap;padding:7px 14px!important;font-size:12.5px;font-weight:700;
+      border-radius:999px;border:1px solid #cbd5e1!important;color:#475569!important;background:#fff!important;transition:all .15s
+    }
+    .bm-wk:hover{background:#f8fafc!important;border-color:#94a3b8!important}
+    .bm-wk.bm-pick{border-color:#f59e0b!important;color:#b45309!important;background:#fffbeb!important}
+    .bm-wk.active{background:linear-gradient(135deg,var(--acc),var(--acc2))!important;color:#fff!important;border-color:transparent!important;box-shadow:0 3px 10px -2px rgba(37,99,235,.4)}
+    .bm-wk.bm-pick.active{background:linear-gradient(135deg,#d97706,#f59e0b)!important;color:#fff!important;box-shadow:0 3px 10px -2px rgba(217,119,6,.45)}
+    .bm-ls{
+      scroll-snap-align:center;white-space:nowrap;padding:6px 12px!important;font-size:12.5px;font-weight:600;
+      border-radius:9px;color:#64748b!important;background:transparent!important;transition:all .15s
+    }
+    .bm-ls:hover{color:var(--ink)!important;background:#f1f5f9!important}
+    .bm-ls.active{color:var(--acc)!important;background:var(--acc-bg)!important;font-weight:700}
+
+    /* Main */
+    .bm-main{flex:1;max-width:860px;width:100%;margin:0 auto;padding:20px 16px 28px}
+    .bm-center{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:72px 16px;text-align:center}
+    .bm-spin{width:32px;height:32px;border:3px solid #e2e8f0;border-top-color:var(--acc);border-radius:50%;animation:bmSpin .75s linear infinite;margin-bottom:14px}
+    .bm-box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 6px 20px -8px rgba(15,23,42,.08)}
+    .bm-err{background:#fff;border:1px solid #fecaca;border-radius:18px;padding:28px 20px;text-align:center;box-shadow:0 6px 20px -8px rgba(220,38,38,.12)}
+    .bm-err-ico{width:48px;height:48px;border-radius:14px;background:#fef2f2;color:#dc2626;font-size:22px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+    .bm-err p{font-family:monospace;font-size:12.5px;color:var(--muted);background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px auto 18px;max-width:480px;word-break:break-word}
+
+    /* Quiz Card */
+    .bm-meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}
+    #bm-tag{font-size:12px;font-weight:700;background:var(--acc-bg);color:var(--acc);padding:5px 12px;border-radius:999px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    #bm-tag.is-pick{background:#fef3c7;color:#b45309}
+    .bm-stats{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:600;color:var(--muted);background:#f8fafc;border:1px solid var(--line);padding:4px 11px;border-radius:999px}
+    .bm-stats b{color:var(--ink)}
+    .bm-sep{width:1px;height:12px;background:#cbd5e1}
+    .bm-track{width:100%;height:7px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-bottom:22px}
+    #bm-bar{height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:999px;transition:width .32s cubic-bezier(.16,1,.3,1);width:0}
+    .bm-qwrap{margin-bottom:22px}
+    #bm-qe{font-size:clamp(17.5px,3.8vw,22px);font-weight:800;color:var(--ink);line-height:1.38;letter-spacing:-.01em;margin-bottom:6px}
+    #bm-qk{font-size:clamp(13.5px,3vw,15px);color:var(--muted);line-height:1.55}
+    #bm-opts{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+    .bm-opt{
+      width:100%;min-height:54px;text-align:left;padding:13px 15px!important;border-radius:14px;
+      border:1.5px solid var(--line)!important;background:#fff!important;
+      display:flex;align-items:center;gap:12px;transition:all .15s ease
+    }
+    .bm-opt:not(:disabled):hover{border-color:#93c5fd!important;background:#f8fbff!important;transform:translateY(-1px)}
+    .bm-opt:not(:disabled):active{transform:scale(.99)}
+    .bm-opt.is-ok{border-color:#22c55e!important;background:#f0fdf4!important;box-shadow:0 0 0 1px #22c55e}
+    .bm-opt.is-no{border-color:#ef4444!important;background:#fef2f2!important;box-shadow:0 0 0 1px #ef4444}
+    .bm-opt.is-dim{opacity:.48}
+    .bm-ltr{
+      flex-shrink:0;width:30px;height:30px;border-radius:10px;background:#f1f5f9;color:#475569;
+      border:1px solid #e2e8f0;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center
+    }
+    .bm-opt.is-ok .bm-ltr{background:#22c55e;color:#fff;border-color:#22c55e}
+    .bm-opt.is-no .bm-ltr{background:#ef4444;color:#fff;border-color:#ef4444}
+    .bm-o-body{flex:1;min-width:0}
+    .bm-o-main{display:block;font-weight:700;font-size:14.5px;color:var(--ink);line-height:1.35}
+    .bm-o-sub{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.35}
+    .bm-o-mark{flex-shrink:0;font-size:16px;font-weight:800;display:none}
+    .bm-opt.is-ok .bm-o-mark{display:inline;color:#16a34a}
+    .bm-opt.is-no .bm-o-mark{display:inline;color:#dc2626}
+
+    /* Feedback */
+    #bm-fb{border-radius:14px;padding:15px 16px;margin-bottom:20px;border:1px solid var(--line);border-left-width:4px;display:flex;align-items:flex-start;gap:12px}
+    #bm-fb.fb-ok{background:#f0fdf4;border-color:#bbf7d0;border-left-color:#22c55e}
+    #bm-fb.fb-no{background:#fef2f2;border-color:#fecaca;border-left-color:#ef4444}
+    #bm-fb-ico{flex-shrink:0;width:26px;height:26px;border-radius:50%;color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+    .fb-ok #bm-fb-ico{background:#22c55e}.fb-no #bm-fb-ico{background:#ef4444}
+    #bm-fb-ttl{font-size:14.5px;font-weight:800;margin-bottom:4px}
+    .fb-ok #bm-fb-ttl{color:#15803d}.fb-no #bm-fb-ttl{color:#b91c1c}
+    #bm-fb-e{font-size:14px;font-weight:600;color:#1e293b;line-height:1.5}
+    #bm-fb-k{font-size:13px;color:#475569;margin-top:5px;line-height:1.5}
+
+    /* Actions & Results */
+    .bm-actions{display:flex;justify-content:flex-end}
+    .bm-btn{min-height:46px;padding:11px 24px!important;border-radius:12px;font-size:14.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:all .15s}
+    .bm-btn:active{transform:scale(.98)}
+    .bm-btn-pri{background:linear-gradient(135deg,var(--acc),var(--acc2))!important;color:#fff!important;box-shadow:0 4px 12px -2px rgba(37,99,235,.35)}
+    .bm-btn-pri:hover{filter:brightness(1.05)}
+    .bm-btn-sec{background:#fff!important;color:#334155!important;border:1.5px solid #cbd5e1!important}
+    .bm-btn-sec:hover{background:#f8fafc!important;border-color:#94a3b8!important}
+    .bm-btn-mut{background:#f1f5f9!important;color:#334155!important}.bm-btn-mut:hover{background:#e2e8f0!important}
+    .bm-btn-red{background:#dc2626!important;color:#fff!important}
+
+    .bm-res{text-align:center;padding:34px 20px}
+    .bm-ring{
+      width:124px;height:124px;border-radius:50%;
+      background:conic-gradient(var(--acc) var(--p,0%),#e2e8f0 0);
+      display:flex;align-items:center;justify-content:center;margin:0 auto 20px;position:relative;
+      box-shadow:0 6px 18px -6px rgba(37,99,235,.25)
+    }
+    .bm-ring::after{content:'';position:absolute;inset:10px;border-radius:50%;background:#fff}
+    .bm-ring-in{position:relative;z-index:1;line-height:1.15}
+    #bm-pct{font-size:26px;font-weight:800;color:var(--ink)}
+    .bm-ring-lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-top:2px}
+    .bm-res h3{font-size:23px;font-weight:800;margin-bottom:4px}
+    #bm-res-sub{font-size:13.5px;color:var(--muted);margin-bottom:14px}
+    .bm-score-pill{display:inline-flex;align-items:center;gap:6px;background:#f8fafc;border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-size:14px;font-weight:700;color:#334155;margin-bottom:24px}
+    .bm-score-pill b{color:var(--acc)}
+    .bm-res-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+    .bm-ftr{border-top:1px solid var(--line);background:#fff;text-align:center;padding:12px 16px;font-size:11.5px;color:#94a3b8;font-weight:600}
+
+    @media (max-width:640px){
+      #bm-root{border-radius:14px;min-height:calc(100vh - 20px)}
+      #bm-home{padding:26px 14px 32px}
+      .bm-hero{margin-bottom:22px}
+      .bm-grid{grid-template-columns:1fr;gap:12px}
+      .bm-mode-btn{padding:18px!important;border-radius:16px}
+      .bm-m-top{margin-bottom:12px}
+      .bm-mode-btn h2{font-size:17.5px}
+      .bm-mode-btn p{font-size:13px;margin-bottom:14px}
+      .bm-hdr-in{padding:10px 12px 6px}
+      #bm-mode-badge,.bm-ref-txt{display:none}
+      #bm-mode-title{font-size:14.5px}
+      .bm-main{padding:14px 10px 22px}
+      .bm-box{padding:16px 14px;border-radius:16px}
+      .bm-meta,.bm-track,.bm-qwrap{margin-bottom:14px}
+      .bm-opt{padding:12px!important;gap:10px}
+      .bm-ltr{width:28px;height:28px;font-size:12px}
+      .bm-o-main{font-size:14px}
+      .bm-o-sub{font-size:12px}
+      #bm-fb{padding:13px;gap:10px}
+      .bm-actions .bm-btn,.bm-res-btns .bm-btn{width:100%}
+    }
+  </style>
+
+  <!-- LANDING -->
+  <section id="bm-home" class="bm-fade">
+    <div class="bm-home-in">
+      <div class="bm-hero">
+        <span class="bm-pill"><span class="bm-dot"></span>Interactive Reviewer</span>
+        <h1>Basic Mechanics Reviewer</h1>
+        <p>Choose an exam track for bilingual practice questions and instant step-by-step explanations.</p>
+      </div>
+      <div class="bm-grid">
+        <button type="button" data-mode="midterm" class="bm-mode-btn m-mid">
+          <div class="bm-m-top">
+            <span class="bm-m-ico">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </span>
+            <span class="bm-m-tag">Midterms</span>
+          </div>
+          <h2>Midterms Mode</h2>
+          <p>Core statics, force vectors, equilibrium, and foundational mechanics concepts.</p>
+          <span class="bm-m-cta">Start Midterms &rarr;</span>
+        </button>
+
+        <button type="button" data-mode="finals" class="bm-mode-btn m-fin">
+          <div class="bm-m-top">
+            <span class="bm-m-ico">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </span>
+            <span class="bm-m-tag">Finals</span>
+          </div>
+          <h2>Finals Mode</h2>
+          <p>Weeks 9–14 topics, applied calculations, and Maia's Pick multiple-choice exam prep.</p>
+          <span class="bm-m-cta">Start Finals &rarr;</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENGINE -->
+  <div id="bm-engine" class="bm-hide">
+    <header class="bm-hdr">
+      <div class="bm-hdr-in">
+        <div class="bm-hdr-top">
+          <div class="bm-hdr-l">
+            <button id="bm-back" type="button" class="bm-icon-btn bm-back" aria-label="Back to modes">&larr; Modes</button>
+            <h2 id="bm-mode-title"></h2>
+            <span id="bm-mode-badge"></span>
+          </div>
+          <button id="bm-refresh" type="button" class="bm-icon-btn bm-ref" title="Reload latest questions" aria-label="Update pool">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            <span class="bm-ref-txt">Update Pool</span>
+          </button>
+        </div>
+        <div id="bm-weeks" class="bm-scroll"></div>
+        <div id="bm-lessons" class="bm-scroll"></div>
+      </div>
+    </header>
+
+    <main class="bm-main">
+      <div id="bm-load" class="bm-center bm-hide">
+        <div class="bm-spin"></div>
+        <p id="bm-load-txt" style="font-size:14px;font-weight:600;color:#64748b">Loading questions...</p>
+      </div>
+
+      <div id="bm-err" class="bm-err bm-fade bm-hide">
+        <div class="bm-err-ico">!</div>
+        <h3 style="font-size:18px;font-weight:800">Unable to load quiz data</h3>
+        <p id="bm-err-msg"></p>
+        <div class="bm-res-btns">
+          <button id="bm-retry" type="button" class="bm-btn bm-btn-red">Retry</button>
+          <button id="bm-err-home" type="button" class="bm-btn bm-btn-sec">Back to Modes</button>
+        </div>
+      </div>
+
+      <div id="bm-card" class="bm-box bm-fade bm-hide">
+        <div class="bm-meta">
+          <span id="bm-tag"></span>
+          <div class="bm-stats">
+            <span>Score <b id="bm-live-score">0</b></span>
+            <span class="bm-sep"></span>
+            <span>Q <b id="bm-q-cur">1</b>/<span id="bm-q-tot">1</span></span>
+          </div>
+        </div>
+        <div class="bm-track"><div id="bm-bar"></div></div>
+        <div class="bm-qwrap">
+          <h3 id="bm-qe"></h3>
+          <p id="bm-qk"></p>
+        </div>
+        <div id="bm-opts"></div>
+        <div id="bm-fb" class="bm-fade bm-hide">
+          <span id="bm-fb-ico"></span>
+          <div style="min-width:0;flex:1">
+            <h4 id="bm-fb-ttl"></h4>
+            <p id="bm-fb-e"></p>
+            <p id="bm-fb-k"></p>
+          </div>
+        </div>
+        <div class="bm-actions">
+          <button id="bm-next" type="button" class="bm-btn bm-btn-pri bm-hide">Next Question &rarr;</button>
+        </div>
+      </div>
+
+      <div id="bm-res" class="bm-box bm-res bm-fade bm-hide">
+        <div id="bm-ring" class="bm-ring">
+          <div class="bm-ring-in">
+            <div id="bm-pct">0%</div>
+            <div class="bm-ring-lbl">Accuracy</div>
+          </div>
+        </div>
+        <h3>Section Complete!</h3>
+        <p id="bm-res-sub"></p>
+        <div class="bm-score-pill">Final Score: <b id="bm-sc">0</b> / <span id="bm-tot">0</span></div>
+        <div class="bm-res-btns">
+          <button id="bm-again" type="button" class="bm-btn bm-btn-sec">Try Again</button>
+          <button id="bm-advance" type="button" class="bm-btn bm-btn-pri">Next Lesson &rarr;</button>
+          <button id="bm-res-home" type="button" class="bm-btn bm-btn-mut">Modes</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="bm-ftr">YJU AI Convergence Mechanical Engineering | Powered by MAIA v3</footer>
+
+  <script>
+  (function(){
+    var MODES={
+      midterm:{title:"Basic Mechanics",badge:"MIDTERMS",fin:false,url:"https://raw.githubusercontent.com/yjmechray/Basic_Mechanics/refs/heads/main/Mech_Midterms_Reviewer"},
+      finals:{title:"Basic Mechanics",badge:"FINALS",fin:true,url:"https://raw.githubusercontent.com/yjmechray/Basic_Mechanics/refs/heads/main/Mech_Finals_Reviewer.json"}
+    };
+    var $=function(id){return document.getElementById(id)};
+    var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+    var st={mode:null,data:{},wk:null,ls:null,qs:[],idx:0,score:0,locked:false,ansIdx:0};
+
+    function showView(home){
+      $('bm-home').classList.toggle('bm-hide',!home);
+      $('bm-engine').classList.toggle('bm-hide',home);
+    }
+    function setState(view){
+      ['bm-load','bm-err','bm-card','bm-res'].forEach(function(id){$(id).classList.toggle('bm-hide',id!==view)});
+    }
+    function unwrapData(raw){
+      var keys=Object.keys(raw||{});
+      if(keys.length===1&&raw[keys[0]]&&typeof raw[keys[0]]==='object'&&!Array.isArray(raw[keys[0]])){
+        var vals=Object.values(raw[keys[0]]);
+        if(vals.some(function(v){return v&&typeof v==='object'&&!Array.isArray(v)}))return raw[keys[0]];
+      }
+      return raw||{};
+    }
+    function normalizeData(raw){
+      var d=unwrapData(raw),out={};
+      Object.keys(d).forEach(function(k){
+        var v=d[k];
+        if(Array.isArray(v))out[k]={__direct:v};
+        else if(v&&typeof v==='object')out[k]=v;
+      });
+      return out;
+    }
+    function loadMode(key){
+      st.mode=key;
+      var cfg=MODES[key];
+      showView(false);
+      $('bm-engine').classList.toggle('bm-fin',cfg.fin);
+      $('bm-mode-title').textContent=cfg.title;
+      $('bm-mode-badge').textContent=cfg.badge;
+      $('bm-weeks').innerHTML='';
+      $('bm-lessons').innerHTML='';
+      $('bm-lessons').classList.add('bm-hide');
+      $('bm-load-txt').textContent='Fetching '+cfg.badge.toLowerCase()+' questions...';
+      setState('bm-load');
+
+      fetch(cfg.url+'?t='+Date.now())
+        .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status+' — tap Sync to refresh.');return r.json()})
+        .then(function(raw){
+          st.data=normalizeData(raw);
+          var wks=Object.keys(st.data);
+          if(!wks.length)throw new Error('Dataset contains no sections.');
+          st.wk=wks[0];
+          st.ls=Object.keys(st.data[st.wk])[0];
+          renderNav();
+          startLesson();
+        })
+        .catch(function(e){
+          $('bm-err-msg').textContent=e.message;
+          setState('bm-err');
+        });
+    }
+    function isPick(name){return /maia/i.test(name)}
+    function renderNav(){
+      var wBox=$('bm-weeks'),lBox=$('bm-lessons'),actW=null,actL=null;
+      wBox.innerHTML='';lBox.innerHTML='';
+      Object.keys(st.data).forEach(function(wk){
+        var b=document.createElement('button');
+        var pick=isPick(wk);
+        b.type='button';
+        b.textContent=pick?('★ '+wk):wk;
+        b.className='bm-wk'+(pick?' bm-pick':'')+(wk===st.wk?' active':'');
+        if(wk===st.wk)actW=b;
+        b.onclick=function(){st.wk=wk;st.ls=Object.keys(st.data[wk])[0];renderNav();startLesson()};
+        wBox.appendChild(b);
+      });
+      var lKeys=Object.keys(st.data[st.wk]||{});
+      var direct=lKeys.length===1&&lKeys[0]==='__direct';
+      lBox.classList.toggle('bm-hide',direct);
+      if(!direct){
+        lKeys.forEach(function(ls){
+          var b=document.createElement('button');
+          b.type='button';b.textContent=ls;
+          b.className='bm-ls'+(ls===st.ls?' active':'');
+          if(ls===st.ls)actL=b;
+          b.onclick=function(){st.ls=ls;renderNav();startLesson()};
+          lBox.appendChild(b);
+        });
+      }
+      if(actW&&actW.scrollIntoView)actW.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
+      if(actL&&actL.scrollIntoView)actL.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
+    }
+    function sectionLabel(){return st.ls==='__direct'?(isPick(st.wk)?'★ '+st.wk:st.wk):(st.wk+' · '+st.ls)}
+    function startLesson(){
+      st.qs=(st.data[st.wk]&&st.data[st.wk][st.ls])||[];
+      st.idx=0;st.score=0;
+      var tag=$('bm-tag');
+      tag.textContent=sectionLabel();
+      tag.classList.toggle('is-pick',isPick(st.wk));
+      $('bm-q-tot').textContent=st.qs.length;
+      $('bm-live-score').textContent='0';
+      setState('bm-card');
+      renderQ();
+    }
+    function fmtOption(raw){
+      var clean=String(raw).replace(/^[①②③④⑤⑥]\s*/,'').trim();
+      var m=clean.match(/^(.+?)\s*\(([^()]+)\)\s*$/);
+      if(m){
+        var p1=m[1].trim(),p2=m[2].trim();
+        var k1=/[가-힣]/.test(p1),k2=/[가-힣]/.test(p2);
+        if(k1!==k2){
+          return '<span class="bm-o-main">'+esc(k1?p2:p1)+'</span><span class="bm-o-sub">'+esc(k1?p1:p2)+'</span>';
+        }
+      }
+      return '<span class="bm-o-main">'+esc(clean)+'</span>';
+    }
+    function shuffle(arr){
+      for(var i=arr.length-1;i>0;i--){
+        var j=Math.floor(Math.random()*(i+1));
+        var t=arr[i];arr[i]=arr[j];arr[j]=t;
+      }
+      return arr;
+    }
+    function renderQ(){
+      st.locked=false;
+      var q=st.qs[st.idx];
+      $('bm-q-cur').textContent=st.idx+1;
+      $('bm-bar').style.width=((st.idx+1)/Math.max(st.qs.length,1)*100)+'%';
+      $('bm-qe').textContent=q.qE||'';
+      $('bm-qk').textContent=q.qK||'';
+      $('bm-qk').classList.toggle('bm-hide',!q.qK);
+
+      var items=(q.o||[]).map(function(txt,i){return{txt:txt,ok:i===q.a}});
+      if(items.length>2)shuffle(items);
+      st.ansIdx=0;
+      for(var k=0;k<items.length;k++){if(items[k].ok){st.ansIdx=k;break}}
+
+      var box=$('bm-opts');box.innerHTML='';
+      items.forEach(function(item,i){
+        var b=document.createElement('button');
+        b.type='button';b.className='bm-opt';
+        b.innerHTML='<span class="bm-ltr">'+String.fromCharCode(65+i)+'</span><div class="bm-o-body">'+fmtOption(item.txt)+'</div><span class="bm-o-mark"></span>';
+        b.onclick=function(){answer(i)};
+        box.appendChild(b);
+      });
+      $('bm-fb').classList.add('bm-hide');
+      $('bm-next').classList.add('bm-hide');
+    }
+    function answer(pick){
+      if(st.locked)return;
+      st.locked=true;
+      var q=st.qs[st.idx],ok=pick===st.ansIdx;
+      if(ok){st.score++;$('bm-live-score').textContent=st.score}
+      var btns=$('bm-opts').querySelectorAll('button');
+      for(var i=0;i<btns.length;i++){
+        btns[i].disabled=true;
+        var mk=btns[i].querySelector('.bm-o-mark');
+        if(i===st.ansIdx){btns[i].classList.add('is-ok');if(mk)mk.innerHTML='&#10003;'}
+        else if(i===pick&&!ok){btns[i].classList.add('is-no');if(mk)mk.innerHTML='&times;'}
+        else btns[i].classList.add('is-dim');
+      }
+      var fb=$('bm-fb');
+      fb.className='bm-fade '+(ok?'fb-ok':'fb-no');
+      $('bm-fb-ico').innerHTML=ok?'&#10003;':'&times;';
+      $('bm-fb-ttl').textContent=ok?'Correct!':'Incorrect';
+      $('bm-fb-e').textContent=q.eE||'';
+      $('bm-fb-k').textContent=q.eK||'';
+      $('bm-fb-k').classList.toggle('bm-hide',!q.eK);
+      var nxt=$('bm-next');
+      nxt.innerHTML=st.idx===st.qs.length-1?'View Results &rarr;':'Next Question &rarr;';
+      nxt.classList.remove('bm-hide');
+      if(window.innerWidth<=640&&fb.scrollIntoView){
+        setTimeout(function(){fb.scrollIntoView({behavior:'smooth',block:'nearest'})},60);
+      }
+    }
+    function showResults(){
+      setState('bm-res');
+      var tot=st.qs.length,pct=tot?Math.round(st.score/tot*100):0;
+      $('bm-res-sub').textContent=sectionLabel();
+      $('bm-sc').textContent=st.score;
+      $('bm-tot').textContent=tot;
+      $('bm-pct').textContent=pct+'%';
+      $('bm-ring').style.setProperty('--p',pct+'%');
+      var wks=Object.keys(st.data),lss=Object.keys(st.data[st.wk]);
+      var nL=lss.indexOf(st.ls)+1,nW=wks.indexOf(st.wk)+1,adv=$('bm-advance');
+      adv.classList.remove('bm-hide');
+      if(nL<lss.length){
+        adv.innerHTML='Next Lesson &rarr;';
+        adv.onclick=function(){st.ls=lss[nL];renderNav();startLesson()};
+      }else if(nW<wks.length){
+        var nextWk=wks[nW];
+        adv.innerHTML=(isPick(nextWk)?'Start '+nextWk:'Next Week')+' &rarr;';
+        adv.onclick=function(){st.wk=nextWk;st.ls=Object.keys(st.data[nextWk])[0];renderNav();startLesson()};
+      }else adv.classList.add('bm-hide');
+    }
+
+    var mBtns=document.querySelectorAll('#bm-root .bm-mode-btn');
+    for(var j=0;j<mBtns.length;j++){
+      (function(btn){btn.onclick=function(){loadMode(btn.getAttribute('data-mode'))}})(mBtns[j]);
+    }
+    $('bm-back').onclick=$('bm-err-home').onclick=$('bm-res-home').onclick=function(){showView(true)};
+    $('bm-refresh').onclick=$('bm-retry').onclick=function(){loadMode(st.mode)};
+    $('bm-again').onclick=startLesson;
+    $('bm-next').onclick=function(){if(st.idx<st.qs.length-1){st.idx++;renderQ()}else showResults()};
+  })();
+  </script>
+</div>
+</body>
+</html>

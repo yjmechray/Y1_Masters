@@ -1,0 +1,373 @@
+{
+"Mechatronics Midterms": {
+"Week 1: Foundations & Automation": {
+"1. Official Class Quizzes": [
+{
+"qE": "Which of the following is FALSE regarding cutting machining (절삭가공)?",
+"qK": "절삭가공에 대한 설명중 틀린 내용은?",
+"o": [
+"Lathe_rotates_workpiece 가공물회전(선반)",
+"Milling_rotates_cutter 커터회전(밀링)",
+"Drill_makes_holes 홀가공(드릴)",
+"Ceramics_Rubber_machinable 도자기/고무가공용이"
+],
+"a": 3,
+"eE": "Standard cutting tools are designed for metals. Rubber is too elastic and ceramics are too brittle to be easily machined.",
+"eK": "절삭가공에 사용되는 일반적인 공구로는 도자기나 고무 가공이 어렵습니다."
+},
+{
+"qE": "Which of the following is FALSE regarding production automation (생산자동화)?",
+"qK": "생산자동화에 대한 설명중 틀린 내용은?",
+"o": [
+"Automates_operations 운영자동화시스템",
+"Improves_productivity 생산성향상",
+"Relies_on_manual_labor 노동력의존",
+"Uses_robots_and_CNC 로봇/CNC활용"
+],
+"a": 2,
+"eE": "Automation specifically exists to eliminate the reliance on manual human labor through unmanned systems.",
+"eK": "생산자동화는 인간의 노동력 의존을 줄이고 무인화를 목표로 합니다."
+}
+],
+"2. Learning Material Concepts": [
+{
+"qE": "According to the Kimchi-jjigae analogy from the Class Lectures, what is the absolute foundation of a manufactured product?",
+"qK": "김치찌개 비유에 따르면, 제품 제조에서 가장 기초가 되는 것은 무엇인가?",
+"o": [
+"Machining_equipment 가공기계",
+"Engineering_drawings 도면",
+"Raw_materials 원재료",
+"Automation 자동화"
+],
+"a": 2,
+"eE": "Just like fresh ingredients make a good stew, selecting the correct raw materials based on the engineering drawing is the foundation of manufacturing.",
+"eK": "좋은 재료가 맛있는 찌개를 만들 듯이, 도면에 맞는 원재료 선택이 제조의 핵심입니다."
+}
+],
+"3. MAIA's Predicted Exam Questions": [
+{
+"qE": "Which components act as the 'brain' and the 'body' of a Smart Factory?",
+"qK": "스마트 팩토리에서 두뇌와 몸통 역할을 하는 시스템은?",
+"o": [
+"PLC_and_FMS PLC와FMS",
+"CAD_and_CAM CAD와CAM",
+"Lathe_and_Milling 선반과밀링",
+"Raw_Material_and_Product 원재료와제품"
+],
+"a": 0,
+"eE": "Engineers write programs on the PLC (brains) and interface them with the FMS (body) to run the factory automatically.",
+"eK": "엔지니어가 PLC에 프로그램을 작성하고 FMS와 연동하여 공장을 자동화합니다."
+}
+],
+"4. Master Glossary Flashcards": [
+{
+"qE": "Integration of Mechanism (기계공학) and Electronics (전자공학).",
+"qK": "기계공학과 전자공학의 통합.",
+"o": [
+"Machining 기계가공",
+"Mechatronics 메카트로닉스",
+"Raw_Material 원재료",
+"Customized_Education 주문식교육"
+],
+"a": 1,
+"eE": "Mechatronics is the core of smart factories, blending mechanical muscles with electronic brains.",
+"eK": "기계의 전자화 또는 전자기기의 기계화를 통칭합니다."
+},
+{
+"qE": "Subtractive manufacturing process removing material using cutting tools.",
+"qK": "절삭 공구를 사용하여 재료를 제거하는 가공 프로세스.",
+"o": [
+"Mechatronics 메카트로닉스",
+"Production_Automation 생산자동화",
+"Machining 기계가공",
+"Defect 불량품"
+],
+"a": 2,
+"eE": "Think of machining like sculpting—shaving away the parts of the raw material you don't need.",
+"eK": "원재료에서 불필요한 부분을 깎아내는 과정입니다."
+},
+{
+"qE": "Automated factory pipeline using PLCs, industrial robots, and automated guided vehicles.",
+"qK": "PLC, 산업용 로봇 등을 사용하는 자동화된 공장 파이프라인.",
+"o": [
+"Raw_Material 원재료",
+"Machining 기계가공",
+"Defect 불량",
+"Production_Automation 생산자동화"
+],
+"a": 3,
+"eE": "This eliminates the need for manual human labor in repetitive manufacturing tasks.",
+"eK": "인간의 노동력 의존을 줄이고 무인화를 목표로 합니다."
+},
+{
+"qE": "Flaw in raw materials or manufacturing leading to part rejection.",
+"qK": "원재료나 제조 과정의 결함으로 인한 제품 불합격.",
+"o": [
+"Defect 불량품",
+"Mechatronics 메카트로닉스",
+"Customized_Education 주문식교육",
+"Raw_Material 원재료"
+],
+"a": 0,
+"eE": "Avoiding defects is the ultimate goal of precise machining and automation.",
+"eK": "품질 관리에서 통과하지 못한 실패한 제품을 의미합니다."
+},
+{
+"qE": "Base physical substance supplied to factories for part production.",
+"qK": "부품 생산을 위해 공장에 공급되는 기본적인 물리적 물질.",
+"o": [
+"Production_Automation 생산자동화",
+"Raw_Material 원재료",
+"Machining 기계가공",
+"Defect 불량"
+],
+"a": 1,
+"eE": "This is the 'ingredient' of the factory before any cutting or heating begins.",
+"eK": "가공되기 전의 기본 재료입니다."
+},
+{
+"qE": "Blended industry-university curriculum designed to solve floor communication gaps.",
+"qK": "현장의 의사소통 격차를 해결하기 위해 설계된 산학 협력 교육과정.",
+"o": [
+"Customized_Education 주문식교육",
+"Mechatronics 메카트로닉스",
+"Production_Automation 생산자동화",
+"Machining 기계가공"
+],
+"a": 0,
+"eE": "This is exactly what the Global U Class is doing—learning the real terms used by operators and maintenance teams!",
+"eK": "산업 현장의 요구에 맞춘 특화된 교육입니다."
+}
+]
+},
+"Week 3: Material Properties & Testing": {
+"1. Official Class Quizzes": [
+{
+"qE": "Which of the following is NOT a method for measuring material hardness?",
+"qK": "재료의 경도 측정법이 아닌 것은?",
+"o": [
+"Charpy_method 샤르피시험법",
+"Rebound_method 반발방법",
+"Scratch_method 긋기방법",
+"Indentation_test 압입경도시험"
+],
+"a": 0,
+"eE": "Charpy is an impact test used to measure Toughness, not Hardness.",
+"eK": "샤르피는 경도가 아닌 인성(Toughness)을 측정하는 충격 시험입니다."
+},
+{
+"qE": "The property of returning to its original state when an external force is removed is elasticity. (True/False)",
+"qK": "외력을 제거하면 원래 상태로 되돌아가는 성질은 탄성이다. (O/X)",
+"o": [
+"True O",
+"False X"
+],
+"a": 0,
+"eE": "This is the exact definition of Elasticity. If it stays bent, it is Plasticity.",
+"eK": "원래 모양으로 돌아가지 않으면 소성(Plasticity)입니다."
+}
+]
+},
+"Week 4: Microstructures & Lattices": {
+"1. Official Class Quizzes": [
+{
+"qE": "Which of the following is NOT included in non-ferrous metals?",
+"qK": "비철금속에 포함되지 않는 것은?",
+"o": [
+"Aluminum 알루미늄",
+"Copper 구리",
+"Cast_Iron 주철",
+"Nickel 니켈"
+],
+"a": 2,
+"eE": "Cast Iron literally contains iron and a high amount of carbon (>2.1%), making it a ferrous (steel) material.",
+"eK": "주철은 철과 다량의 탄소를 포함하고 있으므로 철금속입니다."
+},
+{
+"qE": "Among non-ferrous materials, copper is a good conductor, resists corrosion, and its alloys include brass and bronze. (True/False)",
+"qK": "비철재료 중 동은 양도체이며 부식에 강하고 아름다운 색을 갖고 있으며, 합금으로는 황동과 청동이 있다. (O/X)",
+"o": [
+"True O",
+"False X"
+],
+"a": 0,
+"eE": "A perfect textbook definition of Copper. Brass = Cu+Zn, Bronze = Cu+Sn.",
+"eK": "동(구리)에 대한 완벽한 교과서적 정의입니다."
+},
+{
+"qE": "Which of the following is NOT a standard/normal microstructure of steel?",
+"qK": "강의 표준조직이 아닌 것은?",
+"o": [
+"Martensite 마르텐사이트",
+"Eutectoid_steel 공석강",
+"Eutectic 공정",
+"Solid_solution 고용체"
+],
+"a": 0,
+"eE": "Martensite is an artificially forced, heat-treated structure created only by rapid quenching.",
+"eK": "마르텐사이트는 급랭에 의해서만 생성되는 인위적인 열처리 조직입니다."
+},
+{
+"qE": "An equilibrium phase diagram charts state changes while slowly cooling, with element ratio on the X-axis and temp on the Y-axis. (True/False)",
+"qK": "가로축은 원소비율, 세로축은 온도로 서서히 냉각시 상태변화를 나타낸 것은 평행상태도이다. (O/X)",
+"o": [
+"True O",
+"False X"
+],
+"a": 0,
+"eE": "This correctly defines the Fe-C Phase diagram.",
+"eK": "평행상태도의 정확한 정의입니다."
+}
+],
+"4. Master Glossary Flashcards": [
+{
+"qE": "Microscopic phase layout observed under optical metallographic microscopes.",
+"qK": "광학 금속 현미경으로 관찰되는 미세한 상 배치.",
+"o": [
+"Austenite 오스테나이트",
+"Microstructure 현미경조직",
+"Ferrite 페라이트",
+"Cementite 시멘타이트"
+],
+"a": 1,
+"eE": "We look at the microstructure to see how the atoms settled during cooling.",
+"eK": "냉각 중 원자가 어떻게 배열되었는지 보여줍니다."
+},
+{
+"qE": "Pure alpha-iron solid solution; soft, magnetic, and highly ductile.",
+"qK": "순수 알파철 고용체; 부드럽고 자성이 있으며 연성이 높음.",
+"o": [
+"Ferrite 페라이트",
+"Martensite 마르텐사이트",
+"Pearlite 펄라이트",
+"Cementite 시멘타이트"
+],
+"a": 0,
+"eE": "Ferrite is the softest standard structure of steel at room temperature.",
+"eK": "실온에서 가장 부드러운 강의 표준 조직입니다."
+},
+{
+"qE": "Hard, brittle iron carbide compound containing 6.67% Carbon.",
+"qK": "6.67%의 탄소를 포함하는 단단하고 깨지기 쉬운 철 탄화물 화합물.",
+"o": [
+"Pearlite 펄라이트",
+"Austenite 오스테나이트",
+"Ferrite 페라이트",
+"Cementite 시멘타이트"
+],
+"a": 3,
+"eE": "Cementite is incredibly hard but very brittle, like glass.",
+"eK": "매우 단단하지만 유리처럼 깨지기 쉽습니다."
+},
+{
+"qE": "Layered eutectoid mixture of Ferrite and Cementite formed at 0.8% Carbon.",
+"qK": "0.8% 탄소에서 형성된 페라이트와 시멘타이트의 층상 공석 혼합물.",
+"o": [
+"Pearlite 펄라이트",
+"Martensite 마르텐사이트",
+"Austenite 오스테나이트",
+"Ferrite 페라이트"
+],
+"a": 0,
+"eE": "Pearlite looks like zebra stripes under the microscope and is our normal structural steel.",
+"eK": "현미경으로 보면 얼룩말 줄무늬처럼 보입니다."
+},
+{
+"qE": "Non-magnetic high-temperature gamma-iron phase above 727°C.",
+"qK": "727°C 이상의 비자성 고온 감마철 상.",
+"o": [
+"Cementite 시멘타이트",
+"Pearlite 펄라이트",
+"Austenite 오스테나이트",
+"Martensite 마르텐사이트"
+],
+"a": 2,
+"eE": "This is the glowing, red-hot state of steel before it cools down.",
+"eK": "강철이 냉각되기 전의 붉게 달아오른 상태입니다."
+},
+{
+"qE": "Hard, needle-like supersaturated phase created by rapid quenching.",
+"qK": "급랭(담금질)에 의해 생성되는 단단하고 바늘 모양의 과포화 상.",
+"o": [
+"Ferrite 페라이트",
+"Martensite 마르텐사이트",
+"Austenite 오스테나이트",
+"Pearlite 펄라이트"
+],
+"a": 1,
+"eE": "Because it cooled too fast, the atoms are trapped, making it super hard but brittle.",
+"eK": "원자가 갇혀서 매우 단단하지만 깨지기 쉽습니다."
+},
+{
+"qE": "Phase boundary at 0.8% Carbon and 727°C transforming Austenite into Pearlite.",
+"qK": "오스테나이트가 펄라이트로 변하는 0.8% 탄소 및 727°C의 상 경계.",
+"o": [
+"Microstructure 현미경조직",
+"Eutectoid_Point 공석점",
+"Austenite 오스테나이트",
+"Cementite 시멘타이트"
+],
+"a": 1,
+"eE": "Remember these magic numbers for the exam: 0.8% C and 727°C!",
+"eK": "시험을 위해 0.8% C와 727°C를 기억하세요!"
+}
+]
+},
+"Week 5: Heat Treatments & Casting": {
+"1. Official Class Quizzes": [
+{
+"qE": "Among general heat treatments, the one aimed at increasing toughness, stabilizing structure, and relieving stress is tempering. (True/False)",
+"qK": "일반열처리법중 인성증가, 조직안정화, 스트레스제거 목적은 뜨임이다. (O/X)",
+"o": [
+"True O",
+"False X"
+],
+"a": 0,
+"eE": "Tempering is done after Quenching to relieve internal stress and bring back the material's toughness so it doesn't shatter.",
+"eK": "뜨임은 담금질 후 내부 응력을 제거하고 인성을 회복시킵니다."
+},
+{
+"qE": "Which of the following is NOT included in the types of general heat treatment for steel?",
+"qK": "강의 일반 열처리 종류에 포함되지 않는 것은?",
+"o": [
+"Quenching 담금질",
+"Annealing 풀림",
+"Normalizing 불림",
+"Nitriding 질화법"
+],
+"a": 3,
+"eE": "General heat treatments treat the whole block. Nitriding is a Surface Hardening process that only hardens the outer skin.",
+"eK": "질화법은 금속의 표면만 경화시키는 표면경화 처리법입니다."
+}
+]
+},
+"Week 7: Casting & Manufacturing Theory": {
+"1. Official Class Quizzes": [
+{
+"qE": "Which of the following is NOT an advantage of casting?",
+"qK": "주조의 장점이 아닌 것은?",
+"o": [
+"Mass_production 대량생산가능",
+"Low_cost 생산비저렴",
+"Complex_shapes 복잡한형상용이",
+"Alloying_is_difficult 금속합금이어렵다"
+],
+"a": 3,
+"eE": "Casting actually makes alloying extremely easy because the metals are already liquid before pouring.",
+"eK": "주조는 금속을 액체로 녹이기 때문에 합금 작업이 매우 쉽습니다."
+},
+{
+"qE": "The discipline of manufacturing useful machines by transforming materials is mechanical manufacturing. (True/False)",
+"qK": "재료를 변형/성형하여 유용한 기계를 제작하는 학문은 기계공작법이다. (O/X)",
+"o": [
+"True O",
+"False X"
+],
+"a": 0,
+"eE": "This is the exact textbook definition for Mechanical Manufacturing.",
+"eK": "기계공작법에 대한 완벽한 교과서적 정의입니다."
+}
+]
+}
+}
+}

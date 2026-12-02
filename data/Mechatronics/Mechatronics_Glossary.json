@@ -1,0 +1,1161 @@
+{
+"Mechatronics Glossary": {
+"Week 1: Foundations of Mechatronics & Production Automation": {
+"L1. Mechanical Terminology & Mechatronics": [
+{
+"k": "메카트로닉스",
+"e": "Mechatronics",
+"d": "A compound engineering discipline integrating Mechanisms (기계공학) and Electronics (전자공학); the computerization of machinery and the mechanization of electronics."
+},
+{
+"k": "원재료",
+"e": "Raw Material",
+"d": "The base physical substance delivered to factories before any cutting, heating, or shaping processes begin."
+},
+{
+"k": "기계가공",
+"e": "Machining / Cutting Machining",
+"d": "A subtractive manufacturing process that removes material from raw stock using cutting tools to achieve a target geometry (distinct from additive 3D printing)."
+},
+{
+"k": "적층 제조",
+"e": "Additive Manufacturing / 3D Printing",
+"d": "A manufacturing process that creates parts by depositing material layer-by-layer, contrasting with subtractive machining."
+},
+{
+"k": "불량 / 불량품",
+"e": "Defect / Defective Product",
+"d": "A flaw in raw materials, dimensions, or processing that results in a part failing quality inspection."
+},
+{
+"k": "주문식 교육",
+"e": "Customized Industry-University Education",
+"d": "A blended curriculum tailored to solve factory floor communication gaps between machine operators and maintenance teams."
+},
+{
+"k": "액추에이터 / 구동기",
+"e": "Actuator",
+"d": "Hardware output devices (motors, cylinders) that convert control signals into physical mechanical motion."
+},
+{
+"k": "도면 / 상세 부품도",
+"e": "Engineering Drawing / Part Detail Drawing",
+"d": "Technical blueprints specifying dimensional tolerances, geometric shapes, and required material grades."
+}
+],
+"L2. Production Automation Systems": [
+{
+"k": "생산자동화",
+"e": "Production Automation",
+"d": "Automating the complete manufacturing pipeline (planning, machining, transfer, inspection, assembly) using PLCs, CNC machine tools, and robotics."
+},
+{
+"k": "고정 자동화",
+"e": "Fixed Automation",
+"d": "An automation setup where the sequence of operations is fixed by specialized machine layout; high initial cost, high production rate, but inflexible to product changes."
+},
+{
+"k": "프로그램 기능 자동화",
+"e": "Programmable Automation",
+"d": "Automated equipment capable of changing operation sequences by modifying programmed computer code (batch production)."
+},
+{
+"k": "유연 자동화",
+"e": "Flexible Automation",
+"d": "Automated systems capable of producing a continuous mix of different products without setup time loss between design variations."
+},
+{
+"k": "프로그래머블 로직 컨트롤러",
+"e": "PLC (Programmable Logic Controller)",
+"d": "An industrial digital computer engineered for the control of manufacturing processes, sensors, and actuators."
+}
+]
+},
+"Week 2: Ferrous & Non-Ferrous Materials Science": {
+"L1. Ferrous Metals & Steel Classification": [
+{
+"k": "철강재료",
+"e": "Ferrous Materials",
+"d": "Metallic materials composed predominantly of iron (Fe)."
+},
+{
+"k": "순철",
+"e": "Pure Iron",
+"d": "Iron with virtually 0% carbon (< 0.02% C); very soft, ductile, with high magnetic permeability."
+},
+{
+"k": "강",
+"e": "Steel",
+"d": "An iron-carbon alloy containing carbon content ≤ 2.1% C."
+},
+{
+"k": "주철",
+"e": "Cast Iron",
+"d": "An iron-carbon alloy containing carbon content > 2.1% C (typically up to 6.67% C); features low melting points and superior castability."
+},
+{
+"k": "Fe-C 평형상태도",
+"e": "Iron-Carbon Equilibrium Phase Diagram",
+"d": "Metallurgical chart plotting temperature versus carbon weight percentage to predict equilibrium phase transitions."
+},
+{
+"k": "공정점",
+"e": "Eutectic Point",
+"d": "The phase boundary at 4.3% Carbon and 1,148°C where liquid iron solidifies directly into Ledeburite."
+},
+{
+"k": "탄소강",
+"e": "Carbon Steel",
+"d": "An alloy of iron and carbon without substantial added alloying elements."
+},
+{
+"k": "구조용강",
+"e": "Structural Steel",
+"d": "Formulated for structural construction, machine frames, and plates."
+},
+{
+"k": "스테인리스강 / 내식강",
+"e": "Stainless Steel",
+"d": "High corrosion-resistant alloy steel containing ≥ 12~13% Chromium (Cr)."
+},
+{
+"k": "공구강",
+"e": "Tool Steel",
+"d": "High-carbon, wear-resistant alloy steel hardened for cutting tools, forming dies, and molds."
+},
+{
+"k": "베어링강",
+"e": "Bearing Steel",
+"d": "High-carbon chromium alloy steel designed to resist high cyclic contact stress and rotational friction."
+},
+{
+"k": "스프링강",
+"e": "Spring Steel",
+"d": "Steel with high elastic limits designed to absorb impact, shock, and vibrational energy."
+},
+{
+"k": "주강",
+"e": "Cast Steel",
+"d": "Molten steel poured directly into molds for heavy-duty, high-impact structural components."
+}
+],
+"L2. Non-Ferrous Metals & Alloys": [
+{
+"k": "비철금속재료",
+"e": "Non-Ferrous Materials",
+"d": "Metals and alloys that do not use iron as their base element; highly resistant to rusting."
+},
+{
+"k": "동 / 구리",
+"e": "Copper",
+"d": "Highly ductile reddish metal with superior electrical and thermal conductivity."
+},
+{
+"k": "황동",
+"e": "Brass",
+"d": "Non-ferrous alloy of Copper + Zinc (Cu + Zn)."
+},
+{
+"k": "청동",
+"e": "Bronze",
+"d": "Non-ferrous alloy of Copper + Tin (Cu + Sn)."
+},
+{
+"k": "알루미늄",
+"e": "Aluminium",
+"d": "Lightweight metal extracted from Bauxite with a specific gravity of 2.7 (roughly 1/3 the density of steel)."
+},
+{
+"k": "보크사이트",
+"e": "Bauxite",
+"d": "Natural aluminium ore processed into alumina (Al₂O₃) before smelting."
+},
+{
+"k": "두랄루민",
+"e": "Duralumin",
+"d": "High-strength aluminium alloy (Al + Cu + Mg + Mn) widely utilized in aerospace and aircraft structures."
+},
+{
+"k": "함석",
+"e": "Galvanized Sheet Iron",
+"d": "Thin steel sheet coated with zinc (Zn) to inhibit atmospheric rust."
+},
+{
+"k": "양은",
+"e": "German Silver / Nickel Silver",
+"d": "Corrosion-resistant white alloy of Nickel + Copper + Zinc (Ni + Cu + Zn)."
+},
+{
+"k": "니크롬",
+"e": "Nichrome",
+"d": "High-resistance heating element alloy of Nickel + Chromium (Ni + Cr)."
+},
+{
+"k": "티탄 / 티타늄",
+"e": "Titanium",
+"d": "High melting point metal offering extreme strength-to-weight ratios and bio-compatibility."
+}
+]
+},
+"Week 3: Material Properties & Mechanical Testing": {
+"L1. Categories of Material Properties": [
+{
+"k": "물리적 성질",
+"e": "Physical Properties",
+"d": "Density, specific gravity, melting point, thermal conductivity, electrical resistance, and thermal expansion."
+},
+{
+"k": "화학적 성질",
+"e": "Chemical Properties",
+"d": "Corrosion resistance, oxidation resistance, and chemical reactivity with acids/bases."
+},
+{
+"k": "기계적 성질",
+"e": "Mechanical Properties",
+"d": "Strength, hardness, toughness, elasticity, plasticity, and fatigue endurance under external loads."
+},
+{
+"k": "제작상 / 가공상 성질",
+"e": "Manufacturing / Technological Properties",
+"d": "Castability, forgeability, machinability, and weldability."
+},
+{
+"k": "열팽창",
+"e": "Thermal Expansion",
+"d": "The dimensional expansion of materials when heated; requires engineered expansion clearances (수축 팽창 여유)."
+}
+],
+"L2. Mechanical Testing Methods": [
+{
+"k": "만능재료시험기",
+"e": "Universal Testing Machine (UTM)",
+"d": "Laboratory testing frame used to conduct tensile, compressive, and bending tests."
+},
+{
+"k": "인장시험",
+"e": "Tensile Testing",
+"d": "Pulling a standardized test specimen axially until fracture to evaluate basic mechanical strength."
+},
+{
+"k": "인장강도",
+"e": "Tensile Strength / Ultimate Tensile Strength",
+"d": "Maximum engineering tensile load divided by the initial cross-sectional area (σ = Pmax / A₀)."
+},
+{
+"k": "항복점",
+"e": "Yield Point (σY)",
+"d": "The precise stress threshold where elastic deformation transitions into permanent plastic deformation (standardized at 0.2% offset)."
+},
+{
+"k": "탄성계수",
+"e": "Elastic Modulus / Young's Modulus (E)",
+"d": "The ratio of tensile stress to strain within the proportional limit (E = σ / ε)."
+},
+{
+"k": "변형률",
+"e": "Strain (ε)",
+"d": "The ratio of dimensional elongation to original gauge length (ε = ΔL / L₀)."
+},
+{
+"k": "연신율",
+"e": "Elongation Rate",
+"d": "Percentage increase in specimen length after tensile fracture."
+},
+{
+"k": "단면수축률 / 단면감소율",
+"e": "Reduction of Area",
+"d": "Percentage reduction in the cross-sectional area of a fractured tensile specimen."
+},
+{
+"k": "경도시험",
+"e": "Hardness Testing",
+"d": "Testing surface resistance against localized mechanical indentation or scratching."
+},
+{
+"k": "압입 경도 시험",
+"e": "Indentation Hardness Test",
+"d": "Measuring hardness by pressing a hardened indenter into the metal surface."
+},
+{
+"k": "브리넬 경도",
+"e": "Brinell Hardness (HB)",
+"d": "Hardness determined by pressing a hardened steel ball into a specimen."
+},
+{
+"k": "로크웰 경도",
+"e": "Rockwell Hardness (HRC / HRB)",
+"d": "Hardness determined by measuring indentation depth difference between minor and major test loads."
+},
+{
+"k": "비커스 경도",
+"e": "Vickers Hardness (HV)",
+"d": "Micro-hardness test using a 136° square-based diamond pyramid indenter."
+},
+{
+"k": "쇼어 경도",
+"e": "Shore Hardness (HS)",
+"d": "Rebound hardness measured by dropping a diamond-tipped hammer from a fixed height."
+},
+{
+"k": "충격시험",
+"e": "Impact Testing",
+"d": "Testing energy absorption capacity and brittleness under rapid dynamic impact."
+},
+{
+"k": "샤르피 충격시험",
+"e": "Charpy Impact Test",
+"d": "Pendulum impact test breaking a notched beam supported horizontally at both ends (단순지지보 / Simple Beam)."
+},
+{
+"k": "아이조드 충격시험",
+"e": "Izod Impact Test",
+"d": "Pendulum impact test breaking a notched specimen clamped vertically as a cantilever (외팔보 / Cantilever Beam)."
+},
+{
+"k": "인성",
+"e": "Toughness",
+"d": "Capacity of a material to absorb energy and deform plastically before fracturing."
+},
+{
+"k": "취성",
+"e": "Brittleness",
+"d": "Propensity of a material to fracture under load without significant prior plastic deformation."
+},
+{
+"k": "피로시험",
+"e": "Fatigue Testing",
+"d": "Applying repeated, alternating cyclic loads to evaluate material endurance over time."
+},
+{
+"k": "피로한도",
+"e": "Fatigue Limit",
+"d": "The maximum cyclic stress amplitude that a metal can withstand for infinite cycles without failure."
+},
+{
+"k": "크리프",
+"e": "Creep",
+"d": "Progressive permanent deformation of a material subjected to constant mechanical stress at high temperatures over time."
+}
+]
+},
+"Week 4: Microstructures of Steel & Crystal Lattices": {
+"L1. Equilibrium Microstructures": [
+{
+"k": "현미경 조직",
+"e": "Microstructure",
+"d": "Internal metallurgical crystal and grain layout observed under optical magnification."
+},
+{
+"k": "오스테나이트",
+"e": "Austenite (γ-Fe)",
+"d": "Non-magnetic, high-temperature Face-Centered Cubic solid solution stable above 727°C."
+},
+{
+"k": "페라이트",
+"e": "Ferrite (α-Fe)",
+"d": "Pure alpha-iron Body-Centered Cubic solid solution; soft, magnetic, and ductile."
+},
+{
+"k": "시멘타이트",
+"e": "Cementite (Fe₃C)",
+"d": "Intermetallic iron-carbide compound containing 6.67% Carbon; extremely hard and brittle."
+},
+{
+"k": "펄라이트",
+"e": "Pearlite",
+"d": "Layered eutectoid lamellar microstructure composed of alternating Ferrite and Cementite plates formed at 0.8% C."
+},
+{
+"k": "공석점",
+"e": "Eutectoid Point",
+"d": "Phase boundary at 0.8% C and 727°C where Austenite transforms into Pearlite upon slow cooling."
+}
+],
+"L2. Quenching Structures & Crystal Lattices": [
+{
+"k": "마르텐사이트",
+"e": "Martensite",
+"d": "Supersaturated, needle-like microstructure formed by rapid quenching; the hardest and most brittle steel phase."
+},
+{
+"k": "트루스타이트",
+"e": "Troostite",
+"d": "Fine nodular structure formed by tempering Martensite around 300~400°C."
+},
+{
+"k": "소르바이트",
+"e": "Sorbite",
+"d": "Fine granular structure formed by tempering around 500~600°C; delivers superior strength and toughness (piano wire structure)."
+},
+{
+"k": "결정격자",
+"e": "Crystal Lattice",
+"d": "Geometric 3D spatial arrangement of atoms inside a metallic crystal."
+},
+{
+"k": "체심입방격자",
+"e": "Body-Centered Cubic (BCC)",
+"d": "Atomic cell with atoms at 8 corners and 1 in the center (e.g., α-Fe, Chromium, Tungsten); high melting point, moderate ductility."
+},
+{
+"k": "면심입방격자",
+"e": "Face-Centered Cubic (FCC)",
+"d": "Atomic cell with atoms at 8 corners and on all 6 faces (e.g., γ-Fe, Copper, Aluminium, Gold); highest ductility and formability."
+},
+{
+"k": "조밀육방격자",
+"e": "Hexagonal Close-Packed (HCP)",
+"d": "Hexagonal prism atomic structure (e.g., Zinc, Titanium, Magnesium); lowest slip planes, brittle at room temperature."
+}
+]
+},
+"Week 5: Casting Processes & Non-Traditional Machining": {
+"L1. Casting & Foundry Processes": [
+{
+"k": "주조",
+"e": "Casting",
+"d": "Manufacturing process where molten liquid metal is poured into a mold cavity to solidify into parts."
+},
+{
+"k": "주형 / 거푸집",
+"e": "Mold / Mold Cavity",
+"d": "The physical container and hollow cavity shaped to produce the desired cast geometry."
+},
+{
+"k": "모형 / 패턴",
+"e": "Pattern",
+"d": "The replica of the object used to pack sand and form the mold cavity."
+},
+{
+"k": "수축 여유",
+"e": "Shrinkage Allowance",
+"d": "Extra dimensional scale added to pattern dimensions to compensate for volumetric contraction during metal cooling."
+},
+{
+"k": "사형주조",
+"e": "Sand Casting",
+"d": "Expendable mold casting process utilizing compacted natural or synthetic sand molds."
+},
+{
+"k": "다이캐스팅",
+"e": "Die Casting",
+"d": "Permanent mold casting where molten non-ferrous metal is injected under high hydraulic pressure into reusable alloy steel dies."
+},
+{
+"k": "인베스트먼트 주조",
+"e": "Investment Casting / Lost Wax",
+"d": "Precision casting using wax patterns coated in ceramic slurry; wax is melted out to leave an ultra-smooth cavity."
+},
+{
+"k": "저압주조",
+"e": "Low-Pressure Casting",
+"d": "Forcing molten metal upward into a mold under low pneumatic pressure (0.2~1 bar) to prevent air entrapment."
+}
+],
+"L2. Heat Treatment & Special Machining": [
+{
+"k": "불림",
+"e": "Normalizing",
+"d": "Heating steel into the Austenite zone followed by air cooling (공냉) to refine grain size and normalize internal structure."
+},
+{
+"k": "풀림",
+"e": "Annealing",
+"d": "Heating steel followed by slow furnace cooling (서냉) to soften the metal and relieve residual internal stresses."
+},
+{
+"k": "담금질",
+"e": "Quenching",
+"d": "Heating steel followed by rapid water/oil cooling (수냉/유냉) to form Martensite and achieve maximum hardness."
+},
+{
+"k": "뜨임",
+"e": "Tempering",
+"d": "Reheating quenched steel below the critical temperature to eliminate quenching stresses and increase toughness (인성)."
+},
+{
+"k": "침탄법",
+"e": "Carburizing",
+"d": "Chemical surface hardening infusing carbon into low-carbon steel surfaces at high heat."
+},
+{
+"k": "질화법",
+"e": "Nitriding",
+"d": "Chemical surface hardening infusing nitrogen gas (NH₃) into alloy steel surfaces to produce ultra-hard nitride skins."
+},
+{
+"k": "특수가공",
+"e": "Non-Traditional / Special Machining",
+"d": "Material removal processes utilizing electrical, thermal, chemical, or acoustic energy without direct cutting friction."
+},
+{
+"k": "방전가공",
+"e": "Electrical Discharge Machining (EDM)",
+"d": "Vaporizing conductive hardened steel using controlled, high-frequency electrical spark erosion in a dielectric fluid."
+},
+{
+"k": "레이저 가공",
+"e": "Laser Beam Machining (LBM)",
+"d": "Cutting and drilling materials by focusing high-density coherent laser optical energy to melt and vaporize stock."
+},
+{
+"k": "전해가공",
+"e": "Electrochemical Machining (ECM)",
+"d": "De-plating metal workpiece atoms into an electrolyte bath via reverse electroplating without tool wear."
+},
+{
+"k": "초음파 가공",
+"e": "Ultrasonic Machining (USM)",
+"d": "Eroding brittle hard materials (ceramics, glass) using abrasive slurry energized by high-frequency acoustic vibrations."
+}
+]
+},
+"Week 6: Mechanics of Plastic Working & Bulk Forming": {
+"L1. Fundamental Mechanics of Plasticity": [
+{
+"k": "소성가공",
+"e": "Plastic Working / Plastic Deformation",
+"d": "Shaping metals permanently without chip creation by applying external stresses exceeding the material's yield point."
+},
+{
+"k": "탄성",
+"e": "Elasticity",
+"d": "The capacity of a material to deform reversibly under stress and return completely to its original shape upon load removal."
+},
+{
+"k": "소성",
+"e": "Plasticity",
+"d": "The capacity of a material to undergo non-reversible, permanent deformation without fracturing when stressed past its yield point."
+},
+{
+"k": "영구변형",
+"e": "Permanent Deformation",
+"d": "The irreversible physical shape change remaining in a material after external deforming loads are removed."
+},
+{
+"k": "슬립",
+"e": "Slip",
+"d": "The primary mechanism of plastic deformation where atomic crystal planes shear and slide over each other along slip planes."
+},
+{
+"k": "쌍정",
+"e": "Twinning",
+"d": "Deformation mechanism where a region of the crystal lattice shears into a mirror-image symmetrical orientation."
+},
+{
+"k": "전위",
+"e": "Dislocation",
+"d": "Line defects within a crystal lattice whose movement enables metal slip at low stresses."
+},
+{
+"k": "재결정 온도",
+"e": "Recrystallization Temperature",
+"d": "The minimum temperature threshold at which strained, distorted grains nucleate into new, strain-free equiaxed grains."
+},
+{
+"k": "열간가공",
+"e": "Hot Working",
+"d": "Plastic working performed above the recrystallization temperature; requires lower forces and exhibits no work hardening."
+},
+{
+"k": "냉간가공",
+"e": "Cold Working",
+"d": "Plastic working performed below the recrystallization temperature; produces high surface accuracy and induces work hardening."
+},
+{
+"k": "가공경화 / 변형경화",
+"e": "Work Hardening / Strain Hardening",
+"d": "The phenomenon where a metal's strength and hardness increase while ductility decreases as cold deformation progresses."
+},
+{
+"k": "연성",
+"e": "Ductility",
+"d": "The ability of a material to be pulled and elongated into thin wires under tensile force."
+},
+{
+"k": "전성",
+"e": "Malleability",
+"d": "The ability of a material to be hammered, flattened, or rolled into thin sheets under compressive force."
+},
+{
+"k": "가단성",
+"e": "Forgeability",
+"d": "The combined capacity for plastic shaping via forging (가단성 = 전성 + 연성)."
+}
+],
+"L2. Metal Forming Processes": [
+{
+"k": "단조",
+"e": "Forging",
+"d": "Compressive bulk metal forming of heated billets into shapes using drop hammers or mechanical/hydraulic presses."
+},
+{
+"k": "압연",
+"e": "Rolling",
+"d": "Passing metal billets between rotating rolls to reduce thickness and uniform cross-sections (producing sheets, plates, rails)."
+},
+{
+"k": "압출",
+"e": "Extrusion",
+"d": "Forcing heated metal through an enclosed chamber and out through a shaped die orifice (pushing action)."
+},
+{
+"k": "인발",
+"e": "Drawing",
+"d": "Pulling solid bars, wire coils, or tubes through tapered die apertures to reduce cross-sectional diameter."
+},
+{
+"k": "프레스 가공",
+"e": "Press Working / Stamping",
+"d": "High-speed sheet metal forming using punch and die tooling mounted in a stamping press."
+},
+{
+"k": "전조",
+"e": "Thread Rolling",
+"d": "Cold forming screw threads by rolling cylindrical blanks between hardened profiled dies without cutting chips."
+}
+]
+},
+"Week 7: Cutting Machining & Machine Tools": {
+"L1. Cutting Theory & Machining Kinematics": [
+{
+"k": "절삭가공",
+"e": "Cutting Machining / Subtractive Machining",
+"d": "Removing unwanted material as chips using cutting tools to achieve specified part dimensions and surface roughness."
+},
+{
+"k": "공작기계",
+"e": "Machine Tools",
+"d": "Mother machines (모기계) that cut, shape, and process metal and materials into machine parts."
+},
+{
+"k": "절삭운동",
+"e": "Cutting Motion",
+"d": "The primary relative velocity motion between the cutting tool edge and the workpiece surface."
+},
+{
+"k": "이송운동",
+"e": "Feed Motion",
+"d": "The secondary linear or rotational movement that continuously feeds uncut material into the cutting tool zone."
+},
+{
+"k": "절삭깊이",
+"e": "Depth of Cut",
+"d": "The radial or axial thickness of material removed by the cutting tool in a single pass."
+},
+{
+"k": "절삭유",
+"e": "Cutting Fluids / Coolant",
+"d": "Liquids applied to the cutting zone to cool tools, reduce friction, flush chips, and prevent thermal distortion."
+}
+],
+"L2. Conventional Machine Tool Classifications": [
+{
+"k": "선반가공",
+"e": "Lathe Turning",
+"d": "Machining process where the workpiece rotates against a stationary cutting tool (바이트)."
+},
+{
+"k": "밀링가공",
+"e": "Milling Machining",
+"d": "Machining process where a multi-tooth cutting tool rotates against a feed table."
+},
+{
+"k": "드릴링",
+"e": "Drilling",
+"d": "Machining round holes into solid stock using rotating twist drills on a drill press (드릴머신)."
+},
+{
+"k": "보링",
+"e": "Boring",
+"d": "Enlarging and accurately finishing previously drilled or cored holes using single-point boring tools."
+},
+{
+"k": "연삭가공",
+"e": "Grinding Machining",
+"d": "Precision micro-finishing process using a high-speed abrasive wheel (연삭숫돌) to achieve mirror finishes and tight tolerances."
+}
+]
+},
+"Week 8: Advanced Bulk Deformation & Midterm Consolidation": {
+"L1. Stress-Strain Curve Boundaries": [
+{
+"k": "탄성영역",
+"e": "Elastic Region",
+"d": "Initial linear zone of the stress-strain curve where strain is fully reversible upon unloading."
+},
+{
+"k": "소성영역",
+"e": "Plastic Region",
+"d": "Non-linear zone of the stress-strain curve beyond the yield point where permanent deformation occurs."
+},
+{
+"k": "단류선 / 섬유상 조직",
+"e": "Internal Grain Flow Lines",
+"d": "Continuous, unbroken metallurgical crystal flow lines produced by forging that prevent mechanical shear fractures."
+},
+{
+"k": "동시 이동",
+"e": "Simultaneous Movement",
+"d": "Kinematic jaw mechanism of 3-jaw scroll chucks where all jaws advance together for self-centering."
+},
+{
+"k": "단독 이동",
+"e": "Independent Movement",
+"d": "Kinematic jaw mechanism of 4-jaw chucks where each jaw adjusts independently for eccentric alignment."
+}
+]
+},
+"Week 9: Plastic Forming & Injection Molding": {
+"L1. Injection Molding Principles & Materials": [
+{
+"k": "사출성형",
+"e": "Injection Molding",
+"d": "Manufacturing process of heating and plasticizing polymer resins and injecting the melt under high pressure into mold cavities to form parts."
+},
+{
+"k": "성형재료 / 수지",
+"e": "Resin / Molding Material",
+"d": "Organic polymer compounds with high molecular weights (MW ≥ 10,000) formed by chaining low-molecular monomers (단량체 / 모노머)."
+},
+{
+"k": "열가소성 수지",
+"e": "Thermoplastic Resin",
+"d": "Polymers with long, linear molecular chains that soften and flow reversibly upon heating and are recyclable (e.g., PP, PE, ABS)."
+},
+{
+"k": "열경화성 수지",
+"e": "Thermosetting Resin",
+"d": "Cross-linked 3D network polymers that decompose and char when heated; non-recyclable (e.g., Epoxy, Phenolic)."
+},
+{
+"k": "유압식 사출기",
+"e": "Hydraulic Injection Molding Machine",
+"d": "Injection machine utilizing hydraulic cylinder pumps to actuate screw translation and clamping."
+},
+{
+"k": "전동식 사출기",
+"e": "Electric Injection Molding Machine",
+"d": "Modern injection machine actuated entirely by high-precision AC servomotors for cleanroom energy savings."
+},
+{
+"k": "하이브리드 사출기",
+"e": "Hybrid Injection Molding Machine",
+"d": "Molding machine combining electric servo drive for screw rotation with hydraulic clamping force."
+}
+],
+"L2. 5-Stage Molding Cycle & Components": [
+{
+"k": "가소화",
+"e": "Plasticization (Stage 1)",
+"d": "Solid resin pellets fed from a Hopper (호퍼) into a heated barrel/cylinder are melted by external Band Heaters (밴드히터) and screw shear friction (전단력) past their Glass Transition Temperature (글라스 전이 온도) into a molten fluid (용융상태)."
+},
+{
+"k": "충진",
+"e": "Filling / Injection (Stage 2)",
+"d": "The forward stroke of the screw injecting molten resin into the empty Mold Cavity (캐비티)."
+},
+{
+"k": "보압 / 패킹",
+"e": "Holding Pressure / Packing (Stage 3)",
+"d": "Sustained forward pressure maintained on the melt until Gate Freeze (게이트 고화) to compensate for Volumetric Shrinkage (체적 수축) and prevent Sink Marks (수축 함몰 / 싱크마크)."
+},
+{
+"k": "냉각",
+"e": "Cooling (Stage 4)",
+"d": "Heat from the solidifying resin is extracted by liquid circulating through Cooling Channels (냉각 채널) until the part drops below its Heat Deflection Temperature (열변형 온도)."
+},
+{
+"k": "이형",
+"e": "Ejection / Mold Release (Stage 5)",
+"d": "Mold halves open along the parting line and Ejector Pins (이형 핀 / 밀핀) knock the finished part out of the core."
+},
+{
+"k": "형체력 / 체결력",
+"e": "Clamping Force",
+"d": "Total hydraulic/mechanical clamping tonnage holding mold plates closed against high cavity injection pressure."
+}
+]
+},
+"Week 10: Subtractive Machining — Conventional Lathes": {
+"L1. Anatomy of the Conventional Lathe": [
+{
+"k": "선반",
+"e": "Lathe / Turning Machine",
+"d": "A machine tool that rotates cylindrical stock clamped in a chuck against a stationary single-point cutting tool (바이트 / Bite)."
+},
+{
+"k": "배드",
+"e": "Bed",
+"d": "Heavy cast iron foundation absorbing cutting vibration and supporting the carriage and tailstock along precision guideways."
+},
+{
+"k": "주축대",
+"e": "Headstock",
+"d": "Enclosure at the left of the bed housing the main spindle, drive motor, speed-change gears, and chuck."
+},
+{
+"k": "심압대",
+"e": "Tailstock",
+"d": "Movable housing on the right of the bed supporting long slender shafts via centers or holding drilling/reaming tools."
+},
+{
+"k": "왕복대",
+"e": "Carriage",
+"d": "Assembly sliding longitudinally along the bed guideways between headstock and tailstock, carrying the apron, cross-slide, and toolpost."
+},
+{
+"k": "공구대",
+"e": "Tool Post",
+"d": "Clamping fixture mounted on top of the compound rest that secures cutting tool holders."
+}
+],
+"L2. Clamping Hardware & Turning Operations": [
+{
+"k": "연동척",
+"e": "Scroll / Universal Chuck",
+"d": "3-jaw chuck where all jaws move simultaneously via a scroll gear mechanism; self-centering for round stock."
+},
+{
+"k": "단동척",
+"e": "Independent Chuck",
+"d": "4-jaw chuck where each jaw moves independently; provides high clamping torque for rectangular, irregular, or eccentric stock."
+},
+{
+"k": "마그네틱 척",
+"e": "Magnetic Chuck",
+"d": "Electromagnetic or permanent magnet chuck used to hold thin, flat ferromagnetic discs without mechanical jaw distortion."
+},
+{
+"k": "외경 절삭",
+"e": "External Cylindrical Turning",
+"d": "Reducing the outer diameter of a rotating cylindrical workpiece."
+},
+{
+"k": "단면 절삭",
+"e": "Facing",
+"d": "Cutting across the end face of a workpiece perpendicular to the spindle axis to establish reference length."
+},
+{
+"k": "테이퍼 절삭",
+"e": "Taper Turning",
+"d": "Turning conical shapes with gradually changing diameters."
+},
+{
+"k": "널링",
+"e": "Knurling",
+"d": "A non-cutting cold-forming operation that presses hardened cross-hatched rollers into tool handles to form a diamond non-slip grip."
+},
+{
+"k": "편심 가공",
+"e": "Eccentric Turning",
+"d": "Machining diameters whose center axes are deliberately offset from the workpiece primary centerline (crankshafts)."
+}
+]
+},
+"Week 11: Subtractive Machining — Conventional Milling": {
+"L1. Kinematics & Anatomy of Milling": [
+{
+"k": "밀링머신",
+"e": "Milling Machine",
+"d": "A machine tool where a multi-tooth cutter rotates in a fixed spindle while the clamped workpiece feeds along X, Y, and Z linear axes."
+},
+{
+"k": "엔드밀",
+"e": "End Mill",
+"d": "Versatile milling cutter equipped with cutting flutes on both its bottom end face and its side circumference."
+},
+{
+"k": "컬럼",
+"e": "Column",
+"d": "The vertical cast backbone of a milling machine supporting the spindle drive, overarm, and knee guideways."
+},
+{
+"k": "주축 / 스핀들",
+"e": "Spindle",
+"d": "Precision rotating shaft at the head providing rotary cutting torque to tool arbors and collets."
+},
+{
+"k": "니",
+"e": "Knee",
+"d": "Heavy wing casting sliding vertically (Z-axis) on the column face to support the saddle and table."
+},
+{
+"k": "새들",
+"e": "Saddle",
+"d": "Intermediate sliding plate resting on top of the knee providing horizontal cross-feed motion (Y-axis front/back)."
+},
+{
+"k": "테이블",
+"e": "Table",
+"d": "Precision slotted work surface on top of the saddle providing longitudinal feed motion (X-axis left/right)."
+}
+],
+"L2. Milling Classifications & Cutting Dynamics": [
+{
+"k": "수직밀링머신",
+"e": "Vertical Milling Machine",
+"d": "Milling machine where the spindle axis is oriented perpendicular (vertical / 90°) to the horizontal table."
+},
+{
+"k": "수평밀링머신",
+"e": "Horizontal Milling Machine",
+"d": "Milling machine where the spindle is oriented horizontal (parallel) to the table; uses an Overarm (오버암) and Arbor (아버)."
+},
+{
+"k": "만능밀링머신",
+"e": "Universal Milling Machine",
+"d": "Horizontal-style mill featuring a swiveling rotary plate between saddle and table, allowing angular pivoting for helical milling."
+},
+{
+"k": "상향절삭",
+"e": "Up-Cut Milling / Up Milling",
+"d": "Cutting method where table feed moves opposite to cutter tooth rotation; cutting forces lift the workpiece up (공작물 부상); unaffected by backlash."
+},
+{
+"k": "하향절삭",
+"e": "Down-Cut Milling / Down Milling",
+"d": "Cutting method where table feed moves in the same direction as cutter tooth rotation; cutting forces push the workpiece down (공작물 누름); yields superior surface finish but requires a Backlash Eliminator (백래시 제거장치)."
+},
+{
+"k": "초경합금",
+"e": "Cemented Carbide (WC)",
+"d": "Cutting tool alloy of Tungsten Carbide and Cobalt manufactured via Powder Metallurgy (분말야금) sintering."
+}
+]
+},
+"Week 12: CNC Machine Tools & Factory Automation Hierarchies": {
+"L1. CNC System Foundations & Philosophies": [
+{
+"k": "수치제어",
+"e": "NC (Numerical Control)",
+"d": "Automated operation of machine tools using coded alphanumeric coordinate instructions."
+},
+{
+"k": "컴퓨터 수치제어",
+"e": "CNC (Computerized Numerical Control)",
+"d": "An NC system utilizing a dedicated onboard microcomputer/microprocessor."
+},
+{
+"k": "CNC공작기계",
+"e": "CNC Machine Tools",
+"d": "Precision machine tools integrated with onboard CNC controllers and servo drives."
+},
+{
+"k": "다품종 소량생산",
+"e": "High-Mix Low-Volume Production",
+"d": "Modern manufacturing philosophy producing diverse, complex parts in small lot sizes (50~100 pieces); the foundational economic purpose of CNC."
+},
+{
+"k": "소품종 대량생산",
+"e": "Single-Variety Mass Production",
+"d": "Traditional manufacturing producing millions of identical parts using rigid, dedicated transfer lines."
+},
+{
+"k": "수치제어 커널",
+"e": "NCK (Numerical Control Kernel)",
+"d": "Computational core processor of a CNC controller executing part program decoding, multi-axis coordinate interpolation (보간), and servo motor motion control."
+},
+{
+"k": "머신 제어",
+"e": "PLC (Programmable Logic Control)",
+"d": "Sequencer controller executing auxiliary machine functions (tool changes, spindle on/off, coolant, safety interlocks)."
+},
+{
+"k": "조작반",
+"e": "MMI / MMC (Man-Machine Interface)",
+"d": "Operator display screen (CRT/LCD), keypad, and button interface."
+}
+],
+"L2. Factory Automation Hierarchies": [
+{
+"k": "직접 수치제어",
+"e": "DNC (Direct / Distributed Numerical Control)",
+"d": "Networking multiple CNC machine tools to a central computer over a Local Area Network (LAN) for program distribution."
+},
+{
+"k": "유연생산셀",
+"e": "FMC (Flexible Manufacturing Cell)",
+"d": "A single CNC machine tool integrated with an automated loading robot, Automatic Tool Changer (ATC), and in-process inspection."
+},
+{
+"k": "유연생산시스템",
+"e": "FMS (Flexible Manufacturing System)",
+"d": "A plant-wide automated manufacturing system controlled by a Central Computer (중앙 컴퓨터), integrating multiple CNCs, handling robots, APC, ATC, AGVs, and automated warehouses."
+},
+{
+"k": "무인 운반차",
+"e": "AGV (Automated Guided Vehicle)",
+"d": "Self-driving unmanned transport vehicles moving materials along factory floor guidance paths."
+},
+{
+"k": "자동팔레트교환장치",
+"e": "APC (Automatic Pallet Changer)",
+"d": "Shuttle mechanism exchanging pallets holding finished parts with pallets holding raw billets."
+}
+]
+},
+"Week 13: CNC Lathe Machining & NC Block Programming": {
+"L1. Hardware Architecture of Turning Centers": [
+{
+"k": "CNC선반",
+"e": "CNC Lathe",
+"d": "Computerized lathe automating turning operations via numerical programming."
+},
+{
+"k": "터닝센터",
+"e": "Turning Center",
+"d": "Advanced production CNC lathe equipped with an Automatic Tool Changer (ATC), powered rotary milling tools, and automated chucking."
+},
+{
+"k": "1회의 척킹",
+"e": "Single Chucking Multi-Tasking",
+"d": "Executing turning, cross-drilling, milling, slotting, and tapping in a single clamping setup without moving the workpiece."
+},
+{
+"k": "무단 변속 장치",
+"e": "Stepless Speed Variation Device",
+"d": "Electronic spindle drive dynamically varying RPM in real-time to maintain Constant Surface Speed (G96)."
+},
+{
+"k": "AC 서보모터",
+"e": "AC Servomotor",
+"d": "Compact, brushless, high-speed feedback motors driving machine ball screws."
+},
+{
+"k": "유압척",
+"e": "Hydraulic Chuck",
+"d": "High-pressure hydraulically actuated chuck for rapid automated clamping."
+},
+{
+"k": "소프트 조",
+"e": "Soft Jaws",
+"d": "Unhardened machinable chuck jaws custom-turned on the lathe to match raw workpiece curvature, ensuring concentricity and preventing surface marring."
+},
+{
+"k": "드럼형 터릿 공구대",
+"e": "Drum Turret Tool Post",
+"d": "Rotary indexing tool magazine holding 8 to 12 cutting tools that indexes in seconds upon program command."
+}
+],
+"L2. NC Programming Syntax & Process Planning": [
+{
+"k": "공정계획",
+"e": "Process Planning",
+"d": "The formal engineering preparation determining machine selection, chucking setup, tooling sheet, roughing/finishing passes, and cutting parameters."
+},
+{
+"k": "NC 블록",
+"e": "NC Block",
+"d": "A single programmed line of CNC code following the standard syntax: N_ G_ X(U)_ Z(W)_ F_ S_ T_ M_ ;"
+},
+{
+"k": "시퀀스 번호",
+"e": "Sequence Number (N)",
+"d": "Identifies the program line number."
+},
+{
+"k": "준비기능",
+"e": "Preparatory Function (G-code)",
+"d": "Establishes machine motion modes (e.g., G00 rapid, G01 linear feed, G02/G03 circular arcs)."
+},
+{
+"k": "좌표어",
+"e": "Coordinate Words (X/Z, U/W)",
+"d": "Position commands; X and Z represent absolute coordinates, while U and W represent incremental relative coordinates."
+},
+{
+"k": "이송기능",
+"e": "Feed Function (F)",
+"d": "Specifies tool travel speed (mm/rev in turning)."
+},
+{
+"k": "주축기능",
+"e": "Spindle Speed Function (S)",
+"d": "Specifies spindle RPM or surface speed limit."
+},
+{
+"k": "공구기능",
+"e": "Tool Function (T)",
+"d": "Selects tool station number and wear offset register (e.g., T0101)."
+},
+{
+"k": "보조기능",
+"e": "Miscellaneous / Auxiliary Function (M-code)",
+"d": "On/off sequential machine commands (M03 spindle CW, M08 coolant on, M05 stop, M30 program end)."
+},
+{
+"k": "블록 종료",
+"e": "EOB (End of Block - ;)",
+"d": "End-of-line delimiter signaling that block instruction data is complete."
+}
+]
+},
+"Week 14: Machining Centers & CAM Programming": {
+"L1. Multi-Tasking Machining Centers": [
+{
+"k": "머시닝센터",
+"e": "Machining Center (MCT)",
+"d": "A CNC machine tool integrated with an Automatic Tool Changer (ATC) combining the operations of Milling (밀링), Drilling (드릴링), and Boring (보링) into a single setup."
+},
+{
+"k": "수직형 머시닝센터",
+"e": "Vertical Machining Center (VMC)",
+"d": "MCT where the spindle is oriented perpendicular (vertical / 90°) to the table; ideal for flat plates, covers, and open molds."
+},
+{
+"k": "수평형 머시닝센터",
+"e": "Horizontal Machining Center (HMC)",
+"d": "MCT where the spindle is oriented horizontal (parallel) to the table; features a 4th-axis rotary index table to machine 4 sides of prismatic box parts in one setup."
+},
+{
+"k": "볼 스크루",
+"e": "Ball Screw",
+"d": "High-precision linear drive using recirculating bearing balls to translate servomotor rotation into table feed without mechanical backlash."
+},
+{
+"k": "자동공구교환장치",
+"e": "Automatic Tool Changer (ATC)",
+"d": "System consisting of an ATC Arm (ATC 아암) and a Tool Magazine (공구 매거진) holding 20 to 120+ tools for automated tool swaps."
+},
+{
+"k": "순차 방식",
+"e": "Sequence Type Tool Selection",
+"d": "ATC tool search method where the magazine port number strictly matches the programmed tool number (1-to-1 matching)."
+},
+{
+"k": "랜덤 방식",
+"e": "Random Type Tool Selection",
+"d": "ATC tool search method where the controller memorizes tool station numbers dynamically, rotating the magazine via the shortest path to swap tools simultaneously."
+}
+],
+"L2. Digital Manufacturing & CAM Software": [
+{
+"k": "컴퓨터 지원 설계",
+"e": "CAD (Computer-Aided Design)",
+"d": "Software used to construct 2D technical drawings and 3D geometric solid models."
+},
+{
+"k": "컴퓨터 지원 엔지니어링",
+"e": "CAE (Computer-Aided Engineering)",
+"d": "Simulation software analyzing mechanical stresses, thermal dissipation, and fluid dynamics prior to physical prototyping."
+},
+{
+"k": "컴퓨터 지원 제조",
+"e": "CAM (Computer-Aided Manufacturing)",
+"d": "Downstream manufacturing software that converts 3D CAD solid models into collision-free toolpaths and executable NC G-code blocks."
+},
+{
+"k": "작업문서 생성 자동화",
+"e": "Automated Work Documentation",
+"d": "The CAM capability that automatically outputs setup sheets, tooling lists, and operational sequence drawings with zero manual drafting."
+},
+{
+"k": "제품라이프사이클 관리",
+"e": "PLM (Product Lifecycle Management)",
+"d": "Enterprise software system integrating all product data, CAD/CAM files, engineering change orders (ECO), and manufacturing planning from conception to disposal."
+}
+]
+}
+}
+}

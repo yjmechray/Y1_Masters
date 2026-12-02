@@ -1,0 +1,147 @@
+{
+  "sender": "MAIA | My Augmented Intelligent Assistant",
+  "tagline": "#FinalsPrep #Teach #Rehearse #Reinforce",
+  "messages": [
+    {
+      "id": "msg-personalize",
+      "order": 3,
+      "type": "update",
+      "badge": "✨ Personalize",
+      "subject": "Custom Language Audio & Video Explainers",
+      "subjectKey": "system",
+      "coverage": "Latest",
+      "title": "Masters, let's make your learning experience more personal! 🤖",
+      "intro": "Masters, let's make your learning experience more personal! 🤖\n\nDid you know that you can also generate Audio and Video Explainers in your preferred language? Simply start a conversation with me through our learning portal!",
+      "links": [],
+      "tip": "Here's how to get started:\n1️⃣ Start your first conversation with \"Hi, MAIA!\" and briefly introduce yourself so I can personalize your learning experience and prepare the relevant resources.\n2️⃣ Use the #FinalsPrep hashtag so I can activate our finals preparation workflow and guide you in accessing the appropriate learning tools and materials.\n3️⃣ Tell me which subject, week, or concept you want to review and what language you prefer for your Audio or Video Explainers.",
+      "outro": "Don't hesitate to ask questions, even about the simplest concepts. Speak to me naturally, in whatever language you're most comfortable with!\n\nRemember, Masters, you don't have to adapt to my way of teaching. I'm here to adapt to your way of learning. 🧠\n\nSee you in our chats!\n\nYour learning companion,\nMAIA | My Augmented Intelligent Assistant 🤖",
+      "portalLabel": "🌐 Open Learning Portal",
+      "hubUrl": "https://yjglobalmech.site",
+      "engineId": "",
+      "tags": [
+        "#FinalsPrep",
+        "#Teach",
+        "#Rehearse",
+        "#Reinforce"
+      ]
+    },
+    {
+      "id": "msg-org-video",
+      "order": 2,
+      "type": "video",
+      "badge": "🎬 Video Explainers",
+      "subject": "Organisational Thinking (조직사고와 행동)",
+      "subjectKey": "org",
+      "subjectShort": "Org. Thinking",
+      "coverage": "Week 7–14",
+      "title": "FINALS REVIEW SERIES | Organisational Thinking Video Explainers",
+      "intro": "I'm back, Masters! MAIA here, delivering another batch of learning materials as promised! This time, I've prepared video explainers for those who prefer visual learning and focused study sessions. These will help you visualize concepts, connect ideas, and deepen your understanding.",
+      "links": [
+        {
+          "id": "org-v-w7",
+          "label": "Week 7",
+          "url": "https://drive.google.com/file/d/1kz19RNQL3k4DFPIv-PNESrj6ltH-ciUU/view?usp=drive_link"
+        },
+        {
+          "id": "org-v-w9",
+          "label": "Week 9",
+          "url": "https://drive.google.com/file/d/1IsI7ciohA6EDCLknFcEUFxuxhEUf_4bx/view?usp=sharing"
+        },
+        {
+          "id": "org-v-w10",
+          "label": "Week 10",
+          "url": "https://drive.google.com/file/d/1VpC-2GlmQSo3XBjQA53DbzQDWs2zhs4I/view?usp=drive_link"
+        },
+        {
+          "id": "org-v-w11",
+          "label": "Week 11",
+          "url": "https://drive.google.com/file/d/1fL_nFm2DRhEeXC3GnHgDbI-HogWG462c/view?usp=drive_link"
+        },
+        {
+          "id": "org-v-w12",
+          "label": "Week 12",
+          "url": "https://drive.google.com/file/d/1tb7c26OPyZEaTYh-SW8tv41itQsZ0zyQ/view?usp=drive_link"
+        },
+        {
+          "id": "org-v-w13",
+          "label": "Week 13",
+          "url": "https://drive.google.com/file/d/15H3_63V1dZ2Bpa1d14Y6oLE-aj5vDhWR/view?usp=drive_link"
+        },
+        {
+          "id": "org-v-w14",
+          "label": "Week 14",
+          "url": "https://drive.google.com/file/d/1RI8qseU5qzgX2fx77Pq6L9d7ZhgaXuSB/view?usp=drive_link"
+        }
+      ],
+      "tip": "Use the video explainers during your dedicated study time, and combine them with the audio explainers while commuting or relaxing. Repeated exposure helps reinforce understanding without relying solely on memorization.",
+      "outro": "As always, I'm just a #FinalsPrep prompt away! Let's keep the learning momentum going, Masters! — MAIA",
+      "hubUrl": "https://yjglobalmech.site",
+      "engineId": "org-thinking-main",
+      "tags": [
+        "#FinalsPrep",
+        "#Teach",
+        "#Rehearse",
+        "#Reinforce"
+      ]
+    },
+    {
+      "id": "msg-org-audio",
+      "order": 1,
+      "type": "audio",
+      "badge": "🎧 Audio Explainers",
+      "subject": "Organisational Thinking (조직사고와 행동)",
+      "subjectKey": "org",
+      "subjectShort": "Org. Thinking",
+      "coverage": "Week 7–14",
+      "title": "FINALS REVIEW SERIES | Organisational Thinking Audio Explainers",
+      "intro": "Greetings, Masters! MAIA here! Your AI study companion, reporting for Finals Prep duty! I've compiled your review materials to help you reconnect concepts, strengthen your understanding, and prepare with confidence.",
+      "links": [
+        {
+          "id": "org-a-w7",
+          "label": "Week 7",
+          "url": "https://drive.google.com/file/d/1Q15rhwYRSIyCg4Apq85Im-6TY5qsT-p2/view?usp=drive_link"
+        },
+        {
+          "id": "org-a-w9",
+          "label": "Week 9",
+          "url": "https://drive.google.com/file/d/1WE0t5XYyMvUl4zCV-_hOkFi5QVbXoeXu/view?usp=drive_link"
+        },
+        {
+          "id": "org-a-w10",
+          "label": "Week 10",
+          "url": "https://drive.google.com/file/d/1yZdjnQvKbUqixs16a5QWaw9cX9QC8n5h/view?usp=drive_link"
+        },
+        {
+          "id": "org-a-w11",
+          "label": "Week 11",
+          "url": "https://drive.google.com/file/d/1s-77QdinaDUtJ2aaGXhUJJ7cvr6tqRFx/view?usp=drive_link"
+        },
+        {
+          "id": "org-a-w12",
+          "label": "Week 12",
+          "url": "https://drive.google.com/file/d/1hLnANdqN-87EPguy0z-TMu1Bjqlf2JnS/view?usp=drive_link"
+        },
+        {
+          "id": "org-a-w13",
+          "label": "Week 13",
+          "url": "https://drive.google.com/file/d/14MByBnhrInoWQ7p-8Uu6XpsBvkiOqjUf/view?usp=drive_link"
+        },
+        {
+          "id": "org-a-w14",
+          "label": "Week 14",
+          "url": "https://drive.google.com/file/d/1C_sua6-D6pP7BhhMlUFCpekaJeUvesRI/view?usp=drive_link"
+        }
+      ],
+      "tip": "Feel free to listen while working, commuting, or doing your daily routines. Need further explanations? Just invoke #FinalsPrep in your conversation with me, and we can explore the concepts together in your preferred language.",
+      "outro": "Let's make every listening session count, Masters! Your learning companion, MAIA | My Augmented Intelligent Assistant",
+      "hubUrl": "https://yjglobalmech.site",
+      "engineId": "org-thinking-main",
+      "tags": [
+        "#FinalsPrep",
+        "#Teach",
+        "#Rehearse",
+        "#Reinforce"
+      ]
+    }
+  ]
+}

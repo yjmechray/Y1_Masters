@@ -1,0 +1,960 @@
+{
+  "Basic Mechanics Finals": {
+    "Week 9": {
+      "Moments (모멘트)": [
+        {
+          "qE": "The magnitude of a moment is the product of the acting force and the perpendicular distance from the center of rotation.",
+          "qK": "모멘트 크기는 작용하는 힘과 회전 중심점과의 수직 거리의 곱이다.",
+          "o": [
+            "① O (True / 참)",
+            "② X (False / 거짓)"
+          ],
+          "a": 0,
+          "eE": "The magnitude of a moment (M = F · d) is defined as the force multiplied by the perpendicular distance from the pivot/rotation point to the line of action.",
+          "eK": "모멘트의 크기는 작용하는 힘과 회전 중심점과의 수직 거리의 곱(M = F · d)으로 정의됩니다."
+        },
+        {
+          "qE": "The sign of a moment uses the right-hand rule, where counter-clockwise is positive (+) and clockwise is negative (-).",
+          "qK": "모멘트의 부호는 오른손 법칙을 사용하여, 반시계방향은 +, 시계방향은 - 값을 가진다.",
+          "o": [
+            "① O (True / 참)",
+            "② X (False / 거짓)"
+          ],
+          "a": 0,
+          "eE": "By standard engineering sign convention, counter-clockwise (CCW) rotations are considered positive (+), and clockwise (CW) rotations are negative (-).",
+          "eK": "오른손 법칙에 의해 반시계방향(CCW) 회전 모멘트는 양수(+), 시계방향(CW) 회전 모멘트는 음수(-)로 표기합니다."
+        },
+        {
+          "qE": "The moment that induces the rotation of a shaft in a motor, engine, or gearbox is specifically called torque.",
+          "qK": "모터, 엔진 또는 변속장치(gearbox)에서 축의 회전을 유발하는 모멘트를 토크(Torque)라 한다.",
+          "o": [
+            "① O (True / 참)",
+            "② X (False / 거짓)"
+          ],
+          "a": 0,
+          "eE": "In rotating mechanical machinery such as motors, engines, and gearboxes, the moment causing shaft rotation is specifically designated as torque.",
+          "eK": "모터, 엔진, 변속장치 등 회전축에 작용하여 비틀림 회전을 유발하는 모멘트를 구체적으로 토크(Torque)라고 부릅니다."
+        },
+        {
+          "qE": "The amount of work produced when a force of 1 N moves an object through a distance of 1 m is defined as 1 Joule (1 J).",
+          "qK": "1 N의 힘이 작용해서 1 m의 거리를 이동할 때 발생하는 일의 양을 1J이라 한다.",
+          "o": [
+            "① O (True / 참)",
+            "② X (False / 거짓)"
+          ],
+          "a": 0,
+          "eE": "In the SI system, 1 Joule of mechanical work is defined as 1 Newton of force exerted over a displacement of 1 meter (1 J = 1 N·m).",
+          "eK": "1 N의 힘을 주어 힘의 방향으로 1 m 이동시켰을 때 한 일의 양을 1 J(Joule = N·m)로 정의합니다."
+        }
+      ],
+      "Couple Moments (우력 모멘트)": [
+        {
+          "qE": "A couple moment is defined by two parallel forces that have equal magnitude, point in opposite directions, and are separated by a perpendicular distance d.",
+          "qK": "우력 모멘트는 같은 크기를 갖고, 반대방향을 향하며 서로 분리되어 수직거리 d를 갖는 2개의 평행한 힘으로 정의한다.",
+          "o": [
+            "① O (True / 참)",
+            "② X (False / 거짓)"
+          ],
+          "a": 0,
+          "eE": "A couple moment consists of two parallel, non-collinear forces of identical magnitude acting in opposite directions, creating pure rotation without translation.",
+          "eK": "우력 모멘트는 크기는 같고 방향이 반대인 두 개의 평행한 힘이 수직거리 d만큼 떨어져 작용하여 순수 회전을 일으키는 힘의 쌍입니다."
+        },
+        {
+          "qE": "A couple moment produces the exact same rotational effect on a body regardless of its location of application.",
+          "qK": "우력 모멘트는 물체에 작용하는 위치에 관계없이 물체에 똑같은 회전효과를 일으킨다.",
+          "o": [
+            "① O (True / 참)",
+            "② X (False / 거짓)"
+          ],
+          "a": 0,
+          "eE": "Because the resultant force of a couple is zero, the moment of a couple is a free vector that produces the same rotational effect regardless of the point of application.",
+          "eK": "우력 모멘트는 순수 회전 효과(자유 벡터)이므로 물체 어느 위치에 작용하더라도 동일한 모멘트 값을 발생시킵니다."
+        },
+        {
+          "qE": "When specifying a moment, you must clearly state its numerical magnitude, units, and whether the direction is clockwise or counter-clockwise.",
+          "qK": "모멘트를 표시할 때는, 모멘트 크기에 대한 수치, 단위, 방향이 시계방향인지 반시계방향인 지를 확실하게 밝혀야 한다.",
+          "o": [
+            "① O (True / 참)",
+            "② X (False / 거짓)"
+          ],
+          "a": 0,
+          "eE": "Moments are vector quantities that require complete specification: numerical value, physical unit, and rotational sense (CW or CCW).",
+          "eK": "모멘트는 벡터량이므로 크기값, 단위(N·m), 그리고 시계(CW) 또는 반시계(CCW) 회전 방향을 반드시 명시해야 합니다."
+        },
+        {
+          "qE": "The unit of moment is written as N·m with a center dot, distinguishing it from N-m.",
+          "qK": "모멘트 단위는 N·m로 표시되며, N-m와는 구별이 된다.",
+          "o": [
+            "① O (True / 참)",
+            "② X (False / 거짓)"
+          ],
+          "a": 0,
+          "eE": "Standard SI guidelines require using a center dot (N·m) to indicate the product of Newtons and meters, distinguishing it from hyphenated terms.",
+          "eK": "모멘트의 표준 SI 표기는 하이픈(-)이 아닌 가운데 점(·)을 사용하여 N·m로 표기하여 구분합니다."
+        }
+      ]
+    },
+    "Week 10": {
+      "Static Equilibrium (정적 평형)": [
+        {
+          "qE": "The static equilibrium equations for a rigid body in 3-dimensional space consist of 3 force equations and 3 moment equations.",
+          "qK": "3차원에서의 강체 평형방정식은 3개의 힘과 3개의 모멘트가 존재한다.",
+          "o": [
+            "① O (True / 참)",
+            "② X (False / 거짓)"
+          ],
+          "a": 0,
+          "eE": "A 3D rigid body has 6 independent equilibrium equations (ΣFx=0, ΣFy=0, ΣFz=0 and ΣMx=0, ΣMy=0, ΣMz=0), whereas 2D analysis uses 3 equations (2 forces, 1 moment).",
+          "eK": "3차원 강체는 3개의 힘 평형방정식과 3개의 모멘트 평형방정식으로 총 6개의 독립 평형방정식을 가집니다 (2차원은 힘 2개, 모멘트 1개)."
+        },
+        {
+          "qE": "Equilibrium conditions start from the premise that the sum of forces and the sum of moments generated along each respective axis must equal zero.",
+          "qK": "평형조건이라 함은 각각 축에서 발생하는 힘들과 모멘트 합은 0 이라는 조건에서 시작을 한다.",
+          "o": [
+            "① O (True / 참)",
+            "② X (False / 거짓)"
+          ],
+          "a": 0,
+          "eE": "Static equilibrium strictly requires both translational equilibrium (ΣF = 0) and rotational equilibrium (ΣM = 0).",
+          "eK": "정적 평형 상태는 각 축 방향의 외력의 총합이 0(ΣF = 0)이고 모멘트의 총합이 0(ΣM = 0)이어야 성립합니다."
+        },
+        {
+          "qE": "The equilibrium equations for a rigid body utilize both force and moment equations.",
+          "qK": "강체의 평형방정식은 힘과 모멘트에 대한 평형방정식을 모두 사용한다.",
+          "o": [
+            "① O (True / 참)",
+            "② X (False / 거짓)"
+          ],
+          "a": 0,
+          "eE": "Rigid bodies have physical dimensions and can rotate, requiring both force and moment equations; particles ignore dimensions and only require force equilibrium.",
+          "eK": "강체는 크기를 가지므로 힘과 모멘트 평형을 모두 사용해야 하며, 치수를 무시하는 입자의 경우에는 모멘트 방정식을 사용하지 않습니다."
+        },
+        {
+          "qE": "A Free-Body Diagram (FBD) is a schematic drawing used to analyze the forces and moments acting on structures and machinery, identifying the mechanical system and displaying all existing forces.",
+          "qK": "자유물체도는 구조물과 기계류에 작용하는 힘과 모멘트들의 분석을 위한 개략도이며, 분석이 필요한 기계적인 시스템을 확인, 존재하는 모든 힘을 표시한다.",
+          "o": [
+            "① O (True / 참)",
+            "② X (False / 거짓)"
+          ],
+          "a": 0,
+          "eE": "The Free-Body Diagram isolates the system of interest and depicts all external forces, reactions, and moments acting upon it.",
+          "eK": "자유물체도(FBD)는 기계 시스템을 분리하여 작용하는 모든 외력, 지지 반력, 모멘트를 표시하는 핵심 역학 해석 도구입니다."
+        }
+      ],
+      "Rolling Bearings (구름 베어링)": [
+        {
+          "qE": "In a bearing, the seal functions to prevent dust and foreign particles from entering while preventing internal grease from leaking out.",
+          "qK": "베어링에서 베어링내부로 먼지나 이물질 유입을 방지하고, 내부에 있는 그리스 유출을 방지하는 기능은 씰(Seal)이 한다.",
+          "o": [
+            "① O (True / 참)",
+            "② X (False / 거짓)"
+          ],
+          "a": 0,
+          "eE": "The bearing seal protects the precision rolling elements from contamination and preserves internal lubricant.",
+          "eK": "베어링의 씰(Seal)은 외부 먼지 및 이물질 유입을 차단하고 내부 윤활유(그리스) 누출을 막는 역할을 합니다."
+        },
+        {
+          "qE": "The bearing primarily designed to support loads acting parallel to the shaft axis is the thrust bearing.",
+          "qK": "주로 축 방향 힘을 지지하는 용도로 사용하는 베어링은 트러스트베어링이다.",
+          "o": [
+            "① O (True / 참)",
+            "② X (False / 거짓)"
+          ],
+          "a": 0,
+          "eE": "Thrust bearings are specifically designed to carry axial loads parallel to the shaft centerline.",
+          "eK": "트러스트 베어링(Thrust Bearing)은 축의 중심축과 평행하게 작용하는 축방향 하중(추력)을 지지합니다."
+        },
+        {
+          "qE": "Tapered roller bearings support combined loads consisting of both radial forces and thrust forces.",
+          "qK": "테이퍼 롤러베어링은 반경방향의 힘과 추력이 조합된 힘을 지지한다.",
+          "o": [
+            "① O (True / 참)",
+            "② X (False / 거짓)"
+          ],
+          "a": 0,
+          "eE": "Due to the angled contact geometry of its conical rollers, tapered roller bearings simultaneously support significant radial and axial loads.",
+          "eK": "테이퍼 롤러 베어링은 원추형 롤러의 경사면을 통해 반경방향 힘(Radial)과 축방향 힘(Thrust)의 복합 하중을 동시에 지지합니다."
+        },
+        {
+          "qE": "The primary function of a bearing is to support a rotating shaft within a stationary structure such as a motor housing, gearbox, or transmission.",
+          "qK": "베어링의 주요 기능은 모터 하우징, 기어박스, 또는 변속기 등과 같이 고정 지지물에 회전하는 축 지지하는 기능이다.",
+          "o": [
+            "① O (True / 참)",
+            "② X (False / 거짓)"
+          ],
+          "a": 0,
+          "eE": "Bearings constrain the relative motion of a rotating shaft to the desired rotation while minimizing friction against the stationary housing.",
+          "eK": "베어링의 주 기능은 모터 하우징, 변속기 등 고정체 내에서 고속 회전하는 축을 원활하게 지지하고 마찰을 줄이는 것입니다."
+        }
+      ]
+    },
+    "Week 11": {
+      "Stress & Strain Fundamentals (응력과 변형률)": [
+        {
+          "qE": "An alternating load refers to a load where magnitude and direction continuously vary, subjecting the component to repeated tension and compression.",
+          "qK": "교번하중은 하중의 크기와 방향이 변화하면서 인장과 압축하중이 연속 작용하는 하중을 말한다.",
+          "o": [
+            "① O (True / 참)",
+            "② X (False / 거짓)"
+          ],
+          "a": 0,
+          "eE": "Alternating loads cycle continuously between tensile and compressive stresses, which can lead to fatigue failure.",
+          "eK": "교번하중(Alternating load)은 크기와 방향이 지속적으로 변화하며 인장과 압축이 교대로 작용하는 동하중입니다."
+        },
+        {
+          "qE": "When identical magnitudes of force are applied, tensile stress and compressive stress have identical absolute magnitudes.",
+          "qK": "동일한 하중이 발생할 경우, 인장응력과 압축응력은 동일한 값을 가진다.",
+          "o": [
+            "① O (True / 참)",
+            "② X (False / 거짓)"
+          ],
+          "a": 0,
+          "eE": "Under identical force and cross-sectional area, tensile and compressive stresses have equal numerical magnitudes (|σ = F/A|) but opposite algebraic signs (tension > 0, compression < 0).",
+          "eK": "동일한 하중과 단면적에서는 인장응력과 압축응력의 크기는 동일하며 부호(방향)만 서로 반대입니다."
+        },
+        {
+          "qE": "Strain (ε) is defined as the change in length (elongation ΔL) divided by the initial length (L) when a force F is applied.",
+          "qK": "변형률(ε)은 힘 F을 주었는 때 늘어난 길이, 즉 변형량 ΔL / 최초길이 L 이다.",
+          "o": [
+            "① O (True / 참)",
+            "② X (False / 거짓)"
+          ],
+          "a": 0,
+          "eE": "Normal strain is defined as the dimensionless ratio of total elongation to the original length (ε = ΔL / L).",
+          "eK": "변형률(ε)은 하중 작용 시 발생한 변형량(ΔL)을 부품의 원래 길이(L)로 나눈 무차원 비율입니다 (ε = ΔL / L)."
+        },
+        {
+          "qE": "Tensile stress or compressive stress develops a smaller value as the cross-sectional area of a mechanical structure increases.",
+          "qK": "인장응력 혹은 압축응력은 기계 구조물의 단면적이 커질수록 작은 값을 가진다.",
+          "o": [
+            "① O (True / 참)",
+            "② X (False / 거짓)"
+          ],
+          "a": 0,
+          "eE": "Because stress is calculated as σ = F / A, normal stress is inversely proportional to the cross-sectional area.",
+          "eK": "응력 공식(σ = F / A)에 의해, 동일 하중에서 단면적이 넓어질수록 발생하는 응력 크기는 반비례하여 작아집니다."
+        }
+      ],
+      "Stress Applications & Sizing (응력의 적용)": [
+        {
+          "qE": "After calculating stress, the standard engineering unit conventionally used to express it is MPa (Megapascals).",
+          "qK": "응력을 계산후, 기본 단위 표기 방법은 MPa 즉, 메가파스칼로 표기한다.",
+          "o": [
+            "① O (True / 참)",
+            "② X (False / 거짓)"
+          ],
+          "a": 0,
+          "eE": "While 1 Pa = 1 N/m² is the base SI unit, stress is typically recorded in Megapascals (1 MPa = 10⁶ Pa = 1 N/mm²) for convenience.",
+          "eK": "응력의 기본 SI 단위는 Pa(N/m²)이지만, 실무에서는 수치 편의를 위해 통상 MPa(10⁶ Pa = 1 N/mm²)를 기본으로 표기합니다."
+        },
+        {
+          "qE": "For a square cross-section of 3 cm × 3 cm compared to a circular cross-section with diameter d = 3 cm subjected to the same tensile load, the square section produces smaller stress.",
+          "qK": "정사각형 단면 bXh = 3cm X 3cm와 원형 단면 직경 d = 3cm의 경우, 동일한 인장 하중을 주었을때, 정사각형 단면의 응력이 작게 나온다.",
+          "o": [
+            "① O (True / 참)",
+            "② X (False / 거짓)"
+          ],
+          "a": 0,
+          "eE": "The square area (A = 9 cm²) is larger than the circular area (A = π(3²)/4 ≈ 7.07 cm²). Larger area results in smaller stress (σ = F/A).",
+          "eK": "정사각형 단면적(9 cm²)이 원형 단면적(약 7.07 cm²)보다 더 크므로, 단면적이 큰 정사각형 단면의 응력이 더 작게 발생합니다."
+        },
+        {
+          "qE": "When a stepped rod is subjected to tensile loading at both ends, the stress in each section must be computed separately, and the design must consider the section that produces the largest stress.",
+          "qK": "2단 붙임으로 된 봉이 양단에서 인장 하중을 받을때, 각각의 단을 분리하여 각부에 생기는 응력의 크기를 구한 후에, 큰 값이 나온 부위를 고려하여 설계한다.",
+          "o": [
+            "① O (True / 참)",
+            "② X (False / 거짓)"
+          ],
+          "a": 0,
+          "eE": "In stepped bars, stress is not summed; the maximum stress occurs in the section with the smallest cross-sectional area, which dictates design safety.",
+          "eK": "단이 다른 봉은 각 단별로 응력을 각각 구해야 하며, 단면적이 가장 작아 최대 응력이 발생하는 취약 부위를 기준으로 설계해야 합니다."
+        },
+        {
+          "qE": "Stress calculations are primarily based on the condition of force equilibrium, distinguishing external load from internal force by difference in sign.",
+          "qK": "응력을 계산할 경우에는 대부분이 힘의 평형상태를 기본으로 하여, 부호의 차이로 외력과 내력을 구분한다.",
+          "o": [
+            "① O (True / 참)",
+            "② X (False / 거짓)"
+          ],
+          "a": 0,
+          "eE": "Using static equilibrium (ΣF = 0), the resisting internal force distributed across the section is equal in magnitude and opposite in sign to the external applied force.",
+          "eK": "응력 계산은 힘의 평형상태(ΣF = 0)를 기초로 하며, 외력과 크기는 같고 방향이 반대인 내력의 부호 관계를 통해 산출합니다."
+        }
+      ]
+    },
+    "Week 12": {
+      "Hooke's Law & Stress-Strain Curve (재료의 거동)": [
+        {
+          "qE": "The fundamental concept that the applied force and the elongation of a bar are proportional to each other is Hooke's Law.",
+          "qK": "각각의 봉에 대하여 가해진 힘과 신장량은 서로 비례한다는 기본 개념은 후크의 법칙이다.",
+          "o": [
+            "① O (True / 참)",
+            "② X (False / 거짓)"
+          ],
+          "a": 0,
+          "eE": "Within the elastic region, Hooke's Law dictates that load and elongation are linearly proportional (F = k·ΔL, or σ = E·ε).",
+          "eK": "탄성한도 내에서 가해진 외력과 늘어난 길이(변형량)가 선형 비례한다는 원리가 후크의 법칙(Hooke's Law)입니다."
+        },
+        {
+          "qE": "Poisson's ratio is expressed as the ratio between a material's longitudinal strain and lateral strain.",
+          "qK": "포아송비는 재료의 종변형률과 횡변형률의 비로써 나타난다.",
+          "o": [
+            "① O (True / 참)",
+            "② X (False / 거짓)"
+          ],
+          "a": 0,
+          "eE": "Poisson's ratio (ν = -ε_lateral / ε_longitudinal) relates transverse contraction to axial elongation and is a fundamental elastic constant.",
+          "eK": "포아송비(ν)는 축방향 종변형률과 직경방향 횡변형률의 비율로 나타나는 재료의 고유 탄성 물성치입니다."
+        },
+        {
+          "qE": "The slope in the proportional limit region of the stress-strain diagram represents the Modulus of Elasticity (Young's Modulus).",
+          "qK": "응력-변형률 선도의 비례한도구간에서 기울기는 종탄성계수를 의미한다.",
+          "o": [
+            "① O (True / 참)",
+            "② X (False / 거짓)"
+          ],
+          "a": 0,
+          "eE": "The slope of the linear proportional limit of the σ-ε curve is the Modulus of Elasticity (E = σ/ε), representing material stiffness.",
+          "eK": "응력-변형률 선도에서 비례한도 직선 구간의 기울기는 종탄성계수(영의 계수, E)를 나타내며 재료의 강성을 의미합니다."
+        },
+        {
+          "qE": "For non-ferrous metals where the yield point is not distinctly observed on the stress-strain curve, the 0.2% offset method is used to determine yield strength.",
+          "qK": "비철금속의 경우, 재료시험기를 활용하여 응력-변형률선도를 구할때, 항복점이 정확히 파악이 되지 않아, 0.2% 오프셋 방법을 활용하여 항복강도를 구해 낸다.",
+          "o": [
+            "① O (True / 참)",
+            "② X (False / 거짓)"
+          ],
+          "a": 0,
+          "eE": "Materials like aluminum lack a sharp yield point; engineers draw a line parallel to the proportional slope offset by 0.2% strain (0.002) to define yield strength (σy).",
+          "eK": "알루미늄 등 비철금속은 명확한 항복점이 나타나지 않으므로 0.2%(0.002) 영구 변형률 오프셋 선을 그어 실용적인 항복강도를 결정합니다."
+        }
+      ],
+      "Deformation & Poisson Calculations (거동 계산)": [
+        {
+          "qE": "To calculate deformation, it is possible to use Hooke's Law directly (ΔL = FL/AE), but it can also be found sequentially by calculating stress and strain first.",
+          "qK": "변형량을 계산하기 위하여, 바로 후크의 법칙을 사용하여 계산도 가능하지만, 응력-변형률을 계산후 다시 계산도 가능하다.",
+          "o": [
+            "① O (True / 참)",
+            "② X (False / 거짓)"
+          ],
+          "a": 0,
+          "eE": "Both the direct formula ΔL = FL/(AE) and the two-step method (σ = F/A → ε = σ/E → ΔL = ε·L) yield identical results in the elastic regime.",
+          "eK": "변형량 계산은 공식 ΔL = FL/(AE)로 직접 구하거나, 응력(σ)과 변형률(ε)을 순차적으로 구해 ΔL = ε·L로 계산해도 동일합니다."
+        },
+        {
+          "qE": "Under tensile force, the negative (-) sign in Poisson's ratio formula exists because the diameter contracts.",
+          "qK": "인장력이 발생시, 포아송비에서 (-) 부호가 붙는 이유는 직경이 수축 때문이다.",
+          "o": [
+            "① O (True / 참)",
+            "② X (False / 거짓)"
+          ],
+          "a": 0,
+          "eE": "Because axial tension causes transverse diameter contraction (negative lateral strain), the negative sign ensures Poisson's ratio is a positive scalar.",
+          "eK": "인장 시 축방향 길이는 늘어나지만 직경은 수축(- 변형)하므로, 포아송비 자체를 양수로 만들기 위해 공식에 (-) 부호가 붙습니다."
+        },
+        {
+          "qE": "Poisson's ratio is a dimensionless number, exactly like strain.",
+          "qK": "포아송비는 변형률과 같이 무차원의 수이다.",
+          "o": [
+            "① O (True / 참)",
+            "② X (False / 거짓)"
+          ],
+          "a": 0,
+          "eE": "Since Poisson's ratio is a ratio of two strains (both unitless), it has no physical units.",
+          "eK": "포아송비는 변형률과 변형률의 비율이므로 단위가 없는 무차원의 수(Dimensionless quantity)입니다."
+        },
+        {
+          "qE": "The reciprocal of Poisson's ratio (1/ν) is called the Poisson number.",
+          "qK": "포아송비의 역수는 포아송수라고 한다.",
+          "o": [
+            "① O (True / 참)",
+            "② X (False / 거짓)"
+          ],
+          "a": 0,
+          "eE": "In classical mechanics and materials science, the reciprocal of Poisson's ratio (m = 1/ν) is termed Poisson's number.",
+          "eK": "포아송비(ν)의 역수(1/ν)는 포아송수(Poisson's number, m)라고 부릅니다."
+        }
+      ]
+    },
+    "Week 13": {
+      "Shear Stress & Connections (전단응력)": [
+        {
+          "qE": "Connection points in mechanical components such as bolts, pins, rivets, welds, and adhesives must be designed considering shear stress.",
+          "qK": "볼트, 핀, 리벳, 용접, 접착제 등의 기계요소 연결부에서는 전단응력을 고려하여 설계해야 한다.",
+          "o": [
+            "① O (True / 참)",
+            "② X (False / 거짓)"
+          ],
+          "a": 0,
+          "eE": "Fasteners and joint interfaces transfer loads across mating surfaces, making shear stress (τ = V/A) the critical design factor.",
+          "eK": "볼트, 핀, 리벳 등 체결 요소는 부품 간 미끄러짐을 방지하므로 전단하중에 의한 전단응력을 필수적으로 고려해야 합니다."
+        },
+        {
+          "qE": "When connecting two steel plates with rivets, using one rivet produces twice the shear stress compared to using two rivets.",
+          "qK": "2개의 철판을 리벳으로 연결할 때, 리벳 1개 사용하면 리벳 2개 사용할 때보다 전단응력이 2배 커진다.",
+          "o": [
+            "① O (True / 참)",
+            "② X (False / 거짓)"
+          ],
+          "a": 0,
+          "eE": "Using two rivets doubles the total resisting cross-sectional area (2A), halving the shear stress. Thus, one rivet experiences twice the shear stress.",
+          "eK": "리벳 2개를 쓰면 전단면적이 2배가 되어 전단응력이 절반으로 줄어들므로, 1개를 쓸 때 전단응력이 2배 더 크게 발생합니다."
+        },
+        {
+          "qE": "A shear load is a force that acts parallel to the cross-section of the member.",
+          "qK": "전단하중은 하중 단면에 평행하게 작용하는 하중이다.",
+          "o": [
+            "① O (True / 참)",
+            "② X (False / 거짓)"
+          ],
+          "a": 0,
+          "eE": "Unlike tensile or compressive forces that act normal (perpendicular) to a cross-section, shear forces act tangentially/parallel to the cutting surface.",
+          "eK": "단면에 수직으로 작용하는 인장/압축하중과 달리, 전단하중은 단면과 평행한 방향으로 미끄러지듯 작용합니다."
+        },
+        {
+          "qE": "To lower the shear stress occurring in a hinge pin, one should increase the pin diameter to enlarge its cross-sectional area.",
+          "qK": "힌지 핀(Hinge pin)에서 발생하는 전단응력을 낮추려면 핀의 직경을 키워 단면적을 넓혀야 한다.",
+          "o": [
+            "① O (True / 참)",
+            "② X (False / 거짓)"
+          ],
+          "a": 0,
+          "eE": "Since shear stress is τ = V / A, expanding the pin cross-sectional area by increasing diameter directly reduces the developed shear stress.",
+          "eK": "전단응력 τ = V / A 이므로, 핀 직경을 키워 단면적 A를 넓히면 발생하는 전단응력의 크기가 낮아집니다."
+        }
+      ],
+      "Engineering Materials (공업용 재료)": [
+        {
+          "qE": "In mechanical engineering, industrial materials can be classified into metals and alloy steels, ceramics, polymers, and composite materials.",
+          "qK": "기계공학에서는 공업용 재료를 금속 및 합금강, 세라믹, 폴리머, 복합재료로 분류할 수 있다.",
+          "o": [
+            "① O (True / 참)",
+            "② X (False / 거짓)"
+          ],
+          "a": 0,
+          "eE": "These four categories represent the foundational classification system for engineering structural materials.",
+          "eK": "기계공학의 핵심 4대 공업용 재료는 금속 및 합금강, 세라믹, 폴리머, 복합재료로 분류됩니다."
+        },
+        {
+          "qE": "Ceramics are used in applications requiring high temperature, corrosion resistance, electrical insulation, and wear prevention, and are manufactured by heating natural minerals and chemical powders in a furnace.",
+          "qK": "세라믹은 높은 온도, 부식, 전기 절연, 마모 방지가 요구되는 분야에 활용되고, 자연 광물과 화학 분말을 화로에서 가열하여 제작한다.",
+          "o": [
+            "① O (True / 참)",
+            "② X (False / 거짓)"
+          ],
+          "a": 0,
+          "eE": "Ceramics exhibit exceptional heat, wear, and chemical resistance and electrical insulating properties, though they are inherently brittle.",
+          "eK": "세라믹은 내열성, 내식성, 절연성, 내마모성이 우수하여 고온 내열 코팅 및 절연체로 널리 사용됩니다."
+        },
+        {
+          "qE": "Among synthetic polymers, plastics are extruded or molded into pipes and sheets, while elastomers utilize deformation behavior similar to rubber.",
+          "qK": "합성 폴리머중에는 플라스틱은 판재나 파이프 형태로 압출 성형되거나 다양한 제품을 만들기 위하여 성형을 하여 사용하고, 탄성체는 고무의 특성처럼 변형을 활용하여 제품에 적용한다.",
+          "o": [
+            "① O (True / 참)",
+            "② X (False / 거짓)"
+          ],
+          "a": 0,
+          "eE": "Polymers are split into rigid moldable plastics and rubber-like elastomers used for seals, dampers, and vibration mounts.",
+          "eK": "폴리머 중 플라스틱은 판재/파이프 등으로 성형 가공되며, 엘라스토머(탄성체)는 고무처럼 탄성 복원력을 이용하는 부품에 적용됩니다."
+        },
+        {
+          "qE": "Composite materials possess mechanical properties superior to their individual constituents, being stiff, strong, and lightweight, with their extensive aerospace use originating where weight reduction is of paramount concern.",
+          "qK": "복합재료의 기계적 성질은 각각의 구성 재료의 기계적 성질보다 우수하고, 매우 단단하고, 강하고, 가볍게 만들 수 있다는 장점이 있으며, 섬유 강화 복합재료의 광범위한 용도는 무게가 초미의 관심사인 항공 산업에서 시작되었다.",
+          "o": [
+            "① O (True / 참)",
+            "② X (False / 거짓)"
+          ],
+          "a": 0,
+          "eE": "Fiber-reinforced composites (like CFRP) combine high strength and stiffness with minimal weight, pioneered in modern aviation.",
+          "eK": "복합재료는 개별 소재보다 높은 비강도와 비강성을 지녀 경량화가 필수적인 항공우주 산업에서 비약적으로 발전하였습니다."
+        }
+      ]
+    },
+    "Week 14": {
+      "Safety Factor Principles (안전계수)": [
+        {
+          "qE": "Shear yield stress is converted and calculated as 0.5 times the tensile yield stress when determining safety factors.",
+          "qK": "전단 항복응력은 인장 항복응력의 0.5배로 환산하여 안전율을 계산한다.",
+          "o": [
+            "① O (True / 참)",
+            "② X (False / 거짓)"
+          ],
+          "a": 0,
+          "eE": "In engineering design approximations, shear yield strength is taken as half the tensile yield strength (Ssy = 0.5 · Sy).",
+          "eK": "설계 시 전단 항복응력은 인장 항복응력의 절반(Ssy = 0.5 · Sy)으로 가정하여 전단 안전계수를 계산합니다."
+        },
+        {
+          "qE": "The safety factor is expressed as the ratio of allowable stress to working stress (or failure strength to working stress), and must be greater than or equal to 1 to be considered safe.",
+          "qK": "안전계수 혹은 안전율은 사용응력과 재료의 기본 허용응력과의 비로 나타나며, 그 비율은 1 이상이 되어야 안전하다.",
+          "o": [
+            "① O (True / 참)",
+            "② X (False / 거짓)"
+          ],
+          "a": 0,
+          "eE": "A structure is considered safe from permanent deformation only when the Safety Factor is at least 1 (S.F ≥ 1, meaning working stress ≤ allowable stress).",
+          "eK": "안전계수는 허용응력/사용응력(또는 기준강도/사용응력)의 비율이며, 이 값이 1 이상이어야 파손 없이 안전합니다."
+        },
+        {
+          "qE": "Selecting the safety factor and allowable stress considers material quality, calculation accuracy, stress type corresponding to load type, product geometry, and operating environment.",
+          "qK": "안전율과 허용응력의 선정은 재료의 품질, 하중과 응력계산의 정확성, 하중의 종류에 따르는 응력의 종류, 제품의 형상 및 사용 장소등을 고려하여 선정한다.",
+          "o": [
+            "① O (True / 참)",
+            "② X (False / 거짓)"
+          ],
+          "a": 0,
+          "eE": "Safety factors account for uncertainties in loads, material uniformity, mathematical modeling, environment, and geometric stress risers.",
+          "eK": "안전율 선정 시 재료 균일성, 하중 계산 정확도, 정·동하중 여부, 노치 형상, 온도 및 부식 환경 등을 종합적으로 반영합니다."
+        },
+        {
+          "qE": "In mechanical design, the stress hierarchy must satisfy: Elastic limit (Sy) > Allowable stress (σa) ≥ Working stress (σw).",
+          "qK": "응력에 대한 관계는 탄성한도 > 허용응력 => 사용응력 의 순으로 감안하여 설계를 하면 된다.",
+          "o": [
+            "① O (True / 참)",
+            "② X (False / 거짓)"
+          ],
+          "a": 0,
+          "eE": "To prevent permanent yield deformation, operating working stress must never exceed allowable stress, which must sit safely below the material's elastic limit.",
+          "eK": "안전 설계를 위해서는 사용응력(σw) ≤ 허용응력(σa) < 탄성/항복한도(Sy) 순서의 응력 계층 관계를 반드시 만족해야 합니다."
+        }
+      ],
+      "Safety Verification & Methods (안전 검증)": [
+        {
+          "qE": "Cardullo's safety factor is calculated as Elastic Ratio × Impact Factor × Allowance Factor, serving as a numerical method for determining safety factors.",
+          "qK": "Cardullo의 안전계수는 탄성비 x 충격계수 x 여유계수로 계산하여 지며, 수치적으로 안전계수를 계산하는 방법이다.",
+          "o": [
+            "① O (True / 참)",
+            "② X (False / 거짓)"
+          ],
+          "a": 0,
+          "eE": "Cardullo's formula (S = a · b · c) is a quantitative method multiplying material strength ratio (a), shock factor (b), and service allowance factor (c).",
+          "eK": "Cardullo의 공식은 탄성비(a), 충격계수(b), 여유계수(c)를 곱하여(S = a · b · c) 안전계수를 수치적으로 산출하는 방식입니다."
+        },
+        {
+          "qE": "Unwin proposed average safety factor values using the material's ultimate strength as the reference strength, based on experimental and historical experience.",
+          "qK": "Unwin은 재료의 극한 강도를 기준강도로 사용하여 안전율에 대한 일반적 평균치를 제안하였으며, 실험과 경험에 나온 안전계수를 활용한다.",
+          "o": [
+            "① O (True / 참)",
+            "② X (False / 거짓)"
+          ],
+          "a": 0,
+          "eE": "Unwin's empirical method references the ultimate tensile strength (σu) across different load conditions (static, repeated, shock) based on historical engineering trials.",
+          "eK": "언윈(Unwin)의 방법은 극한강도를 기준강도로 삼아 정하중, 반복하중, 충격하중에 따른 경험적 평균 안전율 수치를 제시합니다."
+        },
+        {
+          "qE": "In industry, enterprises typically utilize CAE (Computer-Aided Engineering) to simulate and analyze stresses before finalizing safety factors.",
+          "qK": "일반적으로 기업에서는 CAE를 활용하여 응력을 해석한 후에, 안전율을 계산한다.",
+          "o": [
+            "① O (True / 참)",
+            "② X (False / 거짓)"
+          ],
+          "a": 0,
+          "eE": "CAE simulations model complex structures to identify local stress concentrations (fillets, holes, notches) prior to setting final manufacturing margins.",
+          "eK": "현업에서는 유한요소해석(CAE)을 통해 응력 집중 부위를 정밀 해석한 후 경험치를 감안하여 최종 안전율을 결정합니다."
+        },
+        {
+          "qE": "Because stress and load share a directly proportional relationship, it is permissible to compute the safety factor using load ratios directly.",
+          "qK": "안전계수를 계산할 때, 응력과 하중은 비례 관계이므로, 하중을 활용하여 계산을 해도 무방하다.",
+          "o": [
+            "① O (True / 참)",
+            "② X (False / 거짓)"
+          ],
+          "a": 0,
+          "eE": "Since σ = F/A, holding area constant means the ratio of failure stress to working stress equals the ratio of failure load to working load (S.F = P_failure / P_working).",
+          "eK": "응력과 하중은 비례하므로(σ = F/A), 파손 하중을 실제 사용 하중으로 나누어 안전율을 계산해도 결과는 동일합니다."
+        }
+      ]
+    },
+    "Maia's Pick": [
+      {
+        "qE": "A force of 150 N acts perpendicular to a wrench at a distance of 150 mm (0.15 m) from the center. What is the moment about the center?",
+        "qK": "회전 중심점에서 수직거리 150 mm (0.15 m) 떨어진 곳에 150 N의 힘이 수직으로 작용할 때, 중심점에 대한 모멘트 크기는?",
+        "o": [
+          "① 22.5 N·m",
+          "② 15.0 N·m",
+          "③ 20.25 N·m",
+          "④ 30.0 N·m"
+        ],
+        "a": 0,
+        "eE": "M = F · d = 150 N · 0.15 m = 22.5 N·m.",
+        "eK": "M = F · d = 150 N · 0.15 m = 22.5 N·m 입니다."
+      },
+      {
+        "qE": "When the perpendicular distance from the rotation center to the force line of action is 135 mm (0.135 m) under a 150 N force, what is the moment?",
+        "qK": "150 N의 힘이 작용선까지의 수직거리 135 mm (0.135 m)를 가질 때 발생하는 모멘트 크기는?",
+        "o": [
+          "① 20.25 N·m",
+          "② 22.50 N·m",
+          "③ 13.50 N·m",
+          "④ 18.00 N·m"
+        ],
+        "a": 0,
+        "eE": "M = F · d = 150 N · 0.135 m = 20.25 N·m.",
+        "eK": "M = F · d = 150 N · 0.135 m = 20.25 N·m 입니다."
+      },
+      {
+        "qE": "If the line of action of an applied force passes directly through the center of rotation O, what is the resulting moment?",
+        "qK": "작용하는 힘의 작용선이 회전 중심점 O를 직접 통과할 때 발생하는 모멘트는?",
+        "o": [
+          "① 0 N·m",
+          "② F · d",
+          "③ 1 N·m",
+          "④ Infinity"
+        ],
+        "a": 0,
+        "eE": "Because perpendicular distance d = 0, moment M = F · 0 = 0 N·m.",
+        "eK": "수직거리 d = 0 이므로 모멘트 M = F · 0 = 0 N·m 가 됩니다 (Zero Moment Rule)."
+      },
+      {
+        "qE": "According to the standard right-hand rule in 2D mechanics, which rotational direction is defined as positive (+)?",
+        "qK": "2차원 역학의 표준 오른손 법칙에서 양수(+)로 정의되는 회전 방향은?",
+        "o": [
+          "① Counter-Clockwise (CCW)",
+          "② Clockwise (CW)",
+          "③ Downward",
+          "④ Inward"
+        ],
+        "a": 0,
+        "eE": "Counter-Clockwise (CCW, 반시계방향) is positive (+); Clockwise (CW, 시계방향) is negative (-).",
+        "eK": "표준 오른손 법칙에 의해 반시계방향(CCW)이 양수(+), 시계방향(CW)이 음수(-)입니다."
+      },
+      {
+        "qE": "Two parallel forces of 50 N act in opposite directions separated by a perpendicular distance of 0.4 m. What is the couple moment Mc?",
+        "qK": "크기 50 N의 두 평행한 힘이 반대 방향으로 작용하고 수직거리가 0.4 m일 때, 우력 모멘트 Mc의 크기는?",
+        "o": [
+          "① 20 N·m",
+          "② 40 N·m",
+          "③ 0 N·m",
+          "④ 10 N·m"
+        ],
+        "a": 0,
+        "eE": "Mc = F · d = 50 N · 0.4 m = 20 N·m.",
+        "eK": "우력 모멘트 Mc = F · d = 50 N · 0.4 m = 20 N·m 입니다."
+      },
+      {
+        "qE": "What are the defining characteristics of the two forces that generate a couple moment?",
+        "qK": "우력 모멘트(Couple Moment)를 발생시키는 두 평행한 힘의 정의는?",
+        "o": [
+          "① Equal magnitude, opposite direction",
+          "② Equal magnitude, same direction",
+          "③ Different magnitude, opposite direction",
+          "④ Perpendicular to each other"
+        ],
+        "a": 0,
+        "eE": "A couple moment requires equal magnitude and opposite directions, yielding pure rotation with zero net force.",
+        "eK": "우력은 크기가 같고 방향이 반대인 두 힘이 수직거리 d를 두고 작용하여 순수 회전을 일으킵니다."
+      },
+      {
+        "qE": "How many independent static equilibrium equations are used for a 2-dimensional rigid body?",
+        "qK": "2차원 평면 강체(Rigid Body)의 정적 평형 해석에 사용되는 독립 평형방정식의 개수는?",
+        "o": [
+          "① 3 equations",
+          "② 6 equations",
+          "③ 2 equations",
+          "④ 4 equations"
+        ],
+        "a": 0,
+        "eE": "A 2D rigid body uses 3 equations: ΣFx = 0, ΣFy = 0, and ΣMO = 0.",
+        "eK": "2차원 강체는 힘 방정식 2개(ΣFx = 0, ΣFy = 0)와 모멘트 방정식 1개(ΣMO = 0)로 총 3개를 사용합니다."
+      },
+      {
+        "qE": "How many total independent static equilibrium equations exist for a 3-dimensional rigid body?",
+        "qK": "3차원 공간에서 강체의 정적 평형 상태를 만족하기 위한 총 독립 평형방정식 개수는?",
+        "o": [
+          "① 6 equations",
+          "② 3 equations",
+          "③ 4 equations",
+          "④ 9 equations"
+        ],
+        "a": 0,
+        "eE": "A 3D rigid body has 6 independent equations: 3 for force (ΣFx, ΣFy, ΣFz = 0) and 3 for moment (ΣMx, ΣMy, ΣMz = 0).",
+        "eK": "3차원 강체는 3개의 힘 평형(ΣFx, ΣFy, ΣFz = 0)과 3개의 모멘트 평형(ΣMx, ΣMy, ΣMz = 0)으로 총 6개입니다."
+      },
+      {
+        "qE": "In static equilibrium calculations, why is the moment pivot O chosen where unknown forces intersect?",
+        "qK": "정적 평형 계산에서 미지의 힘들의 작용선이 교차하는 점을 모멘트 중심 O로 잡는 이유는?",
+        "o": [
+          "① Eliminates unknown moments",
+          "② Increases the moment arm",
+          "③ Maximizes resultant force",
+          "④ Makes total moment non-zero"
+        ],
+        "a": 0,
+        "eE": "Because d = 0 for forces passing through O, their moments become zero, simplifying equations to solve remaining unknowns.",
+        "eK": "해당 점을 지나는 미지의 힘들은 수직거리 d = 0이 되어 모멘트가 0이 되므로 계산이 크게 단순화됩니다."
+      },
+      {
+        "qE": "If a calculated support reaction from an equilibrium equation yields a negative (-) value, what does it signify?",
+        "qK": "자유물체도 평형방정식 계산 결과 미지의 반력 값이 음수(-)로 나왔을 때의 의미는?",
+        "o": [
+          "① Opposite to assumed direction",
+          "② Calculation error occurred",
+          "③ Force is zero",
+          "④ Structure is collapsing"
+        ],
+        "a": 0,
+        "eE": "A negative scalar result means the actual force acts opposite to the direction initially assumed on the FBD.",
+        "eK": "계산 결과가 음수(-)인 것은 실제 힘의 방향이 FBD에 최초 가정한 방향과 반대 방향임을 나타냅니다."
+      },
+      {
+        "qE": "A forklift carries a 3.5 kN load with a 15 kN vehicle weight. Supported by 2 front and 2 rear tires, what is 2F + 2R?",
+        "qK": "3.5 kN 하중과 15 kN 자중을 받는 지게차에서 앞뒤 바퀴가 각각 2개씩일 때, 수직 반력 합 2F + 2R은?",
+        "o": [
+          "① 18.5 kN",
+          "② 15.0 kN",
+          "③ 11.5 kN",
+          "④ 37.0 kN"
+        ],
+        "a": 0,
+        "eE": "ΣFy = 0: 2F + 2R - 3.5 kN - 15 kN = 0 → 2F + 2R = 18.5 kN.",
+        "eK": "ΣFy = 0 에서 2F + 2R = 3.5 kN + 15 kN = 18.5 kN 입니다."
+      },
+      {
+        "qE": "Which bearing type is specifically engineered to support loads acting parallel to the rotating shaft axis?",
+        "qK": "회전하는 축의 축방향(축에 평행한 방향)으로 작용하는 하중(추력)을 주로 지지하는 베어링은?",
+        "o": [
+          "① Thrust bearing",
+          "② Deep groove ball bearing",
+          "③ Needle roller bearing",
+          "④ Radial roller bearing"
+        ],
+        "a": 0,
+        "eE": "Thrust bearings support axial loads acting parallel to the shaft centerline.",
+        "eK": "트러스트 베어링(Thrust bearing)은 축 중심축과 평행하게 작용하는 축방향 힘(추력)을 지지합니다."
+      },
+      {
+        "qE": "Which bearing type is designed to support combined loads consisting of both radial and thrust forces simultaneously?",
+        "qK": "반경방향 힘(Radial force)과 축방향 힘(Thrust force)의 복합 하중을 동시에 지지하는 베어링은?",
+        "o": [
+          "① Tapered roller bearing",
+          "② Standard thrust bearing",
+          "③ Plain journal bearing",
+          "④ Linear bushing"
+        ],
+        "a": 0,
+        "eE": "Tapered roller bearings feature inclined conical rollers to support combined radial and axial loads.",
+        "eK": "테이퍼 롤러 베어링(Tapered roller bearing)은 원추형 롤러를 통해 반경방향과 축방향 복합 하중을 지지합니다."
+      },
+      {
+        "qE": "A bar with rectangular section b = 3 cm, h = 4 cm (A = 0.0012 m²) carries a 100 kN tensile load. What is the normal stress?",
+        "qK": "단면 b = 3 cm, h = 4 cm (A = 0.0012 m²)인 사각봉에 100 kN의 인장하중이 작용할 때 발생하는 응력은?",
+        "o": [
+          "① 83.3 MPa",
+          "② 318.4 MPa",
+          "③ 25.0 MPa",
+          "④ 120.0 MPa"
+        ],
+        "a": 0,
+        "eE": "σ = F / A = 100,000 N / 0.0012 m² = 83,333,333 Pa = 83.3 MPa.",
+        "eK": "σ = F / A = 100,000 N / 0.0012 m² = 83.3 MPa 입니다."
+      },
+      {
+        "qE": "A circular rod of diameter d = 20 mm (A = 3.14 × 10⁻⁴ m²) is loaded by P = 100 kN. What is the developed normal stress?",
+        "qK": "직경 d = 20 mm (A = 3.14 × 10⁻⁴ m²)인 원형 봉에 P = 100 kN의 하중이 가해질 때 발생하는 응력은?",
+        "o": [
+          "① 318.4 MPa",
+          "② 83.3 MPa",
+          "③ 159.2 MPa",
+          "④ 636.8 MPa"
+        ],
+        "a": 0,
+        "eE": "σ = 100,000 N / (3.1416 × 10⁻⁴ m²) ≈ 318.4 MPa.",
+        "eK": "σ = 100,000 N / (3.14 × 10⁻⁴ m²) ≈ 318.4 MPa 입니다."
+      },
+      {
+        "qE": "Which formula correctly represents the cross-sectional area A of a hollow pipe with outer diameter Do and inner diameter Di?",
+        "qK": "외경 Do, 내경 Di를 갖는 속이 빈 원형 파이프(환봉)의 단면적 A를 구하는 올바른 공식은?",
+        "o": [
+          "① (π / 4) · (Do² - Di²)",
+          "② (π / 4) · (Do - Di)²",
+          "③ π · (Do - Di)",
+          "④ (π / 2) · (Do² - Di²)"
+        ],
+        "a": 0,
+        "eE": "A = Ao - Ai = (π/4)·Do² - (π/4)·Di² = (π/4)·(Do² - Di²).",
+        "eK": "환봉 단면적은 외경 원면적에서 내경 원면적을 뺀 A = (π/4)·(Do² - Di²) 입니다."
+      },
+      {
+        "qE": "When an axial tensile load is applied to a stepped bar with varying diameters, where does the maximum stress occur?",
+        "qK": "단면적이 서로 다른 다단 봉(Stepped Rod)에 인장 하중이 가해질 때 최대 응력이 발생하는 위치는?",
+        "o": [
+          "① Smallest cross-section",
+          "② Largest cross-section",
+          "③ Fixed support boundary",
+          "④ Transition midpoint"
+        ],
+        "a": 0,
+        "eE": "Because σ = F/A, stress is inversely proportional to area and peaks at the smallest cross-section.",
+        "eK": "응력 공식(σ = F/A)에 따라 단면적이 가장 작은 단에서 최대 응력이 발생하므로 설계 기준이 됩니다."
+      },
+      {
+        "qE": "On an engineering stress-strain curve, what does the slope of the linear proportional limit represent?",
+        "qK": "응력-변형률 선도의 비례한도 직선 구간에서 기울기가 의미하는 물성치는?",
+        "o": [
+          "① Elastic Modulus (E)",
+          "② Yield Strength (Sy)",
+          "③ Poisson's Ratio (ν)",
+          "④ Ultimate Strength (Su)"
+        ],
+        "a": 0,
+        "eE": "Slope E = σ / ε represents the Modulus of Elasticity (Young's Modulus), which quantifies stiffness.",
+        "eK": "비례한도 직선의 기울기는 종탄성계수(영의 계수, E = σ/ε)이며 재료의 강성을 나타냅니다."
+      },
+      {
+        "qE": "What is the primary purpose of applying the 0.2% offset method on a stress-strain diagram?",
+        "qK": "응력-변형률 선도에서 0.2% 오프셋 방법을 적용하는 주된 목적은?",
+        "o": [
+          "① Determine yield strength",
+          "② Find proportional limit",
+          "③ Measure fracture strain",
+          "④ Calculate Poisson's ratio"
+        ],
+        "a": 0,
+        "eE": "For materials lacking a distinct yield point (like aluminum), a 0.002 strain offset line defines practical yield strength.",
+        "eK": "알루미늄 등 명확한 항복점이 나타나지 않는 비철금속의 실용적인 항복강도(σy)를 결정하기 위해 사용합니다."
+      },
+      {
+        "qE": "How is Poisson's ratio (ν) defined for an axial tensile test?",
+        "qK": "축방향 인장 시험에서 포아송비(ν)의 올바른 정의식은?",
+        "o": [
+          "① - (Lateral strain / Longitudinal strain)",
+          "② Lateral strain × Longitudinal strain",
+          "③ Longitudinal strain / Lateral strain",
+          "④ Volume change / Initial volume"
+        ],
+        "a": 0,
+        "eE": "ν = - (ε' / ε) = - (Lateral strain / Longitudinal strain). The negative sign ensures ν is positive as lateral dimension contracts.",
+        "eK": "포아송비는 ν = - (횡변형률 / 종변형률) 이며 직경 수축으로 인한 음수값을 상쇄하기 위해 (-) 부호가 붙습니다."
+      },
+      {
+        "qE": "A steel bar of d = 4 cm, L = 2.5 m under 60 kN has stress σ = 47.75 MPa. With E = 200 GPa, what is the elongation ΔL?",
+        "qK": "지름 4 cm, 길이 2.5 m 연강봉에 60 kN 하중 작용 시 응력 σ = 47.75 MPa이다. E = 200 GPa일 때 변형량 ΔL은?",
+        "o": [
+          "① 0.59 mm (0.059 cm)",
+          "② 1.25 mm (0.125 cm)",
+          "③ 0.18 mm (0.018 cm)",
+          "④ 2.38 mm (0.238 cm)"
+        ],
+        "a": 0,
+        "eE": "ε = σ/E = 47.75×10⁶ / 200×10⁹ ≈ 2.387×10⁻⁴; ΔL = ε · L = 2.387×10⁻⁴ · 2.5 m ≈ 0.59 mm.",
+        "eK": "ε = σ/E = 47.75 MPa / 200 GPa = 0.0002387; ΔL = ε · 2.5 m = 0.00059 m = 0.59 mm (약 0.059 cm) 입니다."
+      },
+      {
+        "qE": "How is the total elongation ΔL_total calculated for a stepped bar comprising multiple segments under axial load?",
+        "qK": "여러 단으로 구성된 다단 봉(Stepped Bar)에 인장하중 작용 시 전체 신장량 ΔL_total의 계산법은?",
+        "o": [
+          "① Sum of segment elongations (ΣΔLi)",
+          "② Average of segment elongations",
+          "③ Maximum of segment elongations",
+          "④ Difference of segment elongations"
+        ],
+        "a": 0,
+        "eE": "Total elongation is the algebraic sum of individual section elongations: ΔL_total = ΔL1 + ΔL2.",
+        "eK": "응력은 각 단별로 각각 구하지만, 전체 신장량은 각 단의 변형량을 모두 합산(ΔL1 + ΔL2)하여 구합니다."
+      },
+      {
+        "qE": "A single rivet with shear area A = 0.785 cm² carries a tensile load P = 7,500 N. What is the shear stress τ?",
+        "qK": "전단면적 A = 0.785 cm²인 단일 리벳 연결부에 P = 7,500 N의 인장하중이 작용할 때 발생하는 전단응력은?",
+        "o": [
+          "① 95.54 MPa",
+          "② 47.77 MPa",
+          "③ 191.08 MPa",
+          "④ 75.00 MPa"
+        ],
+        "a": 0,
+        "eE": "τ = V / A = 7,500 N / 0.785 cm² = 9,554.1 N/cm² ≈ 95.54 MPa.",
+        "eK": "τ = V / A = 7,500 N / (0.785 × 10⁻⁴ m²) ≈ 95.54 MPa 입니다."
+      },
+      {
+        "qE": "When using two identical rivets instead of one to support the same 7,500 N load (total area 1.57 cm²), what is the shear stress?",
+        "qK": "동일한 7,500 N 하중을 리벳 2개로 지지할 때 (총 전단면적 1.57 cm²), 발생하는 전단응력은?",
+        "o": [
+          "① 47.77 MPa",
+          "② 95.54 MPa",
+          "③ 23.88 MPa",
+          "④ 150.00 MPa"
+        ],
+        "a": 0,
+        "eE": "τ = 7,500 N / 1.57 cm² ≈ 4,777.1 N/cm² ≈ 47.77 MPa (halved compared to single rivet).",
+        "eK": "리벳 2개를 사용하면 전단면적이 2배가 되므로 전단응력은 절반인 47.77 MPa로 줄어듭니다."
+      },
+      {
+        "qE": "In a U-joint clevis pin experiencing double shear under total load F = 1.5 kN, what shear force V acts on each shear plane?",
+        "qK": "총 외력 F = 1.5 kN을 받는 U자형 힌지 핀(이중전단)에서 각각의 전단면에 작용하는 전단력 V는?",
+        "o": [
+          "① 750 N",
+          "② 1,500 N",
+          "③ 375 N",
+          "④ 3,000 N"
+        ],
+        "a": 0,
+        "eE": "In double shear, total load divides equally across both surfaces: V = F / 2 = 1,500 N / 2 = 750 N.",
+        "eK": "이중전단에서는 하중이 2개의 전단면에 균등 분배되므로 각 전단면의 전단력 V = 1.5 kN / 2 = 750 N 입니다."
+      },
+      {
+        "qE": "Which class of industrial materials is defined by high heat resistance, hardness, electrical insulation, and brittle fracture?",
+        "qK": "고온 내열성, 높은 경도, 전기 절연성 및 취성(Brittle) 파괴 특성을 가지는 공업용 재료군은?",
+        "o": [
+          "① Ceramics",
+          "② Polymers",
+          "③ Metals and Alloys",
+          "④ Composites"
+        ],
+        "a": 0,
+        "eE": "Ceramics excel in thermal resistance and wear prevention but fail abruptly under tension due to brittleness.",
+        "eK": "세라믹(Ceramics)은 고온 내열성과 절연성이 매우 우수하나 취성이 커서 충격에 약한 특징이 있습니다."
+      },
+      {
+        "qE": "In engineering design approximations, what is the assumed relationship between shear yield stress (Ssy) and tensile yield stress (Sy)?",
+        "qK": "기계설계 근사 계산에서 전단 항복강도(Ssy)와 인장 항복강도(Sy) 간의 일반적인 가정 관계는?",
+        "o": [
+          "① Ssy = 0.5 · Sy",
+          "② Ssy = 1.0 · Sy",
+          "③ Ssy = 0.25 · Sy",
+          "④ Ssy = 2.0 · Sy"
+        ],
+        "a": 0,
+        "eE": "In static machine design approximations, shear yield strength is taken as half the tensile yield strength (Ssy = Sy / 2).",
+        "eK": "기계 요소 설계 시 전단 항복강도는 인장 항복강도의 절반(Ssy = 0.5 · Sy)으로 가정하여 계산합니다."
+      },
+      {
+        "qE": "A gear key has A = 225 mm² and shear force V = 33.8 kN. With Ssy = 207 MPa, what are shear stress τ and safety factor n?",
+        "qK": "전단면적 225 mm²인 키에 33.8 kN의 전단력이 작용하고 Ssy = 207 MPa일 때, 전단응력 τ와 안전율 n은?",
+        "o": [
+          "① τ = 150.2 MPa, n = 1.38",
+          "② τ = 207.0 MPa, n = 1.00",
+          "③ τ = 75.1 MPa, n = 2.76",
+          "④ τ = 150.2 MPa, n = 0.72"
+        ],
+        "a": 0,
+        "eE": "τ = 33,800 N / 225 mm² = 150.22 MPa; n = Ssy / τ = 207 MPa / 150.22 MPa ≈ 1.38.",
+        "eK": "τ = 33.8 kN / 225 mm² = 150.2 MPa; 안전계수 n = 207 MPa / 150.2 MPa ≈ 1.38 입니다."
+      },
+      {
+        "qE": "Which stress hierarchy must be satisfied to prevent permanent deformation in structural design?",
+        "qK": "구조물의 영구 변형을 방지하고 안전을 확보하기 위해 반드시 만족해야 하는 응력 관계는?",
+        "o": [
+          "① Sy > σ_allowable ≥ σ_working",
+          "② σ_working ≥ σ_allowable > Sy",
+          "③ σ_allowable > Sy > σ_working",
+          "④ Sy = σ_allowable = σ_working"
+        ],
+        "a": 0,
+        "eE": "Operating working stress must not exceed allowable stress, which sits safely below the material yield limit Sy.",
+        "eK": "안전 설계를 위해서는 탄성/항복한도(Sy) > 허용응력(σ_allowable) ≥ 사용응력(σ_working) 관계를 만족해야 합니다."
+      },
+      {
+        "qE": "In Cardullo's numerical safety factor formula S = a × b × c, what does factor 'a' represent?",
+        "qK": "Cardullo의 안전계수 산출 공식 S = a × b × c 에서 계수 'a'가 나타내는 것은?",
+        "o": [
+          "① Elastic ratio (Su / Sy)",
+          "② Impact factor",
+          "③ Allowance factor",
+          "④ Poisson's ratio"
+        ],
+        "a": 0,
+        "eE": "In Cardullo's formula, 'a' is the Elastic Ratio (탄성비 = Ultimate Strength / Yield Strength), 'b' is Impact Factor, and 'c' is Allowance Factor.",
+        "eK": "Cardullo 공식에서 a는 탄성비(극한강도/항복강도), b는 충격계수, c는 여유계수입니다."
+      }
+    ]
+  }
+}

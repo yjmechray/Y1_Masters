@@ -1,0 +1,832 @@
+{
+"Auto CAD Practice": {
+"Week 1: Fundamentals": {
+"Lesson 1: Intro & Commands": [
+{
+"qE": "What does CAD fundamentally stand for?",
+"qK": "CAD는 기본적으로 무엇을 의미합니까?",
+"o": [
+"Computer Aided Drafting / Design",
+"Computer Automated Drawing",
+"Complex Architecture Design",
+"Computer Applied Drafting"
+],
+"a": 0,
+"eE": "CAD stands for Computer Aided Drafting or Computer Aided Design. Its basic role is defining geometric shapes.",
+"eK": "Memory Aid: Think of CAD as your digital drafting board and virtual workshop."
+},
+{
+"qE": "In AutoCAD, what are the file formats for drawing files and template files?",
+"qK": "AutoCAD에서 도면 파일과 템플릿 파일의 형식은 무엇입니까?",
+"o": [
+"Drawing: .dwt | Template: .dwg",
+"Drawing: .dwg | Template: .dwt",
+"Drawing: .dxf | Template: .dwg",
+"Drawing: .cad | Template: .dwt"
+],
+"a": 1,
+"eE": "Drawing files are saved as .dwg files, and Template files are saved as .dwt files.",
+"eK": "Memory Aid: Think '.dwg' for 'Drawing' and '.dwt' for 'Template'."
+},
+{
+"qE": "What is the command and shortcut used to draw a line in AutoCAD?",
+"qK": "AutoCAD에서 선을 그리는 명령어와 단축키는 무엇입니까?",
+"o": [
+"Command: draw, Shortcut: D",
+"Command: line, Shortcut: L",
+"Command: polyline, Shortcut: PL",
+"Command: stroke, Shortcut: S"
+],
+"a": 1,
+"eE": "The command is 'line' and the shortcut key is 'L'.",
+"eK": "Memory Aid: 'L' for Line – your first step in building anything in CAD."
+},
+{
+"qE": "What is the command and shortcut to erase drawing elements?",
+"qK": "도면 요소를 지우는 명령어와 단축키는 무엇입니까?",
+"o": [
+"Command: delete, Shortcut: D",
+"Command: remove, Shortcut: R",
+"Command: erase, Shortcut: E",
+"Command: trim, Shortcut: TR"
+],
+"a": 2,
+"eE": "The command to erase drawing elements is 'erase', and its shortcut key is 'E'.",
+"eK": "Note: You can also select the element and press the Delete key."
+}
+],
+"Lesson 2: Drawing Methods & Projections": [
+{
+"qE": "Which projection method represents an object in the sequence of 'Eye → Projection Plane → Object'?",
+"qK": "물체를 '눈 → 투상면 → 물체'의 순서로 투상하는 방법은?",
+"o": [
+"First-angle projection",
+"Second-angle projection",
+"Third-angle projection",
+"Isometric projection"
+],
+"a": 2,
+"eE": "Third-angle projection positions the projection plane between the observer's eye and the object.",
+"eK": "Drafting Standard: This is the standard method used in mechanical drawings."
+},
+{
+"qE": "In parallel projection, what defines the choice for the Principal View (Front View)?",
+"qK": "주투상도(정면도)의 선택 기준은 무엇입니까?",
+"o": [
+"The view with the most hidden lines",
+"The side with the largest surface area",
+"The plane showing the object's shape and function most clearly",
+"The view drawn first"
+],
+"a": 2,
+"eE": "The Principal (Front) View is chosen to display the object's shape and function most clearly.",
+"eK": "Key concept: The Front View sets the orientation for all other views."
+},
+{
+"qE": "Parallel projection is primarily used in mechanical drawings because...",
+"qK": "평행 투상이 기계도면에서 주로 사용되는 이유는?",
+"o": [
+"It creates perspective depth",
+"It distorts dimensions for artistic effect",
+"Lines of sight are parallel, preserving relative sizes and shapes accurately",
+"It requires fewer lines to draw"
+],
+"a": 2,
+"eE": "Parallel projection preserves the exact relative sizes and shapes of objects, allowing for accurate measurements.",
+"eK": "Remember: Parallel = Accurate dimensions."
+},
+{
+"qE": "In AutoCAD, lines can be drawn using which coordinate methods?",
+"qK": "AutoCAD에서 선을 그리는 방법으로 옳은 것은?",
+"o": [
+"Only Absolute coordinates",
+"Only Relative coordinates",
+"Absolute, Relative, and Relative Polar coordinates",
+"Spherical coordinates only"
+],
+"a": 2,
+"eE": "Lines can be drawn using absolute (X,Y), relative (@dX,dY), and relative polar (@distance<angle) coordinates.",
+"eK": "Example: @10<45 means '10 units at a 45-degree angle'."
+}
+],
+"Lesson 3: MAIA's Pick (Extra Knowledge)": [
+{
+"qE": "Which command and shortcut is used to quickly print or plot your drawing?",
+"qK": "도면을 출력하기 위해 사용하는 명령어와 단축키는 무엇입니까?",
+"o": [
+"Command: output (Ctrl+O)",
+"Command: print (Ctrl+P)",
+"Command: export (Ctrl+E)",
+"Command: plot (Ctrl+L)"
+],
+"a": 1,
+"eE": "Drawings can be plotted or printed using the print or plot command, accessed quickly via Ctrl+P.",
+"eK": "Shortcut: Ctrl+P is the universal print command."
+},
+{
+"qE": "Which of the following is NOT a core function of CAD software?",
+"qK": "다음 중 CAD 소프트웨어의 핵심 기능이 아닌 것은?",
+"o": [
+"Element Creation",
+"Data Management",
+"Manufacturing Process Control (Toolpaths)",
+"Property Analysis"
+],
+"a": 2,
+"eE": "Manufacturing process control (like CNC toolpaths) is handled by CAM (Computer-Aided Manufacturing) software, not CAD.",
+"eK": "Remember: CAD is for DESIGN, CAM is for MANUFACTURING."
+}
+]
+},
+"Week 2: Environment & Modifiers": {
+"Lesson 1: Environment Setup": [
+{
+"qE": "Which command sets the paper size or working area of your drawing before you begin?",
+"qK": "용지의 크기를 설정하는 명령어는 무엇입니까?",
+"o": [
+"Grid",
+"Snap",
+"Limits",
+"Ortho"
+],
+"a": 2,
+"eE": "The LIMITS command defines the intended rectangular working area of your drawing.",
+"eK": "Memory Aid: It sets the 'limit' of your virtual paper."
+},
+{
+"qE": "How do the 'ON' and 'OFF' sub-commands affect the LIMITS command?",
+"qK": "Limits 명령에서 ON/OFF의 차이는 무엇입니까?",
+"o": [
+"ON locks the layer, OFF unlocks it",
+"ON restricts drawing only inside the limits, OFF allows drawing outside the limits",
+"ON turns on the grid, OFF hides it",
+"ON enables 3D mode, OFF enables 2D mode"
+],
+"a": 1,
+"eE": "When LIMITS are ON, AutoCAD prevents you from drawing outside the defined boundary. OFF allows unrestricted drawing.",
+"eK": "ON = Strict boundaries. OFF = Infinite canvas."
+},
+{
+"qE": "What is the difference between the GRID and SNAP commands?",
+"qK": "Grid와 Snap 명령의 차이점은 무엇입니까?",
+"o": [
+"Grid controls colors; Snap controls layers",
+"Grid is a visual dot pattern on screen; Snap forces the mouse to move in specified intervals",
+"Grid snaps the mouse; Snap shows the dots",
+"They are the exact same function"
+],
+"a": 1,
+"eE": "GRID is a visual reference (graph paper). SNAP restricts cursor movement to specified spacing intervals.",
+"eK": "Grid = Visual. Snap = Movement control."
+},
+{
+"qE": "Which command restricts the graphic cursor to move strictly in vertical and horizontal directions?",
+"qK": "그래픽 커서를 수직/수평 방향으로만 움직이게 하는 명령과 단축키는?",
+"o": [
+"Ortho (F8)",
+"Snap (F9)",
+"Grid (F7)",
+"Polar (F10)"
+],
+"a": 0,
+"eE": "The ORTHO command (toggled via the F8 key) forces lines to be perfectly straight (0, 90, 180, 270 degrees).",
+"eK": "F8 is your 'straight jacket' mode."
+}
+],
+"Lesson 2: Basic Modifications": [
+{
+"qE": "What command and shortcut is used to set up drawing layers?",
+"qK": "도면층을 설정하는 명령어와 단축키는 무엇입니까?",
+"o": [
+"Level (LV)",
+"Layer (LA)",
+"Line (L)",
+"Linetype (LT)"
+],
+"a": 1,
+"eE": "The command is Layer, and the shortcut is 'LA'. Layers organize drawings into manageable strata.",
+"eK": "Memory Aid: LA for Layer Manager."
+},
+{
+"qE": "In the Layer settings, how do you prevent a specific layer from being printed without hiding it on screen?",
+"qK": "도면층 설정에서 특정 레이어를 인쇄에서 제외하려면 어떻게 해야 합니까?",
+"o": [
+"Turn the layer OFF",
+"Freeze the layer",
+"Turn OFF the Plot/Print icon for that layer",
+"Lock the layer"
+],
+"a": 2,
+"eE": "Toggling the Plot (printer icon) setting to OFF will keep the layer visible on screen but exclude it from the final print.",
+"eK": "Perfect for construction lines and notes!"
+},
+{
+"qE": "Which command cuts away unnecessary parts of an object using another object as a reference cutting edge?",
+"qK": "도면요소의 일부분을 삭제(자르기)하는 명령어와 단축키는?",
+"o": [
+"Erase (E)",
+"Break (BR)",
+"Trim (TR)",
+"Slice (SL)"
+],
+"a": 2,
+"eE": "The TRIM command (shortcut 'TR') uses cutting edges to precisely snip away overhanging lines.",
+"eK": "Memory Aid: TR for Trim - your digital scissors."
+},
+{
+"qE": "Which command creates parallel copies of lines, arcs, or circles at a specified distance?",
+"qK": "도면요소를 일정한 간격으로 이동복사 하는 명령어와 단축키는?",
+"o": [
+"Copy (CO)",
+"Mirror (MI)",
+"Offset (O)",
+"Array (AR)"
+],
+"a": 2,
+"eE": "OFFSET (shortcut 'O') creates parallel copies. It is perfect for creating walls or concentric circles.",
+"eK": "Memory Aid: O for Offset."
+}
+],
+"Lesson 3: MAIA's Pick (Extra Knowledge)": [
+{
+"qE": "How does the 'Freeze' layer state differ from turning a layer 'Off'?",
+"qK": "Freeze(동결)와 Off(끄기)의 차이점은 무엇입니까?",
+"o": [
+"Freeze deletes the layer; Off hides it",
+"Freeze changes the color; Off makes it transparent",
+"Freeze hides objects AND stops AutoCAD from processing them to save memory; Off only hides them visually",
+"There is no difference"
+],
+"a": 2,
+"eE": "Freezing a layer makes it invisible AND ignores it during regeneration, speeding up performance on large drawings.",
+"eK": "Freeze puts objects in a 'deep sleep' for performance."
+},
+{
+"qE": "Which command creates a closed rectangle polyline directly?",
+"qK": "직사각형을 그리는 명령어와 단축키는 무엇입니까?",
+"o": [
+"Square (SQ)",
+"Rectang (REC)",
+"Box (B)",
+"Polygon (POL)"
+],
+"a": 1,
+"eE": "The RECTANG command (shortcut REC) draws a rectangle by specifying two opposite corners.",
+"eK": "Shortcut: REC for Rectangle."
+}
+]
+},
+"Week 3: Text, Circles & Arcs": {
+"Lesson 1: Text & Symbols": [
+{
+"qE": "What is the command and shortcut to insert single-line text?",
+"qK": "문자를 삽입하는 명령어와 단축키는 무엇입니까?",
+"o": [
+"Word (W)",
+"String (ST)",
+"Text (T)",
+"Font (F)"
+],
+"a": 2,
+"eE": "The command is 'text' and the shortcut is 'T'.",
+"eK": "Memory Aid: 'T' for Typewriter/Text."
+},
+{
+"qE": "Which command and shortcut allows you to modify existing text objects?",
+"qK": "문자를 수정하는 명령어와 단축키는 무엇입니까?",
+"o": [
+"Modify (MO)",
+"Ddedit (ED)",
+"Change (CH)",
+"Tedit (TE)"
+],
+"a": 1,
+"eE": "The DDEDIT command (shortcut 'ED') opens the text editor to revise existing text.",
+"eK": "Memory Aid: ED for Edit."
+},
+{
+"qE": "To represent the Celsius degree symbol (℃), which control code do you type?",
+"qK": "특수문자 입력에서 ℃를 표현하려면 어떻게 입력해야 합니까?",
+"o": [
+"%%cC",
+"%%pC",
+"%%dC",
+"@degC"
+],
+"a": 2,
+"eE": "AutoCAD uses control codes. '%%d' represents the degree symbol (°). Adding 'C' makes it °C.",
+"eK": "Memory Aid: %%d for Degree."
+},
+{
+"qE": "In text stacking, which delimiter symbol changes text into a tolerance format (stacked above each other)?",
+"qK": "문자 쌓기에서 공차 형식으로 변경하는 구분자는 무엇입니까?",
+"o": [
+"/ (Slash)",
+"^ (Caret)",
+"~ (Tilde)",
+"# (Hash)"
+],
+"a": 1,
+"eE": "The caret symbol (^) acts as a stacking separator. For example, +0.1^-0.2 will stack the numbers.",
+"eK": "Memory Aid: ^ looks like an arrow pointing to the upper tolerance."
+}
+],
+"Lesson 2: Circles & Arcs": [
+{
+"qE": "What is the command and shortcut to draw a circle?",
+"qK": "원을 그리는 명령어와 단축키는 무엇입니까?",
+"o": [
+"Round (RO)",
+"Circle (C)",
+"Arc (A)",
+"Sphere (SP)"
+],
+"a": 1,
+"eE": "The command is 'circle' and the shortcut is 'C'.",
+"eK": "Shortcut: C for Circle."
+},
+{
+"qE": "Which circle option allows you to draw a circle tangent to two objects with a specific radius?",
+"qK": "2개의 도면요소에 접하고, 반지름 값을 입력하여 원을 그리는 옵션은?",
+"o": [
+"2P",
+"3P",
+"TTR",
+"TTT"
+],
+"a": 2,
+"eE": "TTR stands for Tangent, Tangent, Radius. It draws a circle that 'kisses' two lines based on the radius.",
+"eK": "Memory Aid: Touch Two Radius."
+},
+{
+"qE": "True or False: When drawing a circle from a center point, you can input the Diameter value instead of the Radius.",
+"qK": "원의 중심점을 지정하고 반지름 뿐만 아니라, 지름 값을 입력하여 작성할 수도 있다.",
+"o": [
+"True",
+"False",
+"Only in 3D mode",
+"Only for ellipses"
+],
+"a": 0,
+"eE": "You can select the 'Diameter' (D) option after picking a center point to input the full width instead of the radius.",
+"eK": "Press 'D' to switch from Radius to Diameter input."
+},
+{
+"qE": "What is the command and shortcut to draw an arc?",
+"qK": "호를 그리는 명령어와 단축키는 무엇입니까?",
+"o": [
+"Curve (CU)",
+"Spline (SPL)",
+"Arc (A)",
+"Radius (R)"
+],
+"a": 2,
+"eE": "The command is 'arc' and the shortcut is 'A'.",
+"eK": "Shortcut: A for Arc."
+}
+],
+"Lesson 3: MAIA's Pick (Extra Knowledge)": [
+{
+"qE": "How many different standard methods exist in AutoCAD to define and draw an ARC?",
+"qK": "AutoCAD에서 호(Arc)를 그리는 방법은 총 몇 가지가 있습니까?",
+"o": [
+"3 methods",
+"5 methods",
+"8 methods",
+"11 methods"
+],
+"a": 3,
+"eE": "There are 11 different methods to draw arcs in AutoCAD, depending on the combinations of Center, Start, End, Radius, Length, and Direction.",
+"eK": "Arc drawing is highly versatile."
+},
+{
+"qE": "If an arc's Start, Center, and End points are specified, what determines the direction the arc is drawn?",
+"qK": "호의 시작점과 끝점의 순서가 호의 모양에 미치는 영향은?",
+"o": [
+"It always draws clockwise",
+"The order in which the start and end points are clicked determines the direction (default counter-clockwise)",
+"It calculates the shortest distance",
+"It requires a separate direction command"
+],
+"a": 1,
+"eE": "By default, AutoCAD draws arcs Counter-Clockwise from the Start point to the End point.",
+"eK": "Direction matters! Default is CCW."
+}
+]
+},
+"Week 4: Advanced Shapes & Display": {
+"Lesson 1: Precision & Advanced Shapes": [
+{
+"qE": "Which command ensures precision by allowing you to snap exactly to specific points like endpoints, midpoints, and intersections?",
+"qK": "사용자가 원하는 도면요소의 정확한 지점(끝점, 교점 등)을 잡는 명령어와 단축키는?",
+"o": [
+"Grid",
+"Osnap (OS)",
+"Snap (SN)",
+"Track (TK)"
+],
+"a": 1,
+"eE": "OSNAP (Object Snap) allows you to lock onto specific geometric points of existing objects.",
+"eK": "OSNAP is critical for accurate drafting."
+},
+{
+"qE": "What are the standard options for drawing an Ellipse (EL)?",
+"qK": "타원(Ellipse)을 그리는 명령어 옵션은 무엇입니까?",
+"o": [
+"Center, Start, End",
+"Radius, Diameter",
+"Center / Axis, Endpoint / Elliptical Arc",
+"Base, Height, Width"
+],
+"a": 2,
+"eE": "Ellipses are defined by their Center, or by specifying the Axis endpoints, or creating an Elliptical Arc.",
+"eK": "Shortcut is 'EL'."
+},
+{
+"qE": "What is the command and shortcut to draw a regular polygon?",
+"qK": "정다각형을 그리는 명령어와 단축키는 무엇입니까?",
+"o": [
+"Polyline (PL)",
+"Polygon (POL)",
+"Rectang (REC)",
+"Hexagon (HEX)"
+],
+"a": 1,
+"eE": "POLYGON (shortcut POL) draws regular polygons. You can specify inscribed (inside a circle) or circumscribed (outside).",
+"eK": "Shortcut: POL."
+},
+{
+"qE": "Which command draws smooth free-form curves, often used to create break lines for section views?",
+"qK": "단면도의 절단선을 작성할 목적으로도 사용되는 매끄러운 곡선 명령어는?",
+"o": [
+"Arc (A)",
+"Polyline (PL)",
+"Spline (SPL)",
+"Ellipse (EL)"
+],
+"a": 2,
+"eE": "SPLINE (shortcut SPL) creates a smooth curve passing through points. It is frequently used to draw freehand break lines in partial section views.",
+"eK": "Spline = Smooth free-form curve."
+}
+],
+"Lesson 2: Section Views & Hatching": [
+{
+"qE": "What is the primary purpose of a Section View?",
+"qK": "단면도의 주된 목적은 무엇입니까?",
+"o": [
+"To make the drawing look 3D",
+"To cut an object with a virtual plane to clearly display its hidden internal shape",
+"To add color to the drawing",
+"To calculate the object's mass"
+],
+"a": 1,
+"eE": "A section view cuts away material with a cutting plane to reveal internal structures that would otherwise be hidden.",
+"eK": "Reveals the inside of complex parts."
+},
+{
+"qE": "A section view where exactly 1/2 of the object is cut away to reveal the interior is called a:",
+"qK": "물체를 1/2로 절단하여 표현하는 단면도는?",
+"o": [
+"Full section view (전단면도)",
+"Half section view (반단면도)",
+"Partial section view (부분단면도)",
+"Offset section view (계단단면도)"
+],
+"a": 0,
+"eE": "A Full Section view slices entirely through the object, effectively cutting it in half (1/2).",
+"eK": "Full cut = 1/2 of the object."
+},
+{
+"qE": "A section view where only 1/4 of the object is cut out (showing both internal and external features) is called a:",
+"qK": "물체의 1/4을 절단하여 내부와 외부를 동시에 표현하는 단면도는?",
+"o": [
+"Full section view (전단면도)",
+"Half section view (반단면도)",
+"Partial section view (부분단면도)",
+"Offset section view (계단단면도)"
+],
+"a": 1,
+"eE": "A Half Section view cuts away a quarter (1/4) of the object, leaving half the view as exterior and half as interior.",
+"eK": "Half section view removes 1/4 of the material."
+},
+{
+"qE": "What command and shortcut is used to fill a sectioned area with a pattern?",
+"qK": "단면도의 해칭에 사용되는 명령어와 단축키는 무엇입니까?",
+"o": [
+"Pattern (PA)",
+"Fill (F)",
+"Hatch (H)",
+"Shade (SH)"
+],
+"a": 2,
+"eE": "The HATCH command (shortcut H) fills enclosed areas or specified boundaries with patterns.",
+"eK": "Hatch lines must be drawn inside a completely closed boundary."
+}
+],
+"Lesson 3: MAIA's Pick (Extra Knowledge)": [
+{
+"qE": "What is the standard Hatch pattern name used for general materials like steel, drawn with 45-degree lines?",
+"qK": "강철 등 일반적인 재질의 해칭에 주로 사용되는 45도 기울기의 패턴 이름은?",
+"o": [
+"ANSI31",
+"SOLID",
+"GRAVEL",
+"JIS-STEEL"
+],
+"a": 0,
+"eE": "ANSI31 is the standard hatch pattern consisting of thin, solid lines at a 45-degree angle.",
+"eK": "ANSI31 is the industry standard for section cuts."
+},
+{
+"qE": "To construct an Ellipse using the 3-point method, what must be true about the first two points?",
+"qK": "3점으로 타원을 구성할 때, 처음 두 점의 관계는 어떠해야 합니까?",
+"o": [
+"They must be perpendicular",
+"They must be collinear (on the same straight line)",
+"They must be perfectly vertical",
+"They form a 45 degree angle"
+],
+"a": 1,
+"eE": "Two of the points must be collinear to define the major or minor axis length, while the third point defines the perpendicular extent.",
+"eK": "Collinear points set the primary axis."
+}
+]
+},
+"Week 5: Operations & Arrays": {
+"Lesson 1: Move, Copy & Arrays": [
+{
+"qE": "What is the primary difference between the MOVE command and the COPY command?",
+"qK": "Move 기능과 Copy 기능의 근본적인 차이는 무엇입니까?",
+"o": [
+"Move works in 3D, Copy works in 2D",
+"Move changes the layer, Copy does not",
+"The difference is the resulting number of objects (Copy increases the total count)",
+"There is no difference"
+],
+"a": 2,
+"eE": "MOVE relocates an object, keeping the count the same. COPY creates duplicates, increasing the total number of objects.",
+"eK": "Copy adds objects; Move just shifts them."
+},
+{
+"qE": "Which command copies drawing elements to a precise location exactly like the original?",
+"qK": "도면요소를 정확한 지점으로 복사하는 명령어와 단축키는?",
+"o": [
+"Clone (CL)",
+"Copy (CO)",
+"Duplicate (DU)",
+"Mirror (MI)"
+],
+"a": 1,
+"eE": "COPY (shortcut CO) duplicates objects. You select a base point, then a destination point.",
+"eK": "Shortcut: CO or CP."
+},
+{
+"qE": "Which command allows you to create multiple copies of an object in a rectangular grid or circular pattern?",
+"qK": "다중 배열을 하는 명령어와 단축키는?",
+"o": [
+"Pattern (PA)",
+"Gridcopy (GC)",
+"Array (AR)",
+"Multiply (MU)"
+],
+"a": 2,
+"eE": "ARRAY (shortcut AR) creates copies in rectangular, polar (circular), or path patterns.",
+"eK": "Shortcut: AR for Array."
+},
+{
+"qE": "Within the Array command, what is the sub-command used to arrange objects in a circular pattern?",
+"qK": "다중 배열 중 원형으로 배열하는 서브 명령어는?",
+"o": [
+"Circular (CI)",
+"Round (RO)",
+"Polar (PO)",
+"Radius (RA)"
+],
+"a": 2,
+"eE": "Polar Array (PO) rotates copies of the object around a specified center point.",
+"eK": "Polar means circular."
+}
+],
+"Lesson 2: Mirror, Rotate & Scale": [
+{
+"qE": "If you want text to remain readable (not backwards) when using the Mirror command, what system variable must be set to '0'?",
+"qK": "대칭이동 명령의 문자열이 기존과 동일하게(거꾸로 되지 않게) 작성되도록 설정하는 변수와 값은?",
+"o": [
+"TEXTMIRR = 1",
+"MIRRTEXT = 0",
+"MIRRTEXT = 1",
+"TEXTREV = 0"
+],
+"a": 1,
+"eE": "When MIRRTEXT is set to 0, text remains readable. If MIRRTEXT is 1, text flips backwards.",
+"eK": "Set MIRRTEXT to 0 to keep text readable."
+},
+{
+"qE": "Which command reflects or creates a symmetrical copy of selected objects across a specified axis line?",
+"qK": "지정 축을 중심으로 대칭 이동시키거나 복사하는 명령어와 단축키는?",
+"o": [
+"Reflect (RE)",
+"Flip (FL)",
+"Mirror (MI)",
+"Symmetry (SY)"
+],
+"a": 2,
+"eE": "MIRROR (shortcut MI) flips objects across a 'mirror line' defined by two points.",
+"eK": "Shortcut: MI."
+},
+{
+"qE": "Which command revolves selected objects around a specified base point by a specific angle?",
+"qK": "지정 점을 중심으로 각도만큼 회전시키는 명령어와 단축키는?",
+"o": [
+"Spin (SP)",
+"Turn (TU)",
+"Revolve (REV)",
+"Rotate (RO)"
+],
+"a": 3,
+"eE": "ROTATE (shortcut RO) spins objects around a base point.",
+"eK": "Shortcut: RO."
+},
+{
+"qE": "Which command enlarges or reduces the size of selected objects proportionally based on a scale factor?",
+"qK": "지정 배율로 확대하거나 축소하는 명령어와 단축키는?",
+"o": [
+"Zoom (Z)",
+"Enlarge (EN)",
+"Scale (SC)",
+"Resize (RS)"
+],
+"a": 2,
+"eE": "SCALE (shortcut SC) changes the physical size of objects. A factor of 2 doubles the size; 0.5 halves it.",
+"eK": "Do not confuse with Zoom, which only changes the display."
+}
+],
+"Lesson 3: MAIA's Pick (Extra Knowledge)": [
+{
+"qE": "When using commands like Copy, Move, Rotate, or Scale, what is the crucial first point you must click after selecting the objects?",
+"qK": "Copy, Move, Rotate 등의 명령에서 객체 선택 후 반드시 지정해야 하는 가장 중요한 기준점은 무엇입니까?",
+"o": [
+"The Origin point (0,0)",
+"The Base Point (기준점)",
+"The End Point",
+"The Center Point"
+],
+"a": 1,
+"eE": "You must specify a 'Base Point'. This is the reference point from which the displacement, rotation, or scaling is calculated.",
+"eK": "Always pick a logical Base Point (like an intersection or corner)."
+},
+{
+"qE": "In a Polar Array, if 'Rotate Items' is turned ON, what happens to the objects?",
+"qK": "원형 배열(Polar Array)에서 '항목 회전(Rotate Items)'이 켜져 있으면 객체는 어떻게 됩니까?",
+"o": [
+"They maintain their original vertical/horizontal orientation",
+"They rotate so they continually point towards the center axis",
+"They spin continuously in animation",
+"They are mirrored randomly"
+],
+"a": 1,
+"eE": "If Rotate Items is ON, each copied object rotates to align with its radial position (like numbers on a clock).",
+"eK": "Rotate items makes objects face the center."
+}
+]
+},
+"Week 6: Line Edits & Dimensioning": {
+"Lesson 1: Chamfer, Fillet & Lengthen": [
+{
+"qE": "What command cuts a beveled (angled) edge at the corner of two drawing elements?",
+"qK": "도면요소의 모서리를 비스듬하게 깎는 명령어와 단축키는?",
+"o": [
+"Slice (SL)",
+"Bevel (BE)",
+"Chamfer (CHA)",
+"Fillet (F)"
+],
+"a": 2,
+"eE": "CHAMFER (shortcut CHA) creates an angled corner. You can specify two distances, or a distance and an angle.",
+"eK": "Chamfer = Angled corner."
+},
+{
+"qE": "What command creates a rounded, smooth arc at the corner of two drawing elements?",
+"qK": "도면요소의 모서리를 둥글게 깎는 명령어와 단축키는?",
+"o": [
+"Round (RO)",
+"Arc (A)",
+"Fillet (F)",
+"Smooth (SM)"
+],
+"a": 2,
+"eE": "FILLET (shortcut F) rounds the edges by a specified radius.",
+"eK": "Fillet = Rounded corner."
+},
+{
+"qE": "Which command lengthens an object to meet the edge of another boundary object?",
+"qK": "다른 도면요소의 모서리와 만나도록 객체를 연장하는 명령어와 단축키는?",
+"o": [
+"Stretch (S)",
+"Lengthen (LEN)",
+"Extend (EX)",
+"Expand (EXP)"
+],
+"a": 2,
+"eE": "EXTEND (shortcut EX) shoots a line forward until it hits a selected boundary edge.",
+"eK": "Extend is the opposite of Trim."
+},
+{
+"qE": "Which command changes the length of an object by an incremental delta, percentage, or total value?",
+"qK": "증분값(Delta), 퍼센트(Percent), 합계(Total) 등으로 길이를 변경하는 명령어는?",
+"o": [
+"Extend (EX)",
+"Scale (SC)",
+"Stretch (S)",
+"Lengthen (LEN)"
+],
+"a": 3,
+"eE": "LENGTHEN (shortcut LEN) is used to precisely adjust lengths. 'DE' is the sub-command to add a Delta increment.",
+"eK": "Use LEN to add exactly 5 units to a line without moving it."
+}
+],
+"Lesson 2: Dimensioning Basics": [
+{
+"qE": "What command opens the Dimension Style Manager to configure text sizes, arrows, and tolerances?",
+"qK": "치수의 유형(스타일)을 설정하는 명령어와 단축키는?",
+"o": [
+"Dimscale (DS)",
+"Dimstyle (D)",
+"Dimlinear (DLI)",
+"Dimedit (DED)"
+],
+"a": 1,
+"eE": "DIMSTYLE (shortcut D) is your dimension control panel.",
+"eK": "Shortcut: D for Dimension Style."
+},
+{
+"qE": "True or False: AutoCAD can only draw horizontal and vertical dimensions; drawing oblique (angled) dimensions is impossible.",
+"qK": "선형 치수는 수평 또는 수직으로만 가능하고 사선의 치수선 기입은 불가능하다.",
+"o": [
+"True",
+"False, you can use Aligned Dimensions (DIMALIGNED)",
+"True, except in 3D",
+"False, you use the Text command to fake it"
+],
+"a": 1,
+"eE": "False. While DIMLINEAR makes H/V dimensions, DIMALIGNED creates dimensions parallel to slanted lines.",
+"eK": "Use Aligned (DAL) for slanted lines."
+},
+{
+"qE": "What modern 'smart' command allows you to create multiple types of dimensions (linear, radial, angular) within a single command session?",
+"qK": "단일 명령 세션 내에서 여러 유형의 치수를 작성할 때 사용하는 명령어는?",
+"o": [
+"SMARTDIM",
+"DIMALL",
+"DIM",
+"QDIM"
+],
+"a": 2,
+"eE": "The DIM command intelligently infers the dimension type based on what object you hover over.",
+"eK": "DIM is the fastest way to dimension."
+},
+{
+"qE": "What command creates a line pointing to a feature, allowing you to add explanatory text at the end?",
+"qK": "지시선 치수를 작성하는 명령어와 단축키는?",
+"o": [
+"Pointer (P)",
+"Arrow (AR)",
+"Leader (LE)",
+"Note (N)"
+],
+"a": 2,
+"eE": "LEADER (shortcut LE) or MLEADER draws an arrowhead, a line, and a text box for notes.",
+"eK": "Shortcut: LE for Leader."
+}
+],
+"Lesson 3: MAIA's Pick (Extra Knowledge)": [
+{
+"qE": "When using the DIMBASE command, what type of dimensioning is created?",
+"qK": "DIMBASE 명령어를 사용하면 어떤 형태의 치수가 작성됩니까?",
+"o": [
+"Continuous chain dimensions",
+"Parallel dimensions starting from a single, common base point",
+"Angular dimensions",
+"Radius dimensions"
+],
+"a": 1,
+"eE": "Baseline Dimensioning (DIMBASE) stacks parallel dimensions originating from the exact same starting extension line.",
+"eK": "Baseline prevents tolerance stack-up errors in manufacturing."
+},
+{
+"qE": "What command is used to insert Geometric Tolerance frames (Feature Control Frames) detailing form, profile, or runout?",
+"qK": "기하 공차를 작성하는 명령어는 무엇입니까?",
+"o": [
+"TOLERANCE (TOL)",
+"GEOM (GE)",
+"FRAME (FR)",
+"DIMGEOM (DG)"
+],
+"a": 0,
+"eE": "The TOLERANCE command inserts standard geometric tolerance frames (e.g., parallelism, flatness).",
+"eK": "Essential for mechanical engineering blueprints."
+}
+]
+}
+}
+}

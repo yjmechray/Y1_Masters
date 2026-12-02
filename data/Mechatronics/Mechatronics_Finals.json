@@ -1,0 +1,352 @@
+{
+  "Mechatronics Finals": {
+    "Week 9: Injection Molding (사출성형)": {
+      "1. Official Class Quizzes": [
+        {
+          "qE": "Which of the following is NOT an advantage of injection molding (사출성형)?",
+          "qK": "사출성형의 장점이 아닌 것은?",
+          "o": [
+            "Fast_production_and_efficiency 빠른 생산속도와 고효율",
+            "Automation_possible 자동화 가능",
+            "Various_sizes_production 다양한 크기의 제품생산 가능",
+            "Complex_shapes_cannot_be_made 복잡한 모양의 제품은 만들수 없다"
+          ],
+          "a": 3,
+          "eE": "Injection molding is specifically designed to mass-produce parts with intricate and complex geometries with high precision. Claiming it cannot make complex shapes is completely false.",
+          "eK": "사출성형은 복잡한 형상의 제품도 정밀하고 용이하게 대량 제작할 수 있는 대표적인 성형 가공법입니다."
+        },
+        {
+          "qE": "Among injection molding materials, thermoplastic resin has a long, linear polymer chain structure, softens and flows upon heating to allow molding, and is recyclable. (True/False)",
+          "qK": "열가소성 수지는 사출성형 재료 중 길게 이어진 선 모양의 고분자구조이며, 열을 가하면 연화되어 흘러 성형이 가능하여 재활용되는 재료이다. (O/X)",
+          "o": [
+            "True O",
+            "False X"
+          ],
+          "a": 0,
+          "eE": "Thermoplastics consist of linear polymer chains that melt/soften reversibly with heat, making them remoldable and recyclable (like candle wax).",
+          "eK": "열가소성 수지는 선형 고분자 사슬 구조로 열을 가하면 연화되어 유동성을 띠고 냉각 시 고화되어 재활용이 가능합니다."
+        }
+      ],
+      "2. Learning Material Concepts": [
+        {
+          "qE": "What is the correct 5-stage chronological cycle of an injection molding machine?",
+          "qK": "사출성형기의 올바른 5단계 공정 순서는?",
+          "o": [
+            "Plasticization_Filling_Packing_Cooling_Ejection 가소화-충진-보압-냉각-이형",
+            "Filling_Plasticization_Cooling_Packing_Ejection 충진-가소화-냉각-보압-이형",
+            "Plasticization_Packing_Filling_Ejection_Cooling 가소화-보압-충진-이형-냉각",
+            "Filling_Cooling_Plasticization_Packing_Ejection 충진-냉각-가소화-보압-이형"
+          ],
+          "a": 0,
+          "eE": "The molding sequence strictly follows: 1. Plasticization (melting in barrel) -> 2. Filling (injecting melt into mold) -> 3. Holding Pressure/Packing (compensating shrinkage) -> 4. Cooling (solidifying) -> 5. Ejection (mold opening & pin release).",
+          "eK": "사출성형의 5대 기본 사이클은 가소화 ➔ 충진 ➔ 보압 ➔ 냉각 ➔ 이형 순서로 진행됩니다."
+        }
+      ],
+      "4. Master Glossary Flashcards": [
+        {
+          "qE": "Sustained forward screw pressure applied after cavity filling to compensate for volumetric polymer shrinkage until the gate freezes.",
+          "qK": "게이트가 고화될 때까지 체적 수축을 보상하기 위해 충진 후 가해지는 지속적인 압력.",
+          "o": [
+            "Plasticization 가소화",
+            "Holding_Pressure 보압",
+            "Clamping_Force 형체력",
+            "Mold_Release 이형"
+          ],
+          "a": 1,
+          "eE": "Holding pressure (보압) directly prevents sink marks (수축/함몰) by packing extra molten resin into the mold during the initial phase of cooling.",
+          "eK": "보압은 수지의 냉각 수축을 보상하여 싱크마크와 치수 불량을 방지하는 공정입니다."
+        }
+      ]
+    },
+    "Week 10: Lathe Machining (선반가공)": {
+      "1. Official Class Quizzes": [
+        {
+          "qE": "Which of the following does NOT belong to the primary structural parts of a lathe?",
+          "qK": "선반의 구조에 해당 되지 않는 것은?",
+          "o": [
+            "Bed 배드",
+            "Headstock 주축대",
+            "Tailstock 심압대",
+            "Column 컬럼"
+          ],
+          "a": 3,
+          "eE": "The Column (컬럼) is the main vertical structural backbone of milling and drilling machines. The four fundamental structural pillars of a lathe are the Bed (배드), Headstock (주축대), Tailstock (심압대), and Carriage (왕복대).",
+          "eK": "컬럼은 밀링머신이나 드릴링머신의 수직 기둥 구조이며, 선반의 4대 주요 구조는 배드, 주축대, 심압대, 왕복대입니다."
+        },
+        {
+          "qE": "A machine tool that rotates the workpiece, secures the single-point cutting tool (bite) to the tool post, and feeds it to machine cylindrical workpieces is lathe machining. (True/False)",
+          "qK": "공작물을 회전시키고 절삭 공구인 바이트를 공구대에 고정하여 절삭 깊이와 이송 운동을 시켜서 원통형 공작물을 가공하는 공작기계는 선반가공이다. (O/X)",
+          "o": [
+            "True O",
+            "False X"
+          ],
+          "a": 0,
+          "eE": "This is the foundational engineering definition of lathe turning: the workpiece rotates while a stationary single-point tool (바이트) provides depth of cut and feed motion.",
+          "eK": "공작물이 회전하고 바이트가 절삭 깊이 및 이송 운동을 하여 원통형 형상을 가공하는 것은 선반가공의 표준 정의입니다."
+        }
+      ],
+      "2. Learning Material Concepts": [
+        {
+          "qE": "Which lathe chuck has 4 independent jaws that move separately, providing high clamping force for square, irregular, and eccentric workpieces?",
+          "qK": "4개의 조가 각각 단독으로 이동하여 불규칙한 형상이나 편심 가공물 고정에 적합한 척은?",
+          "o": [
+            "Scroll_Universal_Chuck 연동척",
+            "Independent_Chuck 단동척",
+            "Magnetic_Chuck 마그네틱척",
+            "Collet_Chuck 콜릿척"
+          ],
+          "a": 1,
+          "eE": "The Independent Chuck (단동척) has 4 jaws that move independently (단독 이동), offering maximum clamping force for non-round and eccentric turning operations.",
+          "eK": "단동척은 4개의 조가 독립적으로 움직여 각형, 편심 및 불규칙 형상의 공작물을 강력하게 고정합니다."
+        }
+      ],
+      "4. Master Glossary Flashcards": [
+        {
+          "qE": "A non-cutting lathe operation that presses hardened patterned rollers against a workpiece surface to create diamond knurls for hand grip.",
+          "qK": "손잡이의 미끄럼 방지를 위해 다이아몬드 무늬 롤러를 눌러 요철을 만드는 비절삭 선반 가공.",
+          "o": [
+            "Facing 단면절삭",
+            "Boring 보링",
+            "Knurling 널링",
+            "Taper_Turning 테이퍼절삭"
+          ],
+          "a": 2,
+          "eE": "Knurling (널링) uses roller pressure to plastically indent cross-hatch diamond grooves into metallic tool handles.",
+          "eK": "널링은 공구 손잡이 등에 미끄럼 방지 홈을 소성 가공으로 각인하는 작업입니다."
+        }
+      ]
+    },
+    "Week 11: Milling Machining (밀링가공)": {
+      "1. Official Class Quizzes": [
+        {
+          "qE": "Which of the following operations CANNOT be performed in milling machining?",
+          "qK": "밀링작업에서 할 수 없는 작업은?",
+          "o": [
+            "External_turning 외경작업",
+            "Facing_plane_machining 평면작업",
+            "Parting_cutting 절단작업",
+            "Grooving_slotting 홈 작업"
+          ],
+          "a": 0,
+          "eE": "External cylindrical turning (외경작업) requires the workpiece to rotate about its center axis against a single-point tool, which is performed strictly on a lathe (선반), never on a milling machine.",
+          "eK": "외경작업은 공작물을 회전시키는 선반가공의 고유 작업이며, 공구가 회전하는 밀링가공에서는 수행할 수 없습니다."
+        },
+        {
+          "qE": "A machine tool where the spindle is perpendicular (vertical) to the table, and cuts by clamping tools such as face milling cutters and end mills into the spindle, is a vertical milling machine. (True/False)",
+          "qK": "주축이 테이블에 수직으로 되어 있으며 정면 밀링커터, 엔드밀 등을 주축의 스핀들에 고정시켜 절삭하는 공작기계는 수직밀링머신이다. (O/X)",
+          "o": [
+            "True O",
+            "False X"
+          ],
+          "a": 0,
+          "eE": "In a Vertical Milling Machine (수직밀링머신), the spindle is oriented 90° perpendicular to the horizontal table surface, mounting face cutters and end mills.",
+          "eK": "스핀들 주축이 테이블에 수직으로 장착되어 페이스밀 및 엔드밀로 가공하는 기계는 수직밀링머신입니다."
+        }
+      ],
+      "2. Learning Material Concepts": [
+        {
+          "qE": "Which milling method has the cutter rotating in the same direction as the table feed, pushing the workpiece down into the table and delivering superior surface finish?",
+          "qK": "커터의 회전 방향과 테이블의 이송 방향이 일치하여 공작물을 테이블로 누르고 정밀한 표면조도를 얻는 절삭법은?",
+          "o": [
+            "Up_Cut_Milling 상향절삭",
+            "Down_Cut_Milling 하향절삭",
+            "Face_Milling 정면절삭",
+            "Side_Milling 측면절삭"
+          ],
+          "a": 1,
+          "eE": "Down-Cut Milling (하향절삭 / Down Milling) feeds with the cutter rotation, exerting a downward clamping vector into the table and yielding clean precision finishes.",
+          "eK": "하향절삭은 공구 회전과 이송 방향이 동일하여 공작물을 아래로 누르며, 마찰이 적고 표면조도가 우수합니다."
+        }
+      ],
+      "4. Master Glossary Flashcards": [
+        {
+          "qE": "Ultra-hard cutting tool material synthesized from Tungsten and Carbon (WC) using powder metallurgy sintering due to tungsten's extremely high melting point.",
+          "qK": "텅스텐의 극도로 높은 융점 때문에 분말야금 소결 방식으로 제조되는 텅스텐-탄소 합금 공구 재료.",
+          "o": [
+            "High_Speed_Steel 고속도강",
+            "Cemented_Carbide 초경합금",
+            "Carbon_Tool_Steel 탄소공구강",
+            "Cast_Iron 주철"
+          ],
+          "a": 1,
+          "eE": "Cemented Carbide (초경합금) combines Tungsten Carbide (WC) grains bound with cobalt under high-temperature powder sintering.",
+          "eK": "초경합금은 텅스텐 카바이드(WC) 분말을 소결하여 만든 고경도 절삭공구 재료입니다."
+        }
+      ]
+    },
+    "Week 12: CNC Machine Tools & Automated Systems (CNC공작기계 및 자동화 시스템)": {
+      "1. Official Class Quizzes": [
+        {
+          "qE": "Which of the following is NOT a recognized necessity or purpose of CNC machine tools?",
+          "qK": "CNC공작기계의 필요성으로 볼 수 없는 것은?",
+          "o": [
+            "Shortened_product_life_cycles 제품 라이프사이클 단축",
+            "Single_variety_mass_production 소품종 대량생산",
+            "Rapid_automation_for_productivity 생산성향상을 위한 급속한 자동화",
+            "High_grade_high_precision_parts 부품의 고급화 및 고정밀화"
+          ],
+          "a": 1,
+          "eE": "CNC machine tools were explicitly developed to master High-Mix Low-Volume Production (다품종 소량생산) where batch sizes are small and designs shift rapidly. Single-variety mass production belongs to older dedicated transfer lines.",
+          "eK": "CNC공작기계는 다품종 소량생산(50~100개 롯트) 체제에 유연하게 대응하기 위해 도입된 것이며, 소품종 대량생산은 전용 트랜스퍼 라인의 특징입니다."
+        },
+        {
+          "qE": "FMS (Flexible Manufacturing System) is an automated system governed by a central computer that integrates CNC machine tools, handling robots, APC (Automatic Pallet Changer), ATC (Automatic Tool Changer), AGV (Automated Guided Vehicle), automated cell-to-cell transfer devices, and automated warehouses. (True/False)",
+          "qK": "FMS(유연생산시스템)CNC공작기계와 핸들링 로봇(Robot), APC(Automatic pallet changer), ATC(Automatic tool changer), 무인 운반차(AGV : Automated guided vehicle), 제품을 셀과 셀에 자동으로 이송 및 공급하는 장치, 자동화된 창고 등을 갖추고 있는 제조공정을 중앙 컴퓨터에서 제어하는 시스템이다. (O/X)",
+          "o": [
+            "True O",
+            "False X"
+          ],
+          "a": 0,
+          "eE": "This statement provides the complete, authoritative industrial definition of a plant-wide Flexible Manufacturing System (FMS / 유연생산시스템) under centralized computer governance.",
+          "eK": "FMS는 중앙 컴퓨터의 총괄 제어 하에 CNC공작기계, 로봇, APC, ATC, AGV, 부품반송장치 및 자동창고를 통합한 종합 유연 자동화 시스템입니다."
+        }
+      ],
+      "2. Learning Material Concepts": [
+        {
+          "qE": "In the structural triad of a CNC system, which component acts as the computational core responsible for coordinate interpolation and servo axis control?",
+          "qK": "CNC 시스템의 3대 구성요소 중 좌표 보간 연산과 서보 모터 위치 제어를 담당하는 핵심 두뇌는?",
+          "o": [
+            "PLC Programmable Logic Control",
+            "NCK Numerical Control Kernel",
+            "MMI Man-Machine Interface",
+            "AGV Automated Guided Vehicle"
+          ],
+          "a": 1,
+          "eE": "The NCK (Numerical Control Kernel / 수치제어 커널) handles mathematical coordinate interpolation, error compensation, and drives the axis servomotors.",
+          "eK": "NCK는 수치제어 커널로서 프로그램 해석, 보간(Interpolation) 연산 및 서보 축 이동 제어를 총괄하는 핵심 장치입니다."
+        }
+      ],
+      "4. Master Glossary Flashcards": [
+        {
+          "qE": "Unmanned, self-driving transport vehicles that carry raw stock, tools, and finished parts along factory floor guidance paths between automated cells.",
+          "qK": "자동화 셀 간에 바닥 유도선을 따라 소재, 공구, 팔레트를 무인으로 이송하는 자율 운반 차량.",
+          "o": [
+            "APC Automatic Pallet Changer",
+            "ATC Automatic Tool Changer",
+            "AGV Automated Guided Vehicle",
+            "DNC Direct Numerical Control"
+          ],
+          "a": 2,
+          "eE": "An AGV (Automated Guided Vehicle / 무인 운반차) automates material handling between machine cells in a smart factory without human drivers.",
+          "eK": "AGV는 FMS 공장 내부에서 가공 소재와 완성품을 자동으로 이송하는 무인 운반차입니다."
+        }
+      ]
+    },
+    "Week 13: CNC Lathe Machining & NC Programming (CNC선반 및 NC프로그래밍)": {
+      "1. Official Class Quizzes": [
+        {
+          "qE": "Which of the following is NOT an advantage of a CNC lathe?",
+          "qK": "CNC선반의 장점으로 볼 수 없는 것은?",
+          "o": [
+            "Mass_production_possible 대량생산이 가능",
+            "Uniform_quality 품질이 균일화",
+            "Low_initial_investment_cost 초기 투자비용이 적다",
+            "Easy_complex_shape_machining 복잡한 형상 가공용이"
+          ],
+          "a": 2,
+          "eE": "CNC lathes require very high initial capital investment and maintenance costs—approximately 10 times higher than conventional manual lathes (범용선반의 10배 전후).",
+          "eK": "CNC선반은 범용선반 가격의 약 10배에 달하므로 초기 투자비용 및 유지관리비가 매우 많이 듭니다."
+        },
+        {
+          "qE": "The headstock (주축대) is the device in a CNC lathe that rotates the workpiece, using a stepless speed changer to rotate the spindle at the required RPM. (True/False)",
+          "qK": "주축대는 CNC선반에서 공작물을 회전시키는 장치이며, 무단 변속 장치에 의하여 필요한 회전수로 주축을 회전시키는 역할을 한다. (O/X)",
+          "o": [
+            "True O",
+            "False X"
+          ],
+          "a": 0,
+          "eE": "The headstock (주축대) houses the spindle and chuck to rotate the workpiece, dynamically varying RPM via an electronic stepless speed changer (무단 변속 장치) for constant cutting speed.",
+          "eK": "주축대는 공작물을 회전시키는 장치이며 무단 변속 장치에 의해 가공 직경에 맞춰 실시간으로 최적의 회전수를 제공합니다."
+        }
+      ],
+      "2. Learning Material Concepts": [
+        {
+          "qE": "What is the standardized address syntax order of a CNC lathe part program block?",
+          "qK": "CNC선반 프로그램 블록의 표준 구성 순서는?",
+          "o": [
+            "N_G_X(U)_Z(W)_F_S_T_M_;",
+            "G_N_F_S_X_Z_T_M_;",
+            "N_M_S_T_G_X_Z_F_;",
+            "G_X_Z_N_F_S_M_T_;"
+          ],
+          "a": 0,
+          "eE": "A standard NC block follows: N (Sequence No.) -> G (Preparatory function) -> X/Z or U/W (Coordinates) -> F (Feed rate) -> S (Spindle speed) -> T (Tool selection) -> M (Auxiliary function) -> ; (End of Block).",
+          "eK": "블록 구성 순서는 N(시퀀스번호) ➔ G(준비기능) ➔ X/Z(좌표어) ➔ F(이송기능) ➔ S(주축기능) ➔ T(공구기능) ➔ M(보조기능) ➔ ;(EOB)입니다."
+        }
+      ],
+      "4. Master Glossary Flashcards": [
+        {
+          "qE": "Unhardened machinable chuck jaws custom-turned directly on the lathe to match the exact diameter of the raw workpiece to ensure concentricity and prevent part marring.",
+          "qK": "동심도를 확보하고 제품 표면 손상을 방지하기 위해 가공물 직경에 맞춰 선반에서 직접 깎아 사용하는 미경화 조.",
+          "o": [
+            "Hard_Jaws 하드 조",
+            "Soft_Jaws 소프트 조",
+            "Scroll_Jaws 스크롤 조",
+            "Magnetic_Jaws 마그네틱 조"
+          ],
+          "a": 1,
+          "eE": "Soft Jaws (소프트 조) are machined on-site to fit the specific curvature of finished parts, eliminating runout and workpiece marks.",
+          "eK": "소프트 조는 공작물의 정밀 고정과 표면 보호를 위해 선반 상에서 직접 성형 가공하여 맞추는 조입니다."
+        }
+      ]
+    },
+    "Week 14: Machining Centers & CAM Systems (머시닝센터 및 CAM가공)": {
+      "1. Official Class Quizzes": [
+        {
+          "qE": "An Automatic Tool Changer (ATC) consists of an ATC arm that changes tools and a tool magazine where many tools are stored, and is a device that calls tools from the magazine using either a sequence type or random type method. (True/False)",
+          "qK": "자동공구교환장치(ATC)는 공구를 교환하는 ATC 아암과 많은 공구가 격납되어 있는 공구 메거진(Tool magazine)으로 구성되어 있으며, 메거진의 공구를 호출하는 방법에는 순차 방식(Sequence type)과 랜덤 방식(Random type)이 있는 장치이다. (O/X)",
+          "o": [
+            "True O",
+            "False X"
+          ],
+          "a": 0,
+          "eE": "An ATC combines an ATC Arm (교환 아암) and a Tool Magazine (공구 매거진), executing automated tool swaps using either physical Sequence or dynamic shortest-path Random retrieval.",
+          "eK": "ATC는 공구 매거진과 ATC 아암으로 구성되어 순차(Sequence) 또는 랜덤(Random) 호출 방식으로 공구를 자동 교환합니다."
+        },
+        {
+          "qE": "Which of the following is NOT an advantage of a CAM program?",
+          "qK": "CAM 프로그램의 장점이 아닌 것은?",
+          "o": [
+            "Difficult_to_create_work_documents 작업문서 생성이 어렵다",
+            "PLM_management_possible PLM(제품라이프사이클 관리)이 가능하다",
+            "DNC_system_integration_possible DNC 시스템과 통합이 가능하다",
+            "Maximizes_equipment_utilization 생산장비 활용 극대화"
+          ],
+          "a": 0,
+          "eE": "One of the greatest industrial benefits of CAM software is automated documentation—it generates tool lists, setup sheets, and operation drawings effortlessly (작업문서 생성이 용이하다/쉽다).",
+          "eK": "CAM 프로그램은 작업 공정표, 공구 목록, 세팅 시트 등의 작업문서 생성을 자동화하여 매우 쉽게 만들어 줍니다."
+        }
+      ],
+      "2. Learning Material Concepts": [
+        {
+          "qE": "Which machine tool integrates the 3 traditional processes of milling, drilling, and boring into a single setup with an Automatic Tool Changer?",
+          "qK": "밀링, 드릴링, 보링의 3대 가공 기능을 자동공구교환장치(ATC)와 함께 1회의 세팅으로 통합 수행하는 공작기계는?",
+          "o": [
+            "CNC_Lathe CNC선반",
+            "Machining_Center 머시닝센터 (MCT)",
+            "Planer 플레이너",
+            "Grinding_Machine 연삭기"
+          ],
+          "a": 1,
+          "eE": "A Machining Center (머시닝센터 / MCT) consolidates milling, drilling, and boring operations under automatic multi-axis CNC control.",
+          "eK": "머시닝센터(MCT)는 밀링, 드릴링, 보링 기능을 하나의 공작기계에 집약하여 다공정 가공을 실현한 기계입니다."
+        }
+      ],
+      "4. Master Glossary Flashcards": [
+        {
+          "qE": "High-precision rotary-to-linear mechanical drive mechanism utilizing recirculating ball bearings to smoothly translate servomotor torque into table feed motion without backlash.",
+          "qK": "백래시 없이 서보 모터의 회전 운동을 테이블의 정밀 직선 이송 운동으로 변환하는 순환 볼 베어링 이송 기구.",
+          "o": [
+            "Lead_Screw 리드 스크루",
+            "Ball_Screw 볼 스크루",
+            "Timing_Belt 타이밍 벨트",
+            "Rack_and_Pinion 랙과 피니언"
+          ],
+          "a": 1,
+          "eE": "Ball Screws (볼 스크루) drive the X, Y, and Z tables of CNC and machining centers with high rigidity and minimal rolling friction.",
+          "eK": "볼 스크루는 강구(Ball)의 구름 접촉을 통해 고정밀, 저마찰로 테이블을 구동하는 핵심 이송 기구입니다."
+        }
+      ]
+    }
+  }
+}

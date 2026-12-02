@@ -1,0 +1,82 @@
+{
+  "id": "./",
+  "name": "Global U반 Study Space — Y1 Masters",
+  "short_name": "MAIA Y1",
+  "description": "Global U반 Y1 Masters Study Space — Offline review & explainers by My Augmented Intelligence Assistant.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Organisational Thinking",
+      "short_name": "Org. Thinkin",
+      "url": "./index.html#org-thinking-main",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Basic Mechanics",
+      "short_name": "Basic Mech.",
+      "url": "./index.html#basic-mechanics-main",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "AutoCAD Y1",
+      "short_name": "AutoCAD Y1",
+      "url": "./index.html#autocad-y1-main",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "TOPIK 2nd Sem",
+      "short_name": "TOPIK 2nd Se",
+      "url": "./index.html#topik-2nd-sem-main",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

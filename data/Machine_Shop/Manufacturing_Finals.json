@@ -1,0 +1,1614 @@
+[
+  {
+    "qNum": "Q1",
+    "qEn": "Which of the following is the least relevant criterion for selecting a measuring instrument?",
+    "qKo": "다음 측정기를 선택하는 기준 중 거리가 가장 먼 것은?",
+    "options": [
+      {
+        "en": "Tolerance size",
+        "ko": "공차의 크기",
+        "correct": false
+      },
+      {
+        "en": "Quantity of objects to measure",
+        "ko": "측정할 물체의 수량",
+        "correct": false
+      },
+      {
+        "en": "Measurement limit",
+        "ko": "측정 한계",
+        "correct": false
+      },
+      {
+        "en": "Hardness of the object",
+        "ko": "측정물의 경도",
+        "correct": true
+      }
+    ],
+    "expEn": "Selection criteria depend on tolerance size, quantity of workpieces, and measurement method.",
+    "expKo": "측정기의 선택기준은 공차의 크기, 공작물의 수량, 측정방법에 따라 다릅니다.",
+    "mnEn": "Hardness is Hard to measure, so ignore it for selection.",
+    "mnKo": "경도는 측정 기준에서 제외해라."
+  },
+  {
+    "qNum": "Q2",
+    "qEn": "If a workpiece is rotated on a V-block and the dial gauge shows a 0.5mm difference, what is the roundness?",
+    "qKo": "V블록 위에 측정물을 올려놓은 뒤 회전하였더니 다이얼 게이지의 눈금에 0.5mm의 차이가 있었다면 그 진원도는 얼마인가?",
+    "options": [
+      {
+        "en": "0.25mm",
+        "ko": "0.25mm",
+        "correct": true
+      },
+      {
+        "en": "0.5mm",
+        "ko": "0.5mm",
+        "correct": false
+      },
+      {
+        "en": "1.0mm",
+        "ko": "1.0mm",
+        "correct": false
+      },
+      {
+        "en": "5mm",
+        "ko": "5mm",
+        "correct": false
+      }
+    ],
+    "expEn": "Roundness = Dial gauge reading ÷ 2 = 0.5 ÷ 2 = 0.25 mm.",
+    "expKo": "진원도 = 다이얼 게이지의 눈금값 ÷ 2 = 0.5 ÷ 2 = 0.25 mm",
+    "mnEn": "Roundness is cut in half.",
+    "mnKo": "진원도는 반으로 나눈다."
+  },
+  {
+    "qNum": "Q3",
+    "qEn": "Which is NOT a method for measuring roundness with a dial gauge?",
+    "qKo": "다음 보기 중 다이얼 게이지에 대한 진원도 측정 방법이 아닌 것은?",
+    "options": [
+      {
+        "en": "3-point method",
+        "ko": "3점법",
+        "correct": false
+      },
+      {
+        "en": "2-wire method",
+        "ko": "2침법",
+        "correct": true
+      },
+      {
+        "en": "Radius method",
+        "ko": "반지름법",
+        "correct": false
+      },
+      {
+        "en": "Diameter method",
+        "ko": "지름법",
+        "correct": false
+      }
+    ],
+    "expEn": "Roundness measurement methods include the diameter method, radius method, and 3-point method. The best method is the radius method.",
+    "expKo": "진원도 측정방법에는 지름법, 반지름법, 3점법의 3종류가 있으며, 가장 좋은 방법은 반지름법을 사용한다.",
+    "mnEn": "Wires are for threads, not circles.",
+    "mnKo": "침법은 나사에 쓰고 원에는 안 쓴다."
+  },
+  {
+    "qNum": "Q4",
+    "qEn": "What measurement CANNOT usually be done with a vernier caliper?",
+    "qKo": "보통 버니어 캘리퍼스로 할 수 없는 측정은?",
+    "options": [
+      {
+        "en": "Outside measurement",
+        "ko": "외측측정",
+        "correct": false
+      },
+      {
+        "en": "Effective diameter measurement",
+        "ko": "유효경측정",
+        "correct": true
+      },
+      {
+        "en": "Narrow width outside measurement",
+        "ko": "좁은폭의 외측 측정",
+        "correct": false
+      },
+      {
+        "en": "Inside measurement",
+        "ko": "내측 측정",
+        "correct": false
+      }
+    ],
+    "expEn": "A vernier caliper measures thickness, width, depth, and diameters of spheres and holes.",
+    "expKo": "버니어 캘리퍼스는 공작물의 두께, 폭, 깊이를 측정하며 구와 구멍의 지름도 측정한다.",
+    "mnEn": "Vernier lacks effect on threads.",
+    "mnKo": "버니어는 유효경 측정에 무효하다."
+  },
+  {
+    "qNum": "Q5",
+    "qEn": "Which measuring instrument is built according to Abbe's principle?",
+    "qKo": "다음 측정기 중 아베의 원리에 맞는 구조를 갖고 있는 것은?",
+    "options": [
+      {
+        "en": "Height gauge",
+        "ko": "하이트 게이지",
+        "correct": false
+      },
+      {
+        "en": "Outside micrometer",
+        "ko": "외경 마이크로미터",
+        "correct": true
+      },
+      {
+        "en": "Dial gauge",
+        "ko": "다이얼 게이지",
+        "correct": false
+      },
+      {
+        "en": "Vernier caliper",
+        "ko": "버니어 캘리퍼스",
+        "correct": false
+      }
+    ],
+    "expEn": "Abbe's principle: The sample to be measured and the standard scale must be aligned on the same axis in the measurement direction.",
+    "expKo": "아베의 원리: 측정하려는 시료와 표준자는 측정방향에 있어서 동일 축선상의 일직선상에 배치하여야 한다.",
+    "mnEn": "Abbe is outside.",
+    "mnKo": "아베는 바깥에 있다."
+  },
+  {
+    "qNum": "Q6",
+    "qEn": "Which of the following is a comparative measuring instrument?",
+    "qKo": "다음 중 비교 측정기에 해당되는 것은?",
+    "options": [
+      {
+        "en": "Vernier caliper",
+        "ko": "버니어 캘리퍼스",
+        "correct": false
+      },
+      {
+        "en": "Micrometer",
+        "ko": "마이크로미터",
+        "correct": false
+      },
+      {
+        "en": "Dial gauge",
+        "ko": "다이얼 게이지",
+        "correct": true
+      },
+      {
+        "en": "Block gauge",
+        "ko": "블록 게이지",
+        "correct": false
+      }
+    ],
+    "expEn": "A comparative measuring instrument determines the actual dimension by measuring the difference between the standard dimension and the actual object.",
+    "expKo": "비교 측정기란 실물의 치수와 표준치수의 차를 측정해서 실물의 치수를 알아내는 것으로, 다이얼 게이지는 비교 측정기로 쓰인다.",
+    "mnEn": "Dial to Compare.",
+    "mnKo": "비교할 땐 다이얼."
+  },
+  {
+    "qNum": "Q7",
+    "qEn": "If the main scale is 1mm and the vernier scale divides 39mm into 20 equal parts, what is the minimum scale?",
+    "qKo": "버니어 캘리퍼스에서 어미자의 눈금이 1mm일 때 아들자의 눈금이 39mm를 20등분할 때 최소 눈금은?",
+    "options": [
+      {
+        "en": "0.01mm",
+        "ko": "0.01",
+        "correct": false
+      },
+      {
+        "en": "0.05mm",
+        "ko": "0.05",
+        "correct": true
+      },
+      {
+        "en": "0.1mm",
+        "ko": "0.1",
+        "correct": false
+      },
+      {
+        "en": "0.2mm",
+        "ko": "0.2",
+        "correct": false
+      }
+    ],
+    "expEn": "Minimum scale = Main scale reading ÷ Divisions = 1 ÷ 20 = 0.05 mm.",
+    "expKo": "최소눈금 = 어미자의 눈금 ÷ 등분 = 1 ÷ 20 = 0.05 mm",
+    "mnEn": "One over twenty is point zero five.",
+    "mnKo": "이십분의 일은 영점영오."
+  },
+  {
+    "qNum": "Q8",
+    "qEn": "If micrometer spindle screw pitch is 0.5mm and the thimble has 100 divisions, what is the minimum scale?",
+    "qKo": "마이크로미터 스핀들 나사의 피치가 0.5mm이고, 딤블을 100등분하였다면 최소 눈금은?",
+    "options": [
+      {
+        "en": "0.01mm",
+        "ko": "0.01mm",
+        "correct": false
+      },
+      {
+        "en": "0.001mm",
+        "ko": "0.001mm",
+        "correct": false
+      },
+      {
+        "en": "0.05mm",
+        "ko": "0.05mm",
+        "correct": false
+      },
+      {
+        "en": "0.005mm",
+        "ko": "0.005mm",
+        "correct": true
+      }
+    ],
+    "expEn": "Minimum value = Screw pitch ÷ Thimble divisions = 0.5 ÷ 100 = 0.005 mm.",
+    "expKo": "최소값 = 나사의 피치 ÷ 딤블의 등분수 = 0.5 ÷ 100 = 0.005 mm",
+    "mnEn": "Half a mil over hundred.",
+    "mnKo": "백분의 영점오는 영점영영오."
+  },
+  {
+    "qNum": "Q9",
+    "qEn": "Which is an INCORRECT explanation for storing a micrometer?",
+    "qKo": "마이크로미터의 보관에 대한 다음 설명이 틀린 것은?",
+    "options": [
+      {
+        "en": "Turn the ratchet stop to keep the anvil and spindle measuring faces tightly pressed together.",
+        "ko": "래칫 스톱을 돌려 일정한 압력으로 앤빌과 스핀들 측정면을 밀착시켜 둔다.",
+        "correct": true
+      },
+      {
+        "en": "Apply oil and keep it in a wooden box.",
+        "ko": "기름을 발라 나무상자에 넣어둔다.",
+        "correct": false
+      },
+      {
+        "en": "Keep in a place free from moisture and dust.",
+        "ko": "습기와 먼지가 없는 장소에 둔다.",
+        "correct": false
+      },
+      {
+        "en": "Keep in a vibration-free place avoiding direct sunlight.",
+        "ko": "직사광선을 피하여 진동이 없는 장소에 둔다.",
+        "correct": false
+      }
+    ],
+    "expEn": "They should be kept slightly apart to prevent thermal expansion damage.",
+    "expKo": "열팽창으로 인한 손상을 막기 위해 측정면을 살짝 띄워 보관해야 합니다.",
+    "mnEn": "Give it space.",
+    "mnKo": "공간을 줘라."
+  },
+  {
+    "qNum": "Q10",
+    "qEn": "Which instrument is used ONLY for measuring inner diameters?",
+    "qKo": "다음 중 안지름 측정에만 이용되는 측정기는 어느 것인가?",
+    "options": [
+      {
+        "en": "Cylinder gauge",
+        "ko": "실린더 게이지",
+        "correct": true
+      },
+      {
+        "en": "Vernier caliper",
+        "ko": "버니어 캘리퍼스",
+        "correct": false
+      },
+      {
+        "en": "Length measuring machine",
+        "ko": "측장기",
+        "correct": false
+      },
+      {
+        "en": "Block gauge",
+        "ko": "블록 게이지",
+        "correct": false
+      }
+    ],
+    "expEn": "Cylinder gauge is used specifically for internal diameters.",
+    "expKo": "실린더 게이지는 안지름 측정 전용입니다.",
+    "mnEn": "Cylinders go inside.",
+    "mnKo": "실린더는 안으로."
+  },
+  {
+    "qNum": "Q11",
+    "qEn": "What CANNOT be measured using an autocollimator?",
+    "qKo": "오토 콜리메이터를 이용하여 측정할 수 없는 것은?",
+    "options": [
+      {
+        "en": "Hole position",
+        "ko": "구멍의 위치",
+        "correct": true
+      },
+      {
+        "en": "Parallelism",
+        "ko": "평행도",
+        "correct": false
+      },
+      {
+        "en": "Squareness",
+        "ko": "직각도",
+        "correct": false
+      },
+      {
+        "en": "Runout of the cross-section",
+        "ko": "단면의 흔들림",
+        "correct": false
+      }
+    ],
+    "expEn": "An autocollimator is an optical instrument that measures micro-angles, flatness, squareness, parallelism, and minute variations.",
+    "expKo": "오토 콜리메이터는 미소각을 측정하는 광학적 측정기로서 평면도, 직각도, 평행도 등을 측정한다.",
+    "mnEn": "Auto doesn't know where the hole is.",
+    "mnKo": "오토는 구멍 위치를 모른다."
+  },
+  {
+    "qNum": "Q12",
+    "qEn": "Which instrument optically magnifies the minute movements of the measuring contact?",
+    "qKo": "측정자의 미소한 움직임을 광학적으로 확대하여 측정하는 측정기는?",
+    "options": [
+      {
+        "en": "Toolmaker's microscope",
+        "ko": "공구현미경",
+        "correct": false
+      },
+      {
+        "en": "Minimeter",
+        "ko": "미니 미터",
+        "correct": false
+      },
+      {
+        "en": "Optimeter",
+        "ko": "옵티미터",
+        "correct": true
+      },
+      {
+        "en": "Electric micrometer",
+        "ko": "전기 마이크로미터",
+        "correct": false
+      }
+    ],
+    "expEn": "Optimeter optically magnifies micro ranges.",
+    "expKo": "옵티미터: 광학적으로 미소범위를 확대",
+    "mnEn": "Opti for Optics.",
+    "mnKo": "옵티는 광학."
+  },
+  {
+    "qNum": "Q13",
+    "qEn": "If the measured value is 55.25mm with a height gauge having a +50µm error, what is the true value?",
+    "qKo": "오차가 +50µm인 하이트 게이지로 측정한 결과 55.25mm의 측정값을 얻었다면 실제값은 몇 mm 인가?",
+    "options": [
+      {
+        "en": "55.30",
+        "ko": "55.30",
+        "correct": false
+      },
+      {
+        "en": "55.40",
+        "ko": "55.40",
+        "correct": false
+      },
+      {
+        "en": "55.20",
+        "ko": "55.20",
+        "correct": true
+      },
+      {
+        "en": "55.25",
+        "ko": "55.25",
+        "correct": false
+      }
+    ],
+    "expEn": "Error = Measured value - True value. Therefore, 0.050 mm = 55.25 mm - x, so x = 55.20 mm.",
+    "expKo": "오차 = 측정값 - 실제값. 0.050 = 55.25 - x 이므로 x = 55.20 mm",
+    "mnEn": "Subtract the extra.",
+    "mnKo": "과한 오차는 빼라."
+  },
+  {
+    "qNum": "Q14",
+    "qEn": "Which is NOT a surface roughness measurement method?",
+    "qKo": "표면거칠기의 측정법이 아닌 것은?",
+    "options": [
+      {
+        "en": "Stylus method",
+        "ko": "촉침법",
+        "correct": false
+      },
+      {
+        "en": "Light section method",
+        "ko": "광절단법",
+        "correct": false
+      },
+      {
+        "en": "Light wave interference method",
+        "ko": "광파간섭법",
+        "correct": false
+      },
+      {
+        "en": "3-wire method",
+        "ko": "삼침법",
+        "correct": true
+      }
+    ],
+    "expEn": "Surface roughness inspection includes the Stylus method, Light section method, and Light wave interference method.",
+    "expKo": "표면거칠기의 검사에는 촉침법, 광선 절단법, 광선 반사법 등이 있다.",
+    "mnEn": "Wires are for threads, not surfaces.",
+    "mnKo": "삼침법은 나사용."
+  },
+  {
+    "qNum": "Q15",
+    "qEn": "Which gauge is widely used to indicate wire diameter and sheet metal thickness?",
+    "qKo": "선재의 지름 및 금속판재 두께를 표시할 때 널리 사용되는 게이지는 어느 것인가?",
+    "options": [
+      {
+        "en": "Wire gauge",
+        "ko": "와이어 게이지",
+        "correct": true
+      },
+      {
+        "en": "Dial gauge",
+        "ko": "다이얼 게이지",
+        "correct": false
+      },
+      {
+        "en": "Block gauge",
+        "ko": "블록 게이지",
+        "correct": false
+      },
+      {
+        "en": "Drill gauge",
+        "ko": "드릴 게이지",
+        "correct": false
+      }
+    ],
+    "expEn": "Wire gauges measure the thickness of steel wire and thin steel plates.",
+    "expKo": "와이어 게이지: 철강선의 굵기 및 얇은 강판의 두께 측정",
+    "mnEn": "Wire for wire.",
+    "mnKo": "선은 와이어로."
+  },
+  {
+    "qNum": "Q16",
+    "qEn": "Which is an INCORRECT statement about a sine bar?",
+    "qKo": "사인 바에 관하여 틀린 설명은 다음 중 어느 것인가?",
+    "options": [
+      {
+        "en": "Both rollers are parallel to the measuring face of the square and the distance between roller centers is constant.",
+        "ko": "양 롤러는 직각자의 측정면에 평행이고 롤러 중심 사이의 거리가 일정하다.",
+        "correct": false
+      },
+      {
+        "en": "It is a method to directly find the height by calculating the height into an angle using the sine function of a right triangle.",
+        "ko": "직각삼각형의 삼각함수에 의하여 높이를 각도로 계산하여 직접적으로 높이를 구하는 방법이다.",
+        "correct": true
+      },
+      {
+        "en": "The flatness of the top surface, roller dimensions, and roundness must be accurate, and the roller centerline must be parallel to the top surface.",
+        "ko": "윗면의 평면도, 롤러의 치수 및 진원도가 정확해야 하며 롤러 중심선이 윗면과 평행해야 한다.",
+        "correct": false
+      },
+      {
+        "en": "It consists of cylindrical rollers of the same size supporting both ends of the square.",
+        "ko": "직각자의 양끝을 지지하는 같은 크기의 원통 롤러로 구성되어 정해져 있다.",
+        "correct": false
+      }
+    ],
+    "expEn": "It indirectly calculates angles using trigonometric functions.",
+    "expKo": "직각 삼각형에 삼각함수에 의하여 높이를 각도로 계산하여 간접적으로 각도를 구하는 방법이다.",
+    "mnEn": "Sine is an angle, not height.",
+    "mnKo": "사인은 각도다."
+  },
+  {
+    "qNum": "Q17",
+    "qEn": "What is the most suitable finishing method for block gauges?",
+    "qKo": "블록 게이지를 다듬질 가공할 때에 가장 적당한 방법은?",
+    "options": [
+      {
+        "en": "Honing",
+        "ko": "호닝",
+        "correct": false
+      },
+      {
+        "en": "Lapping",
+        "ko": "래핑",
+        "correct": true
+      },
+      {
+        "en": "Buffing",
+        "ko": "버핑",
+        "correct": false
+      },
+      {
+        "en": "Super finishing",
+        "ko": "수퍼 피니싱",
+        "correct": false
+      }
+    ],
+    "expEn": "Block gauges are processed using the dry lapping method.",
+    "expKo": "블록 게이지는 래핑의 건식법에 의하여 가공된다.",
+    "mnEn": "Lap the block.",
+    "mnKo": "블록을 래핑해라."
+  },
+  {
+    "qNum": "Q18",
+    "qEn": "Which is NOT a method for measuring the effective diameter of an external thread?",
+    "qKo": "숫나사 측정법 중 유효지름을 측정하는 방법이 아닌 것은?",
+    "options": [
+      {
+        "en": "Thread micrometer method",
+        "ko": "나사 마이크로미터에 의한 방법",
+        "correct": false
+      },
+      {
+        "en": "3-wire method",
+        "ko": "삼선법",
+        "correct": false
+      },
+      {
+        "en": "Screen method",
+        "ko": "스크린에 의한 방법",
+        "correct": true
+      },
+      {
+        "en": "Optical instrument method",
+        "ko": "광학적 측정기에 의한 방법",
+        "correct": false
+      }
+    ],
+    "expEn": "Measurement methods for thread effective diameter: Toolmaker's microscope/Projector, Thread micrometer, and 3-wire method.",
+    "expKo": "나사의 유효지름 측정: 공구 현미경 및 투영기, 나사 마이크로미터, 삼침법.",
+    "mnEn": "Screens can't feel threads.",
+    "mnKo": "스크린은 유효하지 않음."
+  },
+  {
+    "qNum": "Q19",
+    "qEn": "Which instrument can measure major diameter, minor diameter, effective diameter, thread angle, and pitch altogether?",
+    "qKo": "나사의 바깥지름, 골지름, 유효지름, 나사산의 각도, 피치를 모두 측정할 수 있는 측정기 또는 측정 방법은 다음 중 어느 것이 가장 좋은가?",
+    "options": [
+      {
+        "en": "Toolmaker's microscope",
+        "ko": "공구 현미경",
+        "correct": true
+      },
+      {
+        "en": "3-wire method",
+        "ko": "삼침법",
+        "correct": false
+      },
+      {
+        "en": "Thread micrometer",
+        "ko": "나사 마이크로미터",
+        "correct": false
+      },
+      {
+        "en": "Vernier caliper",
+        "ko": "버니어 캘리퍼스",
+        "correct": false
+      }
+    ],
+    "expEn": "A toolmaker's microscope is used for length and angle measurement, especially convenient for cutting tools like taps, milling cutters, hobs, and reamers.",
+    "expKo": "공구 현미경은 길이 측정, 각도 측정 등에 사용되며 특히 절삭공구의 측정에 편리하다.",
+    "mnEn": "Toolmaker sees all.",
+    "mnKo": "공구현미경은 다 본다."
+  },
+  {
+    "qNum": "Q20",
+    "qEn": "Which is an incorrect use case for a test indicator?",
+    "qKo": "테스트 인디케이터의 사용 목적 중 옳지 않은 것은?",
+    "options": [
+      {
+        "en": "Flatness measurement",
+        "ko": "평면도 측정",
+        "correct": false
+      },
+      {
+        "en": "Comparative measurement",
+        "ko": "비교 측정",
+        "correct": false
+      },
+      {
+        "en": "Diameter measurement",
+        "ko": "지름 측정",
+        "correct": true
+      },
+      {
+        "en": "Parallelism measurement",
+        "ko": "평행도 측정",
+        "correct": false
+      }
+    ],
+    "expEn": "Test indicators are used for comparative measurement, flatness, parallelism, roundness, straightness, etc.",
+    "expKo": "테스트 인디케이터로 비교측정 및 평면도, 평행도, 진원도, 진직도 등을 측정할 수 있다.",
+    "mnEn": "Indicators test, they don't size.",
+    "mnKo": "인디케이터는 지름용이 아님."
+  },
+  {
+    "qNum": "Q21",
+    "qEn": "What is NOT a target for thread measurement?",
+    "qKo": "나사의 측정대상이 아닌 것은?",
+    "options": [
+      {
+        "en": "Effective diameter",
+        "ko": "유효지름",
+        "correct": false
+      },
+      {
+        "en": "Lead angle",
+        "ko": "리드각",
+        "correct": true
+      },
+      {
+        "en": "Thread angle",
+        "ko": "산의 각도",
+        "correct": false
+      },
+      {
+        "en": "Pitch",
+        "ko": "피치",
+        "correct": false
+      }
+    ],
+    "expEn": "Thread measurement targets include: major/minor diameter, effective diameter, pitch, lead, and thread angle.",
+    "expKo": "나사의 측정대상: 수나사의 바깥지름, 암나사의 골지름, 유효지름, 피치, 리드, 산의 각도.",
+    "mnEn": "Lead is a result, not the target.",
+    "mnKo": "리드각은 대상이 아님."
+  },
+  {
+    "qNum": "Q22",
+    "qEn": "How many degrees is 1 radian?",
+    "qKo": "각도의 단위인 1라디안은 몇도인가?",
+    "options": [
+      {
+        "en": "60°",
+        "ko": "60°",
+        "correct": false
+      },
+      {
+        "en": "90°",
+        "ko": "90°",
+        "correct": false
+      },
+      {
+        "en": "59.29578°",
+        "ko": "59.29578°",
+        "correct": false
+      },
+      {
+        "en": "57.29578°",
+        "ko": "57.29578°",
+        "correct": true
+      }
+    ],
+    "expEn": "1 radian = 180 / pi = 57.29578 degrees.",
+    "expKo": "1라디안 = 180 / 파이 = 57.29578도.",
+    "mnEn": "57 degrees of rad.",
+    "mnKo": "57도의 라디안."
+  },
+  {
+    "qNum": "Q23",
+    "qEn": "Above what angle does a sine bar produce large errors?",
+    "qKo": "사인 바로 각도를 측정할 때 몇 도를 넘으면 오차가 많게 되는가?",
+    "options": [
+      {
+        "en": "10°",
+        "ko": "10°",
+        "correct": false
+      },
+      {
+        "en": "20°",
+        "ko": "20°",
+        "correct": false
+      },
+      {
+        "en": "30°",
+        "ko": "30°",
+        "correct": false
+      },
+      {
+        "en": "45°",
+        "ko": "45°",
+        "correct": true
+      }
+    ],
+    "expEn": "It calculates angles using trigonometric functions. It cannot be used if the angle exceeds 45°.",
+    "expKo": "삼각함수에 의해 각도를 구한다. 45°가 넘으면 사용하지 못한다.",
+    "mnEn": "Stop at 45.",
+    "mnKo": "45도에서 멈춰라."
+  },
+  {
+    "qNum": "Q24",
+    "qEn": "Which is an INCORRECT feature of an air micrometer?",
+    "qKo": "공기 마이크로미터의 특징 중 옳지 않은 것은?",
+    "options": [
+      {
+        "en": "Relatively easy to obtain high magnification (5000~10000x).",
+        "ko": "비교적 간단히 교배율(5000~10000배)을 얻을 수 있다.",
+        "correct": false
+      },
+      {
+        "en": "Non-contact measurement is possible.",
+        "ko": "무접촉 시의 측정이 가능하다.",
+        "correct": false
+      },
+      {
+        "en": "Simultaneous measurement of multiple dimensions is impossible.",
+        "ko": "많은 치수의 동시 측정은 불가능하다.",
+        "correct": true
+      },
+      {
+        "en": "Measurement of inner diameter is possible.",
+        "ko": "안지름의 측정은 가능하다.",
+        "correct": false
+      }
+    ],
+    "expEn": "It CAN easily measure multiple locations of a single workpiece simultaneously on one face.",
+    "expKo": "1개의 피측정물의 여러 곳을 1면에 동시 측정 가능하다.",
+    "mnEn": "Air goes everywhere at once.",
+    "mnKo": "공기는 동시에 간다."
+  },
+  {
+    "qNum": "Q25",
+    "qEn": "What grade is used for standard reference block gauges?",
+    "qKo": "표준용 블록 게이지의 정도 검사에서 사용되는 등급은?",
+    "options": [
+      {
+        "en": "Grade 00",
+        "ko": "00급",
+        "correct": false
+      },
+      {
+        "en": "Grade 0",
+        "ko": "0급",
+        "correct": true
+      },
+      {
+        "en": "Grade 1",
+        "ko": "1급",
+        "correct": false
+      },
+      {
+        "en": "Grade 2",
+        "ko": "2급",
+        "correct": false
+      }
+    ],
+    "expEn": "Reference grade is 00. Standard grade is 0.",
+    "expKo": "참조용은 00급, 표준용은 0급이다.",
+    "mnEn": "Standard is zero.",
+    "mnKo": "표준은 0급."
+  },
+  {
+    "qNum": "Q26",
+    "qEn": "What steel are files, hacksaw blades, and chisels mostly made of in hand finishing?",
+    "qKo": "수기가공에서 사용하는 줄, 쇠톱날, 정 등은 주로 무슨 강으로 만드는가?",
+    "options": [
+      {
+        "en": "Carbon steel for machine structural use",
+        "ko": "기계 구조용 탄소강",
+        "correct": false
+      },
+      {
+        "en": "Carbon steel",
+        "ko": "탄소강",
+        "correct": false
+      },
+      {
+        "en": "Carbon tool steel",
+        "ko": "탄소 공구강",
+        "correct": true
+      },
+      {
+        "en": "High-speed steel",
+        "ko": "고속도강",
+        "correct": false
+      }
+    ],
+    "expEn": "Contains 0.6~1.5% carbon; when quenched and tempered, strength and hardness increase, making it suitable for files, saw blades, chisels.",
+    "expKo": "탄소공구강은 담금질하여 뜨임열처리하면 강도와 경도가 높아 절삭공구로 쓰인다.",
+    "mnEn": "Tools need carbon.",
+    "mnKo": "공구는 탄소가 필요해."
+  },
+  {
+    "qNum": "Q27",
+    "qEn": "Which is NOT a method of filing a flat surface?",
+    "qKo": "평면에 줄질하는 방법을 분류할 때, 그 종류에 해당되지 않는 것은?",
+    "options": [
+      {
+        "en": "Straight filing",
+        "ko": "직진법",
+        "correct": false
+      },
+      {
+        "en": "Backward method",
+        "ko": "후진법",
+        "correct": true
+      },
+      {
+        "en": "Diagonal filing",
+        "ko": "사진법",
+        "correct": false
+      },
+      {
+        "en": "Transverse filing",
+        "ko": "병진법",
+        "correct": false
+      }
+    ],
+    "expEn": "Types of filing include Straight filing, Diagonal filing, and Transverse filing.",
+    "expKo": "줄질 방법에는 직진법, 사진법, 횡진법(병진법) 등이 있다.",
+    "mnEn": "Don't file backwards.",
+    "mnKo": "뒤로 줄질하지 마라."
+  },
+  {
+    "qNum": "Q28",
+    "qEn": "How is file tooth size measured?",
+    "qKo": "줄 눈금의 크기가 맞는 것은?",
+    "options": [
+      {
+        "en": "Number of teeth per 1 inch",
+        "ko": "1inch에 대한 눈금 수",
+        "correct": true
+      },
+      {
+        "en": "Size of teeth within 1 inch",
+        "ko": "1inch 내에 있는 눈금의 크기",
+        "correct": false
+      },
+      {
+        "en": "Number of files per 1 mm",
+        "ko": "1mm에 대한 줄의 수",
+        "correct": false
+      },
+      {
+        "en": "Number of files within 1 mm²",
+        "ko": "1mm2 내에 있는 줄의 수",
+        "correct": false
+      }
+    ],
+    "expEn": "File size is commonly based on teeth per inch.",
+    "expKo": "줄 눈의 크기는 인치당 눈금 수로 표시합니다.",
+    "mnEn": "Teeth per inch.",
+    "mnKo": "인치당 눈금."
+  },
+  {
+    "qNum": "Q29",
+    "qEn": "What is the correct order of tool usage in hand finishing?",
+    "qKo": "손다듬질작업에서 공구를 사용하는 순서로서 가장 알맞는 것은?",
+    "options": [
+      {
+        "en": "File → Scraper → Hacksaw → Chisel",
+        "ko": "줄 → 스크레이퍼 → 쇠톱 → 정",
+        "correct": false
+      },
+      {
+        "en": "Hacksaw → Chisel → File → Scraper",
+        "ko": "쇠톱 → 정 → 줄 → 스크레이퍼",
+        "correct": true
+      },
+      {
+        "en": "Scraper → Chisel → Hacksaw → File",
+        "ko": "스크레이퍼 → 정 → 쇠톱 → 줄",
+        "correct": false
+      },
+      {
+        "en": "Chisel → File → Scraper → Hacksaw",
+        "ko": "정 → 줄 → 스크레이퍼 → 쇠톱",
+        "correct": false
+      }
+    ],
+    "expEn": "Complete order is: Punch → Drill → Hacksaw → Chisel → File → Scraper.",
+    "expKo": "손다듬질 작업 시 공구 사용 순서: 펀치 → 드릴 → 쇠톱 → 정 → 줄 → 스크레이퍼",
+    "mnEn": "Saw, Chisel, File, Scrape.",
+    "mnKo": "톱정줄스."
+  },
+  {
+    "qNum": "Q30",
+    "qEn": "Which hand tool description is INCORRECT?",
+    "qKo": "다음 수기 가공 시에 사용하는 각 공구 중 그 용도의 설명이 틀린 것은?",
+    "options": [
+      {
+        "en": "Scraper: Used to finish flat or curved surfaces more precisely after filing.",
+        "ko": "스크레이퍼 : 줄질작업 후 더욱 정밀한 평면 또는 곡면으로 다듬질할 때 사용한다.",
+        "correct": false
+      },
+      {
+        "en": "Surface gauge: Used for drawing parallel lines on the workpiece or as a reference during lathe work.",
+        "ko": "서피스 게이지 : 공작물에 평행선을 긋거나 선반작업 시 기준용으로 사용한다.",
+        "correct": false
+      },
+      {
+        "en": "Screw jack: Used to fix the workpiece and adjust height.",
+        "ko": "나사식 잭 : 가공물을 고정할 때 및 높이를 조정할 때에 사용한다.",
+        "correct": false
+      },
+      {
+        "en": "Clamp: A tool to machine holes more precisely since drilled holes do not have high precision.",
+        "ko": "클램프 : 드릴로 뚫은 구멍은 정밀도가 높지 못하므로 구멍을 더 정밀하게 가공하는 공구이다.",
+        "correct": true
+      }
+    ],
+    "expEn": "A clamp is used for fixing the workpiece, not making holes precise.",
+    "expKo": "클램프는 가공물의 고정에 사용한다.",
+    "mnEn": "Clamps hold, reamers make holes.",
+    "mnKo": "클램프는 고정만."
+  },
+  {
+    "qNum": "Q31",
+    "qEn": "Which tool is used to cut internal threads in a drilled hole?",
+    "qKo": "드릴로 뚫은 구멍에 암나사를 내는 데 쓰이는 공구는?",
+    "options": [
+      {
+        "en": "Counterbore",
+        "ko": "카운터 보어",
+        "correct": false
+      },
+      {
+        "en": "Reamer",
+        "ko": "리머",
+        "correct": false
+      },
+      {
+        "en": "Tap",
+        "ko": "탭",
+        "correct": true
+      },
+      {
+        "en": "Die",
+        "ko": "다이스",
+        "correct": false
+      }
+    ],
+    "expEn": "Use a tap for cutting internal threads, and a die for cutting external threads.",
+    "expKo": "암나사를 가공시 탭을 쓰고, 수나사를 가공시 다이스를 사용한다.",
+    "mnEn": "Tap the inside.",
+    "mnKo": "안을 탭해라."
+  },
+  {
+    "qNum": "Q32",
+    "qEn": "Which is the LEAST likely cause of a tap breaking?",
+    "qKo": "다음 중 탭이 부러지는 원인으로 가장 관계가 적은 것은?",
+    "options": [
+      {
+        "en": "When the tap has a higher hardness than the material",
+        "ko": "소재보다 경도가 높을 때",
+        "correct": true
+      },
+      {
+        "en": "When excessive force is applied to the tap handle",
+        "ko": "탭 핸들에 과도한 힘을 줄 때",
+        "correct": false
+      },
+      {
+        "en": "When the tap hits the bottom of the hole",
+        "ko": "탭이 구멍 밑바닥에 부딪쳤을 때",
+        "correct": false
+      },
+      {
+        "en": "When the drilled hole is slanted",
+        "ko": "드릴 구멍이 경사되어 있을 때",
+        "correct": false
+      }
+    ],
+    "expEn": "Tools MUST be harder than the material, so this prevents breaking.",
+    "expKo": "공구는 소재보다 경도가 높아야 하므로, 이는 부러지는 원인이 아닙니다.",
+    "mnEn": "Harder tap is safer.",
+    "mnKo": "단단한 탭이 안전하다."
+  },
+  {
+    "qNum": "Q33",
+    "qEn": "Which tool is NOT used when precisely finishing only the flat surface of a workpiece in hand finishing?",
+    "qKo": "수기가공에서 작품의 평면만을 정밀하게 다듬질할 때 사용되는 것이 아닌 것은?",
+    "options": [
+      {
+        "en": "Surface plate",
+        "ko": "정반",
+        "correct": false
+      },
+      {
+        "en": "Red lead",
+        "ko": "광명단",
+        "correct": false
+      },
+      {
+        "en": "Scraper",
+        "ko": "스크레이퍼",
+        "correct": false
+      },
+      {
+        "en": "Surface gauge",
+        "ko": "서피스 게이지",
+        "correct": true
+      }
+    ],
+    "expEn": "A scraper is used to precisely finish machined flat surfaces. A surface gauge is used for scribing lines.",
+    "expKo": "스크레이퍼 작업은 기계가공된 면을 더욱 정밀하게 다듬질하는 것을 말한다. 서피스 게이지는 금긋기용이다.",
+    "mnEn": "Gauges mark, scrapers finish.",
+    "mnKo": "게이지는 금긋기."
+  },
+  {
+    "qNum": "Q34",
+    "qEn": "What is the most appropriate action to prevent chatter during reaming?",
+    "qKo": "리밍할 때 떨림을 막기 위하여 해야 할 사항으로 가장 적당한 것은?",
+    "options": [
+      {
+        "en": "Make cutting speed as fast as possible.",
+        "ko": "절삭속도를 되도록 빨리한다.",
+        "correct": false
+      },
+      {
+        "en": "Make the spacing of the reamer blades unequal.",
+        "ko": "리머의 날 간격을 같지 않게 한다.",
+        "correct": true
+      },
+      {
+        "en": "Make feed rate fast.",
+        "ko": "이송속도를 빠르게 한다.",
+        "correct": false
+      },
+      {
+        "en": "Make the shank long.",
+        "ko": "자루를 길게 한다.",
+        "correct": false
+      }
+    ],
+    "expEn": "Unequal spacing of the reamer blades breaks harmonic vibrations, preventing chatter.",
+    "expKo": "리머 날의 부등간격은 떨림을 방지한다.",
+    "mnEn": "Unequal stops the shake.",
+    "mnKo": "부등간격이 떨림을 막는다."
+  },
+  {
+    "qNum": "Q35",
+    "qEn": "Which is generally NOT a hand finishing process?",
+    "qKo": "일반적으로 손다듬질가공에 해당되지 않는 것은?",
+    "options": [
+      {
+        "en": "Hammering",
+        "ko": "해머링",
+        "correct": false
+      },
+      {
+        "en": "Scraping",
+        "ko": "스크레이핑",
+        "correct": false
+      },
+      {
+        "en": "Filing",
+        "ko": "파일링",
+        "correct": false
+      },
+      {
+        "en": "Honing",
+        "ko": "호닝",
+        "correct": true
+      }
+    ],
+    "expEn": "Honing is a machine-based abrasive operation, not hand finishing.",
+    "expKo": "호닝은 기계가공의 일종이다.",
+    "mnEn": "Honing is for machines.",
+    "mnKo": "호닝은 기계가공."
+  },
+  {
+    "qNum": "Q36",
+    "qEn": "Which explanation is INCORRECT?",
+    "qKo": "다음 설명 중 틀린 것은?",
+    "options": [
+      {
+        "en": "The size of a hack saw is indicated by the pitch and the body length of the toothed part.",
+        "ko": "활톱의 크기는 피치와 톱날이 있는 부분의 몸체길이로 표시한다.",
+        "correct": false
+      },
+      {
+        "en": "File tooth size is indicated by the number of teeth within a 1-inch length.",
+        "ko": "줄 눈의 크기 표시는 1inch 길이 내의 눈금 수로 표시한다.",
+        "correct": false
+      },
+      {
+        "en": "Quartz is used as an oilstone for scraping tools.",
+        "ko": "스크레이핑 공구의 기름숫돌로 석영이 사용된다.",
+        "correct": false
+      },
+      {
+        "en": "Hammer size is indicated by its total length.",
+        "ko": "해머의 크기는 전체길이로 표시한다.",
+        "correct": true
+      }
+    ],
+    "expEn": "Hammer size is indicated by the head weight.",
+    "expKo": "해머의 크기는 해머의 머리무게로 표시한다.",
+    "mnEn": "Hammers hit heavy.",
+    "mnKo": "해머는 무게."
+  },
+  {
+    "qNum": "Q37",
+    "qEn": "What is a surface gauge used for?",
+    "qKo": "서피스 게이지는 다음 중 어느 곳에 사용되는가?",
+    "options": [
+      {
+        "en": "Contour measurement",
+        "ko": "윤곽 측정",
+        "correct": false
+      },
+      {
+        "en": "Angle measurement",
+        "ko": "각도 측정",
+        "correct": false
+      },
+      {
+        "en": "Flat surface finishing work",
+        "ko": "평면 다듬질 작업",
+        "correct": false
+      },
+      {
+        "en": "Scribing work",
+        "ko": "금긋기 작업",
+        "correct": true
+      }
+    ],
+    "expEn": "Used to draw parallel lines or find the center of a round bar.",
+    "expKo": "평행선을 긋거나 둥근봉의 중심을 구할 때 사용한다.",
+    "mnEn": "Scribe the surface.",
+    "mnKo": "표면에 금을 그어라."
+  },
+  {
+    "qNum": "Q38",
+    "qEn": "Which is NOT a type of file cross-section?",
+    "qKo": "일반적으로 줄의 종류를 단면형상에 따라 분류할 때 해당되지 않는 것은?",
+    "options": [
+      {
+        "en": "Round file",
+        "ko": "원형 줄",
+        "correct": false
+      },
+      {
+        "en": "I-shaped file",
+        "ko": "I형 줄",
+        "correct": true
+      },
+      {
+        "en": "Half-round file",
+        "ko": "반원형 줄",
+        "correct": false
+      },
+      {
+        "en": "Flat file",
+        "ko": "평형 줄",
+        "correct": false
+      }
+    ],
+    "expEn": "Cross-sections include Flat, Round, Half-round, Square, and Triangular.",
+    "expKo": "줄의 단면형: 평형, 원형, 반원형, 각형, 삼각형.",
+    "mnEn": "No 'I' in file shape.",
+    "mnKo": "I형 줄은 없다."
+  },
+  {
+    "qNum": "Q39",
+    "qEn": "What color is used to identify places with electricity, harmful gas, and hazards in the workplace?",
+    "qKo": "작업장에서 전기 유해가스 및 위험물이 있는 곳을 식별하기 위해 사용하는 색은 다음 중 어느 것인가?",
+    "options": [
+      {
+        "en": "Blue",
+        "ko": "청색",
+        "correct": true
+      },
+      {
+        "en": "Red",
+        "ko": "붉은색",
+        "correct": false
+      },
+      {
+        "en": "Yellow",
+        "ko": "황색",
+        "correct": false
+      },
+      {
+        "en": "Green",
+        "ko": "녹색",
+        "correct": false
+      }
+    ],
+    "expEn": "Blue indicates caution, under repair, or power transmission.",
+    "expKo": "청색: 주의 수리중, 송전중 표시.",
+    "mnEn": "Blue for sparks.",
+    "mnKo": "전기는 청색."
+  },
+  {
+    "qNum": "Q40",
+    "qEn": "What is the minimum width for aisles between machines or between a machine and other equipment?",
+    "qKo": "기계와 기계사이 또는 기계와 다른 설비 사이의 통로의 넓이는 얼마 이상이어야 하는가?",
+    "options": [
+      {
+        "en": "80cm",
+        "ko": "80cm",
+        "correct": true
+      },
+      {
+        "en": "1m",
+        "ko": "1m",
+        "correct": false
+      },
+      {
+        "en": "60cm",
+        "ko": "60cm",
+        "correct": false
+      },
+      {
+        "en": "1.2m",
+        "ko": "1.2m",
+        "correct": false
+      }
+    ],
+    "expEn": "The width should be at least 80cm for safety.",
+    "expKo": "통로 나비는 적어도 80cm 이상으로 할 것.",
+    "mnEn": "80 to walk.",
+    "mnKo": "걷기 위한 80."
+  },
+  {
+    "qNum": "Q41",
+    "qEn": "Which is an INCORRECT statement about safety helmets?",
+    "qKo": "다음은 안전모에 대하여 설명하였다. 잘못 설명된 것은?",
+    "options": [
+      {
+        "en": "When wearing the hat, adjust it so the gap from the top of the head is 25mm or more.",
+        "ko": "모자를 쓸 때 머리끝 부분과의 간격은 25mm 이상 되도록 조절하여 놓을 것",
+        "correct": false
+      },
+      {
+        "en": "Make sure to tie the chin strap securely.",
+        "ko": "턱끈은 반드시 꼭 매어 놓을 것",
+        "correct": false
+      },
+      {
+        "en": "Do not use insulated ones when doing electrical work.",
+        "ko": "전기공사 등을 할 때에는 절연이 되는 것은 사용하지 말 것",
+        "correct": true
+      },
+      {
+        "en": "As much as possible, make it for exclusive individual use.",
+        "ko": "될 수 있는 대로 각 개인별 전용으로 할 것",
+        "correct": false
+      }
+    ],
+    "expEn": "You absolutely MUST use insulated safety helmets for electrical work.",
+    "expKo": "전기공사 시 반드시 절연 안전모를 사용해야 한다.",
+    "mnEn": "Insulate your head.",
+    "mnKo": "머리를 절연해라."
+  },
+  {
+    "qNum": "Q42",
+    "qEn": "In which of the following operations is it permissible to wear gloves?",
+    "qKo": "다음 중 장갑을 끼고 작업해도 되는 것은?",
+    "options": [
+      {
+        "en": "Lathe work",
+        "ko": "선반 작업",
+        "correct": false
+      },
+      {
+        "en": "Milling work",
+        "ko": "밀링 작업",
+        "correct": false
+      },
+      {
+        "en": "Drill work",
+        "ko": "드릴 작업",
+        "correct": false
+      },
+      {
+        "en": "Welding",
+        "ko": "용접",
+        "correct": true
+      }
+    ],
+    "expEn": "Never wear gloves around rotating machinery. Welding requires gloves for heat protection.",
+    "expKo": "회전 기계에서는 장갑을 끼면 안 됩니다. 용접은 필수입니다.",
+    "mnEn": "Weld with gloves.",
+    "mnKo": "용접은 장갑."
+  },
+  {
+    "qNum": "Q43",
+    "qEn": "Which is an INCORRECT safety precaution for machine tools?",
+    "qKo": "공작기계의 안전사항으로 다음 중 설명이 잘못된 것은?",
+    "options": [
+      {
+        "en": "Do not measure dimensions during cutting.",
+        "ko": "절삭가공 중에는 치수 측정을 하지 않는다.",
+        "correct": false
+      },
+      {
+        "en": "Ensure tools are firmly fixed so they do not move.",
+        "ko": "공구는 움직이지 않도록 확실히 고정할 것",
+        "correct": false
+      },
+      {
+        "en": "Do not touch the cutting surface during machining.",
+        "ko": "가공 절삭 중에는 절삭면 손을 대지 않도록 할 것",
+        "correct": false
+      },
+      {
+        "en": "Install the cutting tool as long as possible.",
+        "ko": "바이트는 가능한 길게 설치할 것",
+        "correct": true
+      }
+    ],
+    "expEn": "Keep tools as short as possible to prevent chatter and breaking.",
+    "expKo": "바이트는 가능한 짧게 설치해야 부러지지 않습니다.",
+    "mnEn": "Short tools don't snap.",
+    "mnKo": "짧은 바이트가 안 부러짐."
+  },
+  {
+    "qNum": "Q44",
+    "qEn": "What is the most proper way to remove chips generated during machining?",
+    "qKo": "기계 가공 시 발생하는 칩을 제거하는 방법으로서 가장 타당한 것은?",
+    "options": [
+      {
+        "en": "Clean using a brush after work.",
+        "ko": "작업 후에 솔 등을 사용하여 청소한다.",
+        "correct": true
+      },
+      {
+        "en": "Keep it clean even during work to know the state of the workpiece.",
+        "ko": "가공물의 상태를 알기 위해 작업 중에도 깨끗하게 한다.",
+        "correct": false
+      },
+      {
+        "en": "Clean chips from the workpiece thoroughly with bare hands.",
+        "ko": "가공물의 칩은 맨손으로 깨끗이 청소한다.",
+        "correct": false
+      },
+      {
+        "en": "Remove using a rag during machine operation.",
+        "ko": "기계 운전 작업시 걸레 등을 사용하여 제거한다.",
+        "correct": false
+      }
+    ],
+    "expEn": "Wait until the machine stops, then use a proper brush.",
+    "expKo": "작업이 완전히 끝난 후 솔을 이용해 청소합니다.",
+    "mnEn": "Brush it when done.",
+    "mnKo": "끝나고 솔로."
+  },
+  {
+    "qNum": "Q45",
+    "qEn": "What is the correct way to stop the rotation of a machine tool spindle?",
+    "qKo": "공작기계에서 주축의 회전을 정지시키는 방법 중 옳은 것은?",
+    "options": [
+      {
+        "en": "Grab it by hand to stop it.",
+        "ko": "손으로 멈추도록 잡는다.",
+        "correct": false
+      },
+      {
+        "en": "Reverse rotation to stop it.",
+        "ko": "역회전시켜 정지시킨다.",
+        "correct": false
+      },
+      {
+        "en": "Let it stop on its own.",
+        "ko": "스스로 정지하게 한다.",
+        "correct": true
+      },
+      {
+        "en": "Forcefully stop it using hand tools.",
+        "ko": "수공구를 사용하여 강제로 정지시킨다.",
+        "correct": false
+      }
+    ],
+    "expEn": "Always let the machine stop on its own to prevent injury.",
+    "expKo": "스스로 정지할 때까지 기다려야 안전합니다.",
+    "mnEn": "Let it be.",
+    "mnKo": "스스로 멈추게 둬라."
+  },
+  {
+    "qNum": "Q46",
+    "qEn": "Which is an INCORRECT precaution for milling operations?",
+    "qKo": "밀링 작업에서 주의할 점 중 잘못 설명한 것은?",
+    "options": [
+      {
+        "en": "Ensure clothes don't get caught in the cutter.",
+        "ko": "커터에 옷이 감기지 않도록 한다.",
+        "correct": false
+      },
+      {
+        "en": "Measure dimensions with a measuring instrument while cutting.",
+        "ko": "절삭 중 측정기로 치수를 측정한다.",
+        "correct": true
+      },
+      {
+        "en": "Make sure to wear safety glasses.",
+        "ko": "보호안경을 착용하도록 한다.",
+        "correct": false
+      },
+      {
+        "en": "Ensure the workpiece is fixed while the machine is stopped.",
+        "ko": "가공물은 기계가 정지한 상태에서 고정하도록 한다.",
+        "correct": false
+      }
+    ],
+    "expEn": "Never measure dimensions while the machine is actively cutting.",
+    "expKo": "절삭 중에는 치수를 측정하면 안 됩니다.",
+    "mnEn": "Never measure moving parts.",
+    "mnKo": "움직일 때 측정금지."
+  },
+  {
+    "qNum": "Q47",
+    "qEn": "In which of the following drilling scenarios is there a risk of an accident?",
+    "qKo": "다음과 같은 드릴 작업 중 사고가 발생할 우려가 있는 경우는?",
+    "options": [
+      {
+        "en": "Make sure to wear safety glasses during drill work.",
+        "ko": "드릴 작업 중 반드시 보호안경을 착용하도록 한다.",
+        "correct": false
+      },
+      {
+        "en": "Work by forcefully pressing thin plates down onto the table.",
+        "ko": "얇은 판은 테이블에 힘을 주어 누르면서 작업을 하도록 한다.",
+        "correct": true
+      },
+      {
+        "en": "Make sure not to wear gloves during drill work.",
+        "ko": "드릴 작업 중에는 장갑을 끼지 않도록 한다.",
+        "correct": false
+      },
+      {
+        "en": "Fix the table so the vise does not rotate during drill work.",
+        "ko": "드릴 작업 중 바이스가 회전하지 않도록 테이블을 고정한다.",
+        "correct": false
+      }
+    ],
+    "expEn": "Thin plates will spin and cause severe injury if not properly clamped.",
+    "expKo": "얇은 판은 반드시 클램프나 바이스로 고정해야 합니다.",
+    "mnEn": "Don't press by hand.",
+    "mnKo": "손으로 누르지 마라."
+  },
+  {
+    "qNum": "Q48",
+    "qEn": "Which is NOT appropriate for general tool safety management?",
+    "qKo": "다음 일반공구 사용법에서 안전관리에 적합하지 않은 것은 어느 것인가?",
+    "options": [
+      {
+        "en": "Use tools appropriate for the task.",
+        "ko": "공구는 작업에 적합한 것을 사용한다.",
+        "correct": false
+      },
+      {
+        "en": "Do not use unsafe tools beforehand.",
+        "ko": "공구는 사전에 불안전한 공구는 사용하지 말 것",
+        "correct": false
+      },
+      {
+        "en": "When lending a tool to the person next to you, throw it quickly to save time.",
+        "ko": "공구는 옆사람에게 빌려 줄 때는 빨리 던져주어 시간을 줄인다.",
+        "correct": true
+      },
+      {
+        "en": "When the tool gets oily, wipe it completely before use.",
+        "ko": "공구에 기름이 묻었을 때 완전히 닦고 사용한다.",
+        "correct": false
+      }
+    ],
+    "expEn": "Never throw tools to coworkers.",
+    "expKo": "공구는 절대로 던져서 주면 안 됩니다.",
+    "mnEn": "Tools aren't balls.",
+    "mnKo": "공구는 던지지 마라."
+  },
+  {
+    "qNum": "Q49",
+    "qEn": "If a blown fuse is replaced and blows out again, what should you do?",
+    "qKo": "퓨즈가 끊어져 다시 끼웠을 때, 다시 끊어졌다면?",
+    "options": [
+      {
+        "en": "Try inserting it one more time.",
+        "ko": "다시 한번 끼워본다.",
+        "correct": false
+      },
+      {
+        "en": "Insert a thicker one.",
+        "ko": "좀더 굵은 것으로 끼운다.",
+        "correct": false
+      },
+      {
+        "en": "Check the machine for short circuits.",
+        "ko": "기계의 합선여부를 본다.",
+        "correct": true
+      },
+      {
+        "en": "Change and insert a thick copper wire.",
+        "ko": "굵은 동선으로 바꾸어 끼운다.",
+        "correct": false
+      }
+    ],
+    "expEn": "Continuous blowing indicates an underlying short circuit.",
+    "expKo": "두 번 연속 끊어지면 합선 등 기계의 근본 문제를 확인해야 합니다.",
+    "mnEn": "Twice blown, check short.",
+    "mnKo": "두 번 끊어지면 합선."
+  },
+  {
+    "qNum": "Q50",
+    "qEn": "Which is an INCORRECT precaution for carrying items manually?",
+    "qKo": "인력에 의한 물품 운반 시 주의사항 중 틀린 것은?",
+    "options": [
+      {
+        "en": "Carry long items with the front slightly raised.",
+        "ko": "긴 물건은 앞을 조금 높여서 운반한다.",
+        "correct": false
+      },
+      {
+        "en": "Form a group with people of evenly matched physical height.",
+        "ko": "육체적으로 키가 고르게 같은 사람으로 조를 짠다.",
+        "correct": false
+      },
+      {
+        "en": "When moving heavy objects, carry them on your back.",
+        "ko": "무거운 물건을 운반할 때는 등에 업혀서 운반한다.",
+        "correct": true
+      },
+      {
+        "en": "For posture, lower the waist sufficiently, keep the back as straight as possible, and lift with hands fully placed on the item.",
+        "ko": "몸의 자세는 허리를 충분히 낮추고 등을 가급적 바르게 하며 손을 물품에 충분히 대고 든다.",
+        "correct": false
+      }
+    ],
+    "expEn": "Heavy objects should not be carried on the back.",
+    "expKo": "무거운 물건은 등에 업고 운반하면 위험합니다.",
+    "mnEn": "Save your back, don't pack.",
+    "mnKo": "등에 업지 마라."
+  },
+  {
+    "qNum": "Evaluation Q1",
+    "qEn": "What is the most correct order for using tools in hand finishing work?",
+    "qKo": "손다듬질작업에서 공구를 사용하는 순서로서 가장 알맞는 것은?",
+    "options": [
+      {
+        "en": "File → Scraper → Hacksaw → Chisel",
+        "ko": "줄 → 스크레이퍼 → 쇠톱 → 정",
+        "correct": false
+      },
+      {
+        "en": "Hacksaw → Chisel → File → Scraper",
+        "ko": "쇠톱 → 정 → 줄 → 스크레이퍼",
+        "correct": true
+      },
+      {
+        "en": "Scraper → Chisel → Hacksaw → File",
+        "ko": "스크레이퍼 → 정 → 쇠톱 → 줄",
+        "correct": false
+      },
+      {
+        "en": "Chisel → File → Scraper → Hacksaw",
+        "ko": "정 → 줄 → 스크레이퍼 → 쇠톱",
+        "correct": false
+      }
+    ],
+    "expEn": "Order of tool usage in hand finishing: Punch → Drill → Hacksaw → Chisel → File → Scraper.",
+    "expKo": "손다듬질 작업 시 공구 사용 순서: 펀치 → 드릴 → 쇠톱 → 정 → 줄 → 스크레이퍼",
+    "mnEn": "Saw, Chisel, File, Scrape.",
+    "mnKo": "톱정줄스."
+  },
+  {
+    "qNum": "Evaluation Q2",
+    "qEn": "Which tool is used to cut internal threads in a drilled hole?",
+    "qKo": "드릴로 뚫은 구멍에 암나사를 내는 데 쓰이는 공구는?",
+    "options": [
+      {
+        "en": "Counterbore",
+        "ko": "카운터 보어",
+        "correct": false
+      },
+      {
+        "en": "Reamer",
+        "ko": "리머",
+        "correct": false
+      },
+      {
+        "en": "Tap",
+        "ko": "탭",
+        "correct": true
+      },
+      {
+        "en": "Die",
+        "ko": "다이스",
+        "correct": false
+      }
+    ],
+    "expEn": "To make threads in hand finishing, a tap is used for internal threads, and a die is used for external threads.",
+    "expKo": "손다듬질에서 나사를 내는 방법에는 암나사를 가공시 탭을 쓰고, 수나사를 가공시 다이스를 사용한다.",
+    "mnEn": "Tap inside.",
+    "mnKo": "안을 탭해라."
+  }
+]

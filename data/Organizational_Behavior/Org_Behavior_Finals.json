@@ -1,0 +1,522 @@
+[
+{
+"tag": "[W7 L1]",
+"question": "Valence is the belief that successful performance will lead to a specific outcome or reward?",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 1,
+"explanation": "FALSE. The subjective belief that successful performance will lead to a specific outcome or reward is Instrumentality (P → O). Valence (V) refers to the personal value, attractiveness, or desirability an employee places on that reward.\n\n🧠 MEMORY HOOK: Instrumentality = 'Will performance deliver the prize?' Valence = 'Do I actually want the prize?'"
+},
+{
+"tag": "[W7 L1]",
+"question": "In Adam's Equity Theory of Motivation, the employee calculate the ratio of what they put into their job versus what they get out of it, and then compare this ratio to their peers or colleagues?",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 0,
+"explanation": "TRUE. The core mechanism of J. Stacy Adams' Equity Theory is that employees mentally calculate the ratio of their own inputs (time, effort, skills, loyalty) versus outputs (salary, bonuses, benefits, promotions) and compare that ratio against referent peers or colleagues.\n\n🧠 MEMORY HOOK: Equity Theory is never about absolute pay—it is always about the peer comparison ratio!"
+},
+{
+"tag": "[W7 L1 ETC]",
+"question": "How do Process Theories of Motivation (such as Adams' Equity Theory and Vroom's Expectancy Theory) differ from Content Theories (such as Maslow's and Herzberg's theories)?",
+"options": [
+"Process theories explain HOW cognitive calculations, fairness perceptions, and reward expectations drive effort, whereas Content theories identify WHAT internal needs motivate people.",
+"Process theories identify WHAT internal psychological needs drive people, whereas Content theories explain HOW employees evaluate fairness and probability ratios.",
+"Process theories focus exclusively on financial compensation structures, whereas Content theories focus strictly on leadership styles and team communication.",
+"Process theories examine long-term personality traits established at birth, whereas Content theories evaluate short-term behavioral conditioning through punishment."
+],
+"correctAnswerIndex": 0,
+"explanation": "Content Theories examine WHAT internal needs motivate people, whereas Process Theories explain HOW cognitive calculations, fairness comparisons, and reward expectations drive human effort and behavior.\n\n🧠 MEMORY HOOK: Content = WHAT is inside the box (Needs). Process = HOW the brain calculates the next move (Fairness & Probability)."
+},
+{
+"tag": "[W7 L1 ETC]",
+"question": "An automation technician is highly confident they can debug a PLC controller (High Expectancy) and deeply values an international visa sponsorship (High Valence), but knows management awards sponsorships based on family ties rather than merit. Under Vroom's Expectancy Theory (M = E × I × V), what happens to Instrumentality and total motivation?",
+"options": [
+"Expectancy drops to zero because the technician loses confidence in their technical ability to debug the controller.",
+"Instrumentality stays high, and total motivation remains moderate because Expectancy and Valence compensate for favoritism.",
+"Valence turns negative because the technician stops valuing the international visa sponsorship altogether.",
+"Instrumentality drops to zero, causing total motivation to collapse to zero under the multiplicative rule."
+],
+"correctAnswerIndex": 3,
+"explanation": "Instrumentality (P → O) depends on trust in leadership that performance actually delivers the promised reward. Because Vroom's formula is multiplicative (M = E × I × V), a zero Instrumentality collapses total motivation to zero.\n\n🧠 MEMORY HOOK: Multiplication Rule of Vroom—any broken link (0) in the E × I × V chain turns total motivation into ZERO."
+},
+{
+"tag": "[W7 L2]",
+"question": "Motivation through goal setting has been developed primarily by psychologists Edwin Latham and Gary Locke?",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 1,
+"explanation": "FALSE. The professor swapped the first and last names in the official LMS quiz! Goal-Setting Theory was developed by Edwin LOCKE and Gary LATHAM (not Edwin Latham and Gary Locke).\n\n🧠 MEMORY HOOK: Name Swap Trap: Edwin LOCKE and Gary LATHAM!"
+},
+{
+"tag": "[W7 L2]",
+"question": "Leaders must break complex goals down into smaller, manageable sub-targets so the employee stays confident?",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 0,
+"explanation": "TRUE. Under Locke & Latham's Task Complexity principle, highly complex projects must be broken down into modular, sequential sub-targets to prevent cognitive overload and maintain worker confidence.\n\n🧠 MEMORY HOOK: High complexity demands modular sub-goals—break big projects into manageable milestones!"
+},
+{
+"tag": "[W7 L2 ETC]",
+"question": "Which of the following correctly lists all Four Pillars of Behavior Change that explain how clear, challenging goals improve employee job performance?",
+"options": [
+"Clarifying expectations, challenging standards, securing commitment, and delivering feedback",
+"Defining specific outputs, measuring progress, verifying feasibility, and enforcing deadlines",
+"Directing attention, mobilizing effort, sustaining persistence, and building strategies",
+"Calculating equity ratios, strengthening expectancy, proving instrumentality, and raising valence"
+],
+"correctAnswerIndex": 2,
+"explanation": "Structured goals alter workplace output through four behavioral mechanisms: Directing attention (filtering distractions), Mobilizing effort (matching task difficulty), Sustaining persistence (enduring obstacles), and Building strategies (inventing better workflows).\n\n🧠 MEMORY HOOK: Goals act like CNC G-code: Aim (Attention) → Power (Effort) → Endurance (Persistence) → Smart Tooling (Strategies)."
+},
+{
+"tag": "[W7 L2 ETC]",
+"question": "In the SMART Goal Framework, which letter ensures that a target is realistic within current resource and technical constraints so teams are not set up for guaranteed failure?",
+"options": [
+"S — Specific",
+"A — Attainable / Achievable",
+"R — Relevant",
+"T — Time-Bound"
+],
+"correctAnswerIndex": 1,
+"explanation": "A stands for Attainable / Achievable, ensuring the stretched target is realistically within reach rather than an impossible demand that destroys motivation.\n\n🧠 MEMORY HOOK: A = Attainable / Achievable—stretch the goal, but keep it within reach!"
+},
+{
+"tag": "[W9 L1]",
+"question": "Feedback significantly shapes human behavior, performance, and decision-making across workplace, educational, and motor-learning environments?",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 0,
+"explanation": "TRUE. Feedback functions as a universal behavioral calibration mechanism across cognitive workplace tasks, academic education, and physical motor-learning/equipment operation on the shop floor.\n\n🧠 MEMORY HOOK: Feedback calibrates the mind, the desk, and the machine!"
+},
+{
+"tag": "[W9 L1]",
+"question": "Effective feedback in organizational behavior and management is a formative, actionable, and two-way dialogue designed to drive employee development, motivation, and performance?",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 0,
+"explanation": "TRUE. Effective feedback is formative, actionable, and a two-way dialogue designed to drive employee development and growth rather than merely evaluate or punish.\n\n🧠 MEMORY HOOK: True feedback is a two-way bridge to growth, not a one-way gavel of punishment!"
+},
+{
+"tag": "[W9 L1 ETC]",
+"question": "In Kinicki and Kreitner's Continuous Performance Improvement Cycle, what is the critical operational distinction between Feedback and Rewards?",
+"options": [
+"Feedback and coaching are delivered DURING task execution to guide learning, whereas Rewards are presented AFTER targets are achieved.",
+"Rewards are delivered DURING task execution to sustain focus, whereas Feedback is withheld until AFTER annual evaluations conclude.",
+"Feedback addresses exclusively individual technical errors, whereas Rewards are tied strictly to company-wide cultural values.",
+"Rewards serve as formative diagnostic data for workflow adjustments, whereas Feedback functions purely as a summative bonus trigger."
+],
+"correctAnswerIndex": 0,
+"explanation": "Prof. Monroy emphasizes that Feedback and coaching operate DURING task execution to calibrate performance and guide learning, whereas Rewards are presented AFTER the goal has been achieved.\n\n🧠 MEMORY HOOK: Feedback coaches DURING the race; Rewards celebrate AFTER crossing the finish line."
+},
+{
+"tag": "[W9 L1 ETC]",
+"question": "What does each component of the Center for Creative Leadership's SBI Feedback Model represent when giving corrective feedback?",
+"options": [
+"Strategy (overall goal), Benchmark (industry standard), and Incentive (linked reward)",
+"System (workflow tool), Baseline (initial metric), and Improvement (revised target)",
+"Supervision (manager role), Behavior (personal attitude), and Inspection (audit score)",
+"Situation (specific time/place), Behavior (observable action), and Impact (tangible consequence)"
+],
+"correctAnswerIndex": 3,
+"explanation": "The SBI model structures feedback into: Situation (specific time and location anchor), Behavior (observable factual action without emotional exaggeration), and Impact (tangible operational result or consequence).\n\n🧠 MEMORY HOOK: S-B-I = Situation (Where/When) → Behavior (What you did) → Impact (What happened to the plant)."
+},
+{
+"tag": "[W9 L2]",
+"question": "Extrinsic rewards are non-financial motivators like verbal praise, public appreciation, extra autonomy, and empowerment?",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 1,
+"explanation": "FALSE. Autonomy and empowerment are Intrinsic (psychic) rewards that originate from within the work itself, not extrinsic rewards. Extrinsic rewards come from external sources—including financial pay, material perks, and external social praise.\n\n🧠 MEMORY HOOK: Autonomy comes from within (Intrinsic); praise and pay come from without (Extrinsic)!"
+},
+{
+"tag": "[W9 L2]",
+"question": "One of the benefits of positive reinforcement is by over-relying on constant praise can create reward dependency?",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 1,
+"explanation": "FALSE. Creating reward dependency (where employees refuse to perform standard duties without continuous praise) is an organizational RISK/LIABILITY, never a benefit.\n\n🧠 MEMORY HOOK: Dependency is always a liability, never a benefit!"
+},
+{
+"tag": "[W9 L2 ETC]",
+"question": "If a plant manager exempts technicians from an annoying weekly administrative meeting whenever they submit clean, zero-defect inspection logs on time, which quadrant of Skinner's Operant Conditioning is being applied?",
+"options": [
+"Positive Reinforcement",
+"Negative Reinforcement",
+"Positive Punishment",
+"Negative Punishment"
+],
+"correctAnswerIndex": 1,
+"explanation": "Negative Reinforcement involves REMOVING an unpleasant stimulus (the boring meeting) to INCREASE/STRENGTHEN a desired behavior (punctual, zero-defect inspection logs).\n\n🧠 MEMORY HOOK: Negative Reinforcement = Removing an unpleasant chore to reward and increase good work!"
+},
+{
+"tag": "[W10 L1]",
+"question": "The Trust of Capability opens the door for team members to contribute and to use their knowledge to make a difference?",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 0,
+"explanation": "TRUE. Under the Three Cs Model of Trust, Trust of Capability acknowledges members' technical competence and empowers them to apply their specialized knowledge to make a difference.\n\n🧠 MEMORY HOOK: Capability unlocks contribution; Character keeps promises; Communication speaks truth!"
+},
+{
+"tag": "[W10 L1]",
+"question": "An informal group is defined as two or more interacting and interdependent individuals who come together to achieve particular objectives?",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 1,
+"explanation": "FALSE. Two or more interacting and interdependent individuals coming together to achieve particular objectives is the textbook definition of a Group (or Formal Group). Informal groups emerge naturally for social contact and mutual friendship.\n\n🧠 MEMORY HOOK: Formal groups serve the charter; Informal groups serve social connection!"
+},
+{
+"tag": "[W10 L1 ETC]",
+"question": "According to the Three Cs Model of Trust, how are Trust of Character, Trust of Communication, and Trust of Capability distinguished?",
+"options": [
+"Character governs financial budgets, Communication sets formal job descriptions, and Capability enforces disciplinary penalties.",
+"Character focuses on technical credentials, Communication tracks formal performance appraisals, and Capability measures social popularity.",
+"Character honors promises and ethics, Communication builds safety to speak truth, and Capability respects skills to empower contribution.",
+"Character applies to senior executives, Communication applies to middle managers, and Capability applies strictly to frontline technicians."
+],
+"correctAnswerIndex": 2,
+"explanation": "The Three Cs represent: Trust of Character (integrity and keeping promises), Trust of Communication (psychological safety to share bad news and speak openly), and Trust of Capability (respecting skills and empowering contribution).\n\n🧠 MEMORY HOOK: Character = Promises kept; Communication = Truth spoken; Capability = Skills respected."
+},
+{
+"tag": "[W10 L2]",
+"question": "Dynamics of decision-making within teams dictate how information is processed, how power is distributed, and how a group ultimately commits to a course of action?",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 0,
+"explanation": "TRUE. Decision-making dynamics dictate the pathways of information, the distribution of power, and how collective commitment to a course of action is secured.\n\n🧠 MEMORY HOOK: Decision dynamics = Information processing + Power distribution + Action commitment!"
+},
+{
+"tag": "[W10 L2]",
+"question": "In Secret Ballot where members privately rank or vote on the items to mathematically determine the final choice is one of the examples of the Delphi Technique?",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 1,
+"explanation": "FALSE. Privately ranking or voting on items via Secret Ballot to mathematically compute the final choice is the defining final stage of the Nominal Group Technique (NGT). The Delphi Technique relies on an anonymous, geographically dispersed expert panel completing iterative questionnaire rounds.\n\n🧠 MEMORY HOOK: NGT = Nominate quietly & Secret Ballot; Delphi = Dispersed Expert Forecast!"
+},
+{
+"tag": "[W10 L2 ETC]",
+"question": "In the Decision-Making Styles Matrix, which style is characterized by the leader soliciting input from specialists but retaining sole final authority to make the decision?",
+"options": [
+"Autocratic Style",
+"Consultative Style",
+"Democratic Style",
+"Consensus Style"
+],
+"correctAnswerIndex": 1,
+"explanation": "In the Consultative style, the leader actively seeks opinions, data, and input from team members or specialists, but retains sole final authority to make the decision.\n\n🧠 MEMORY HOOK: Consultative = Leader consults the team, but the leader signs the paper."
+},
+{
+"tag": "[W11 L1]",
+"question": "The modern view considers conflict to be a normal, natural, and inevitable part of human and organizational systems?",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 0,
+"explanation": "TRUE. The modern view recognizes that conflict is normal, natural, inevitable, and multi-causal. Managed constructively at moderate levels, it drives innovation and prevents groupthink.\n\n🧠 MEMORY HOOK: Modern = Natural & Inevitable; Traditional = Avoidable error!"
+},
+{
+"tag": "[W11 L1]",
+"question": "Collaborating is an assertive give-and-take negotiation where both sides concede a portion of their goals to reach a rapid, intermediate middle ground?",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 1,
+"explanation": "FALSE. Conceding portions of goals to reach a rapid middle ground defines Compromising. Collaborating is an assertive, cooperative win-win strategy where both parties satisfy all essential needs without sacrificing core goals.\n\n🧠 MEMORY HOOK: Compromising splits the pie; Collaborating expands the pie!"
+},
+{
+"tag": "[W11 L1 ETC]",
+"question": "In the Thomas-Kilmann Conflict Handling Matrix, which style is characterized by HIGH Concern for Self (Assertive) and LOW Concern for Others (Uncooperative), and is best used during safety crises or emergencies?",
+"options": [
+"Avoiding",
+"Accommodating",
+"Competing",
+"Compromising"
+],
+"correctAnswerIndex": 2,
+"explanation": "Competing is an assertive, uncooperative style where a leader enforces a unilateral direction. It is vital during plant emergencies, safety hazards, or critical turnaround deadlines.\n\n🧠 MEMORY HOOK: Competing = Safety emergencies and crises—enforce the single direction!"
+},
+{
+"tag": "[W11 L1 ETC]",
+"question": "According to the Traditional View of conflict, what is the primary cause of organizational conflict?",
+"options": [
+"Management failure in system design or individual workplace troublemakers",
+"Diverse cognitive perspectives and healthy cross-functional specialization",
+"Rapid shifts in external market technologies and global competition",
+"Moderate task friction necessary for innovation and preventing groupthink"
+],
+"correctAnswerIndex": 0,
+"explanation": "The Traditional View claims conflict is avoidable and caused strictly by management error in system design or by workplace troublemakers. The Modern View recognizes conflict as multi-causal, normal, and inevitable.\n\n🧠 MEMORY HOOK: Traditional = Management errors & troublemakers; Modern = Normal, natural & multi-causal."
+},
+{
+"tag": "[W11 L2]",
+"question": "Feedback is the fundamental process of exchanging information, ideas, thoughts, and feelings between two or more individuals.",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 1,
+"explanation": "FALSE. The fundamental process of exchanging information, ideas, thoughts, and feelings between two or more individuals is Communication. Feedback is merely the return verification signal in the communication loop.\n\n🧠 MEMORY HOOK: Communication is the entire exchange; Feedback is the return receipt!"
+},
+{
+"tag": "[W11 L2]",
+"question": "Paraphrasing is a structured way of listening and responding that focuses entirely on the speaker?",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 1,
+"explanation": "FALSE. A structured way of listening and responding that focuses entirely on the speaker defines Active Listening. Paraphrasing is merely one of the specific techniques used within active listening.\n\n🧠 MEMORY HOOK: Active Listening is the complete discipline; Paraphrasing is one tool in the kit!"
+},
+{
+"tag": "[W11 L2 ETC]",
+"question": "What is the key structural difference between an Intranet and an Extranet in computerized organizational communication?",
+"options": [
+"An Intranet connects public internet search engines, whereas an Extranet operates strictly offline for internal archival storage.",
+"An Intranet transmits synchronous video conferences, whereas an Extranet handles asynchronous email and file transfers only.",
+"An Intranet grants secure access to external suppliers, whereas an Extranet restricts access exclusively to board executives.",
+"An Intranet is a private internal network for employees, whereas an Extranet extends secure access to trusted external partners and suppliers."
+],
+"correctAnswerIndex": 3,
+"explanation": "An Intranet is an internal, private network accessible only to company employees, whereas an Extranet securely extends access to external stakeholders like suppliers, vendors, and clients.\n\n🧠 MEMORY HOOK: Intranet = Internal employees only; Extranet = Extended to external partners & suppliers."
+},
+{
+"tag": "[W12 L1]",
+"question": "Persuasion is the long-term ability to change how someone thinks, feels, or acts by building credibility and trust?",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 1,
+"explanation": "FALSE. The long-term ability to change thoughts, feelings, or actions by cultivating credibility and trust is Influence. Persuasion is a short-term, situational effort to convince someone to accept an immediate idea or take action.\n\n🧠 MEMORY HOOK: Influence runs deep over time; Persuasion wins the moment!"
+},
+{
+"tag": "[W12 L1]",
+"question": "In Power sharing the followers are granted authority to make decision?",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 1,
+"explanation": "FALSE. Granting followers independent authority to make decisions is Power Distribution (Level 4). Power Sharing (Level 3) is where managers and followers jointly make decisions as equals.\n\n🧠 MEMORY HOOK: Power Sharing = We decide together; Power Distribution = You have the authority to decide!"
+},
+{
+"tag": "[W12 L1 ETC]",
+"question": "Among French and Raven's Five Bases of Power, which two bases reside permanently within the individual's personal capabilities rather than being tied to their corporate job title?",
+"options": [
+"Legitimate Power and Coercive Power",
+"Reward Power and Legitimate Power",
+"Expert Power and Referent Power",
+"Coercive Power and Reward Power"
+],
+"correctAnswerIndex": 2,
+"explanation": "Expert Power (specialized technical knowledge) and Referent Power (personal charisma and respect) belong to the individual and stay with them regardless of their organizational rank or title.\n\n🧠 MEMORY HOOK: Expert & Referent stay with YOU; Legitimate, Reward & Coercive belong to the TITLE."
+},
+{
+"tag": "[W12 L2]",
+"question": "Organizational politics and impression management are intertwined behavioral phenomena centered on how individuals gain, maintain, and wield power and influence within a workplace?",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 0,
+"explanation": "TRUE. Organizational politics (distributing power and resources) and impression management (controlling perceptions of competence) are intertwined behavioral phenomena that operate as an organization's parallel operating system.\n\n🧠 MEMORY HOOK: Politics wields power; Impression management shapes perception; both are intertwined!"
+},
+{
+"tag": "[W12 L2]",
+"question": "Broader, long-term, loose associations built on mutual trust and broad self-interest is the network level of political action?",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 0,
+"explanation": "TRUE. The Network Level consists of broad, long-term webs of mutual trust and ongoing self-interest across a career, distinct from temporary, single-issue Coalitions.\n\n🧠 MEMORY HOOK: Individual = Self; Coalition = Temporary Issue Group; Network = Long-term Broad Web!"
+},
+{
+"tag": "[W12 L2 ETC]",
+"question": "In the drivers of organizational politics illustrated by the chess metaphor, what does the specific motivation 'to prohibit whims' mean?",
+"options": [
+"To buffer teams and operations against arbitrary, unpredictable executive impulses outside established plans",
+"To restrict informal employee socialization and prevent cross-departmental mentoring networks from forming",
+"To centralize all operational authority in a single executive so rapid, unvetted pivots can occur anytime",
+"To eliminate formal performance metrics so promotions are decided strictly by personal loyalty"
+],
+"correctAnswerIndex": 0,
+"explanation": "'To prohibit whims' refers to political coordination aimed at preventing erratic, arbitrary executive impulses or unexpected disruptions from derailing established operational workflows.\n\n🧠 MEMORY HOOK: Prohibiting Whims = Shielding technical operations against erratic executive mood swings!"
+},
+{
+"tag": "[W13 L1]",
+"question": "Leadership management is the ability of an individual to influence, motivate and enable others to contribute toward the effectiveness and success of an organization.",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 0,
+"explanation": "TRUE. Leadership in management is the capacity to influence, motivate, and enable others to contribute toward organizational effectiveness and success, operating beyond formal rank.\n\n🧠 MEMORY HOOK: Leadership = Influence, Motivate, and Enable toward success!"
+},
+{
+"tag": "[W13 L1]",
+"question": "In Trait Theories of leadership, the effective leaders possess a specific set of physical, intellectual, or personality traits that distinguish them from non-leaders.",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 0,
+"explanation": "TRUE. Trait theories assume that leaders possess specific physical, intellectual, or personality traits that distinguish them from non-leaders.\n\n🧠 MEMORY HOOK: Trait = Born with traits; Behavioral = Made through trained actions!"
+},
+{
+"tag": "[W13 L1 ETC]",
+"question": "In Fiedler's Contingency Model, what is the core assumption regarding a leader's style, and what is the model's primary prescription?",
+"options": [
+"Leader style is flexible; organizations should train leaders to switch styles whenever workplace conditions change.",
+"Leader style is determined strictly by follower readiness levels S1 through S4, requiring dynamic coaching shifts.",
+"Leader style is completely irrelevant as long as the organization maintains high pay transparency and clear job titles.",
+"Leader style is fixed (measured by the LPC scale); management must engineer the job or situation to fit the leader."
+],
+"correctAnswerIndex": 3,
+"explanation": "Fiedler asserted that leadership style is fixed and permanent (measured by the Least Preferred Coworker [LPC] scale). Therefore, organizations must match the leader to the situation or engineer the job context to fit the leader.\n\n🧠 MEMORY HOOK: Fiedler = FIXED style! Engineer the job to fit the leader, don't try to rewrite the leader."
+},
+{
+"tag": "[W13 L2]",
+"question": "Leaders who prioritize meeting the needs of their subordinates over their own or the organization are practicing shared leadership?",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 1,
+"explanation": "FALSE. Prioritizing subordinate needs over self or organization is Servant Leadership. Shared leadership is lateral peer-to-peer ownership without hierarchical command.\n\n🧠 MEMORY HOOK: Serving subordinates = Servant Leadership; Lateral peer ownership = Shared Leadership!"
+},
+{
+"tag": "[W13 L2]",
+"question": "Top-down leadership focuses on long-term growth, intrinsic motivation, shared values, and cultural or operational innovation.",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 1,
+"explanation": "FALSE. Focusing on long-term growth, intrinsic motivation, shared values, and operational innovation defines Transformational Leadership. Top-down leadership relies on centralized command, routine compliance, and short-term stability.\n\n🧠 MEMORY HOOK: Top-down = Routine compliance & control; Transformational = Long-term growth & innovation!"
+},
+{
+"tag": "[W13 L2 ETC]",
+"question": "Which of the Four I's of Transformational Leadership involves a leader displaying high ethical integrity and self-sacrificial behavior, causing followers to identify with them as a respected role model?",
+"options": [
+"Inspirational Motivation",
+"Idealized Influence",
+"Intellectual Stimulation",
+"Individualized Consideration"
+],
+"correctAnswerIndex": 1,
+"explanation": "Idealized Influence represents the leader acting as an ethical, respected role model through uncompromising integrity and self-sacrificial behavior for the good of the group.\n\n🧠 MEMORY HOOK: Idealized Influence = Being the ethical role model through Self-Sacrifice!"
+},
+{
+"tag": "[W14 L1]",
+"question": "Organizational design in a changing world is the ongoing process of aligning an organization's structure, roles, processes, and culture with rapidly shifting external realities?",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 0,
+"explanation": "TRUE. Organizational design in a changing world is the ongoing, continuous alignment of internal architecture (structure, roles, workflows, culture) with shifting external realities.\n\n🧠 MEMORY HOOK: Design in a Changing World = Continuous Realignment with Reality!"
+},
+{
+"tag": "[W14 L1]",
+"question": "An organization is a structured group of people working together systematically to achieve a common goal or purpose?",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 0,
+"explanation": "TRUE. An organization is formally defined as a structured group of people working together systematically to achieve a common goal or purpose.\n\n🧠 MEMORY HOOK: Organization = Structured Group + Systematic Work + Common Purpose!"
+},
+{
+"tag": "[W14 L1 ETC]",
+"question": "In Jay Galbraith's Star Model of organization design, which statement accurately describes the role of Culture?",
+"options": [
+"Culture is one of the five direct design levers that managers can independently adjust through policy memos.",
+"Culture replaces Strategy and Structure as the sole foundation of organizational performance during mergers.",
+"Culture cannot be designed directly; it emerges as the outcome of aligning Strategy, Structure, Processes, Rewards, and People.",
+"Culture is dictated strictly by external government regulations and remains unaffected by internal reward systems."
+],
+"correctAnswerIndex": 2,
+"explanation": "In Galbraith's Star Model, the 5 direct levers are Strategy, Structure, Processes, Rewards, and People Practices. Culture CANNOT be tuned directly as a separate knob—it is the resultant outcome of how all five levers align.\n\n🧠 MEMORY HOOK: Star levers = S-S-P-R-P; Culture is the resulting shine!"
+},
+{
+"tag": "[W14 L1 ETC]",
+"question": "In managing organizational structure, what is the primary operational distinction between Line Positions and Staff Positions?",
+"options": [
+"Line positions directly execute core operational outputs (production, sales), whereas Staff positions provide specialized advisory and administrative support (HR, legal, QA).",
+"Line positions provide advisory support to executives (legal, HR, IT), whereas Staff positions hold direct command over manufacturing and assembly lines.",
+"Line positions consist of temporary external contractors on fixed projects, whereas Staff positions consist of tenured full-time corporate executives.",
+"Line positions focus strictly on long-term strategic planning, whereas Staff positions handle only day-to-day customer billing and compliance."
+],
+"correctAnswerIndex": 0,
+"explanation": "Line positions directly execute the core operational outputs of the organization (fabrication, assembly, sales), while Staff positions provide specialized advisory and administrative support (HR, legal, IT, QA).\n\n🧠 MEMORY HOOK: Line builds the product; Staff supports the line!"
+},
+{
+"tag": "[W14 L2]",
+"question": "Internal Process Approach securing scarce and valuable inputs from the environment.",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 1,
+"explanation": "FALSE. Securing scarce and valuable inputs from the environment defines the Resource-Based Approach. The Internal Process Approach evaluates inside operational health, workflow efficiency, and low employee turnover.\n\n🧠 MEMORY HOOK: Resource-Based = Securing external inputs; Internal Process = Inside operational health!"
+},
+{
+"tag": "[W14 L2]",
+"question": "An effective approach to designing organizations aligns structure, processes, people, and technology directly with business strategy?",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 0,
+"explanation": "TRUE. An effective organization design directly aligns structural architecture, operating processes, human talent, and technology with the overarching business strategy.\n\n🧠 MEMORY HOOK: Effective Design = Aligning Structure, Processes, People, and Tech to Strategy!"
+},
+{
+"tag": "[W14 L2 ETC]",
+"question": "Which of the four traditional approaches to organizational effectiveness focuses on internal operational health, communication harmony, procedural efficiency, and low employee turnover?",
+"options": [
+"Goal Approach",
+"Resource-Based Approach",
+"Strategic Constituencies Approach",
+"Internal Process Approach"
+],
+"correctAnswerIndex": 3,
+"explanation": "The Internal Process Approach evaluates organizational effectiveness through internal operational health, absence of friction, procedural smoothness, and low employee turnover.\n\n🧠 MEMORY HOOK: Internal Process = Inside operational health & low turnover!"
+},
+{
+"tag": "[W14 L2 ETC]",
+"question": "In the McKinsey 7S Framework, how are the Hard Factors distinguished from the Soft Factors?",
+"options": [
+"Hard Factors represent physical machinery and capital assets, whereas Soft Factors represent enterprise software and data systems.",
+"Hard Factors (Strategy, Structure, Systems) are formal, explicit, and directly manageable, whereas Soft Factors (Shared Values, Style, Staff, Skills) are intangible and cultural.",
+"Hard Factors (Style, Staff, Skills) reflect employee morale and leadership habits, whereas Soft Factors (Strategy, Structure, Systems) reflect formal reporting lines.",
+"Hard Factors measure short-term quarterly revenue and profit margins, whereas Soft Factors measure long-term external market share."
+],
+"correctAnswerIndex": 1,
+"explanation": "McKinsey 7S divides into Hard Factors (Strategy, Structure, Systems—formal, explicit, and easier for leadership to directly define and manage) and Soft Factors (Shared Values [core], Style, Staff, Skills—intangible, human-centric, cultural, and harder to change directly).\n\n🧠 MEMORY HOOK: Hard 3S = Strategy, Structure, Systems; Soft 4S = Shared Values, Style, Staff, Skills."
+}
+]
