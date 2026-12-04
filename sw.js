@@ -1,5 +1,5 @@
 // Offline-First Service Worker for Y1 Masters Study Hub
-const CACHE_NAME = "y1-masters-20261204014644";
+const CACHE_NAME = "y1-masters-20261204071141";
 const CACHE_PREFIX = "y1-masters-";
 const PRECACHE_URLS = [
   "./",
