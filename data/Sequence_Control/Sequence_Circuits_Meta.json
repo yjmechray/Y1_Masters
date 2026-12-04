@@ -1,20 +1,134 @@
 {
   "module": "MAIA Sequence Control Lab",
-  "version": "phase-1",
+  "version": "phase-2",
   "circuitsCount": 13,
-  "circuits": [
-    { "id": "latch_basic", "name": "1. Basic Latch (자기유지 기본)" },
-    { "id": "latch_stop", "name": "2. Latch w/ Stop (정지 우선 자기유지)" },
-    { "id": "mc_latch", "name": "3. MC Latch (전자접촉기 자기유지)" },
-    { "id": "interlock", "name": "4. Interlock (인터록 회로)" },
-    { "id": "a_contact", "name": "5. a-contact (a접점 · 상시개방 NO)" },
-    { "id": "b_contact", "name": "6. b-contact (b접점 · 상시폐쇄 NC)" },
-    { "id": "c_contact", "name": "7. c-contact (c접점 · 전환접점)" },
-    { "id": "and_circuit", "name": "8. Series AND (직렬 AND 회로)" },
-    { "id": "or_circuit", "name": "9. Parallel OR (병렬 OR 회로)" },
-    { "id": "motor_circuit", "name": "10. Motor Control (전동기 기동·정지)" },
-    { "id": "motor_fwd_rev", "name": "11. Motor FWD/REV (정역 운전 회로)" },
-    { "id": "star_delta", "name": "12. Y-Δ Starting (Y-Δ 기동 회로)" },
-    { "id": "timer_circuit", "name": "13. Timer Circuit (타이머 순시·한시)" }
-  ]
+  "briefings": {
+    "latch_basic": {
+      "title": "1. Basic Latch (자기유지 기본 회로)",
+      "goal": "Keep Relay X1 (릴레이) energized even after you release momentary pushbutton PB1.",
+      "terms": [
+        "자기유지 (Self-Holding)",
+        "보조계전기 X1 (Relay)",
+        "병렬 a접점 (Parallel NO)"
+      ],
+      "test": "Flip ⚡ Power ON → Tap & release PB1. Notice current stays alive through X1's parallel NO(a) contact! (Flip Power OFF to reset since there is no Stop button yet.)"
+    },
+    "latch_stop": {
+      "title": "2. Latch w/ Stop (정지 우선 자기유지 회로)",
+      "goal": "Standard industrial Start/Stop memory circuit driving Relay X1 and Red Lamp RL (적색 표시등).",
+      "terms": [
+        "기동 PB1 (Start · a접점)",
+        "정지 PB2 (Stop · b접점 직렬)",
+        "자기유지 X1-a"
+      ],
+      "test": "⚡ Power ON → Tap PB1 (X1 + RL latch ON) → Tap PB2 NC(b) to break the series path and stop."
+    },
+    "mc_latch": {
+      "title": "3. MC Latch (전자접촉기 자기유지 및 운전/정지 표시)",
+      "goal": "Control a 3-Phase Induction Motor (3상 유도전동기 IM) using Magnetic Contactor MC1 (전자접촉기) with Green standby (GL) and Red run (RL) status lamps.",
+      "terms": [
+        "전자접촉기 MC1 (주접점 R·S·T + 보조 a/b)",
+        "퓨즈 F1/F2 (단락 보호)",
+        "운전등 RL(a) / 정지등 GL(b)"
+      ],
+      "test": "⚡ Power ON → GL lights immediately via MC1-b → Tap PB2 (Start): GL turns OFF, MC1 + RL + Motor turn ON → Tap PB1 (Stop): returns to standby GL."
+    },
+    "interlock": {
+      "title": "4. Interlock Circuit (인터록 · 상대방 동시투입 방지 회로)",
+      "goal": "Ensure Relay X1 (RL) and Relay X2 (GL) can NEVER energize at the same time—critical for preventing opposing machine motions.",
+      "terms": [
+        "인터록 (Mutual Interlock)",
+        "상대방 b접점 직렬 삽입 (X2-b in X1, X1-b in X2)",
+        "선행 우선 회로"
+      ],
+      "test": "⚡ Power ON → Tap PB1 (X1 + RL latch ON) → Try pressing PB2: X1's open NC(b) blocks X2! Tap PB3 (Stop) first, then tap PB2 (X2 + GL latch ON)."
+    },
+    "a_contact": {
+      "title": "5. a-contact Circuit (a접점 · 상시개방 NO 동작)",
+      "goal": "Observe basic Arbeit / Normally Open (a접점 · 상시개방) relay amplification without a seal-in latch.",
+      "terms": [
+        "a접점 (Arbeit / Make / NO)",
+        "코일 여자 시 닫힘 (Closes when energized)"
+      ],
+      "test": "⚡ Power ON → Hold PB1 down: X1 energizes and closes X1-a to light RL → Release PB1: X1 and RL turn OFF immediately."
+    },
+    "b_contact": {
+      "title": "6. b-contact Circuit (b접점 · 상시폐쇄 NC 동작)",
+      "goal": "Observe Break / Normally Closed (b접점 · 상시폐쇄) logic where pressing PB1 interrupts current.",
+      "terms": [
+        "b접점 (Break / NC)",
+        "평상시 닫힘 · 동작 시 열림"
+      ],
+      "test": "⚡ Power ON → Examine how PB1-NC(b) energizes X1 at rest (opening X1-b so GL stays OFF) → Hold PB1: X1 drops out, X1-b re-closes, and GL lights ON!"
+    },
+    "c_contact": {
+      "title": "7. c-contact Circuit (c접점 · a/b 전환 동작)",
+      "goal": "Switch output cleanly between Green Lamp GL (via X1-b) at rest and Red Lamp RL (via X1-a) when active.",
+      "terms": [
+        "c접점 (Changeover / Form-C)",
+        "교대 점등 (GL ↔ RL Switching)"
+      ],
+      "test": "⚡ Power ON → GL is ON at rest (through X1-b) → Hold PB1: GL turns OFF and RL turns ON (through X1-a)."
+    },
+    "and_circuit": {
+      "title": "8. Series AND Circuit (직렬 AND 논리 회로)",
+      "goal": "Red Lamp RL turns ON only when BOTH Relay X1 AND Relay X2 have been latched ON (two-condition safety logic).",
+      "terms": [
+        "직렬 연결 (Series AND Logic)",
+        "X1-a 직렬 X2-a",
+        "전체 리셋 PB3-b"
+      ],
+      "test": "⚡ Power ON → Tap PB1 (only X1 latches; RL stays OFF) → Tap PB2 (X2 latches too; now X1-a + X2-a complete the series path and RL lights!) → Tap PB3 to reset."
+    },
+    "or_circuit": {
+      "title": "9. Parallel OR Circuit (병렬 OR 논리 회로)",
+      "goal": "Red Lamp RL turns ON when EITHER Relay X1 OR Relay X2 is latched ON (multi-station start logic).",
+      "terms": [
+        "병렬 연결 (Parallel OR Logic)",
+        "X1-a 병렬 X2-a",
+        "다중 기동"
+      ],
+      "test": "⚡ Power ON → Tap PB1 (RL lights via X1-a) → Tap PB3 (Reset) → Tap PB2 (RL also lights via X2-a!)."
+    },
+    "motor_circuit": {
+      "title": "10. Motor Control w/ THR (전동기 기동·정지 및 과부하 경보)",
+      "goal": "Full industrial DOL motor starter with Thermal Overload Relay THR (열동계전기) trip cut-off and Yellow fault lamp YL.",
+      "terms": [
+        "주회로 (Main 3-Ph R·S·T)",
+        "보조회로 (Control)",
+        "THR 95-96(b접점 차단) / 95-98(a접점 경보 YL)"
+      ],
+      "test": "⚡ Power ON (GL standby) → Tap PB1 (Motor spins CW + RL ON) → Click THR 'Trip' button: Motor stops immediately and YL fault lamp lights! Click THR again to reset."
+    },
+    "motor_fwd_rev": {
+      "title": "11. Motor FWD/REV Control (3상 전동기 정역 운전 회로)",
+      "goal": "Run the 3-phase motor Forward (CW · 정회전) via MC1 or Reverse (CCW · 역회전) via MC2 by swapping two main phases (R↔T) with strict electrical interlock.",
+      "terms": [
+        "정역 운전 (FWD/REV)",
+        "3상 중 2상 교차 (R↔T Phase Swap)",
+        "MC1-b / MC2-b 상호 인터록 (합선 방지)"
+      ],
+      "test": "⚡ Power ON → Tap PB1 (Motor spins FWD CW + RL) → Try PB2 (blocked by MC1-b interlock!) → Tap PB3 (Stop) → Tap PB2 (Motor spins REV CCW + GL)."
+    },
+    "star_delta": {
+      "title": "12. Y-Δ Motor Starting (Y-Δ 기동 회로 — 대용량 전동기)",
+      "goal": "Start the 6-lead motor gently in Star/Wye (Y기동: MCM + MCY) to cut starting current to 1/3, then automatically switch to full Delta run (Δ운전: MCM + MCD) via Timer T!",
+      "terms": [
+        "Y기동 (MCY 중성점 단락 · YL)",
+        "한시 전환 (Timer T_b 열림 → T_a 닫힘)",
+        "Δ운전 (MCD 상전압 인가 · GL) + MCY/MCD 인터록"
+      ],
+      "test": "⚡ Power ON → Tap PB1: MCM + MCY + Timer energize (Motor starts in Y-START, RL+YL ON) → Watch Timer count down to 0.0s: MCY drops out & MCD engages (Δ-RUN, RL+GL ON)! Tap PB2 to stop."
+    },
+    "timer_circuit": {
+      "title": "13. On-Delay Timer Circuit (타이머 순시 자기유지 · 한시 전환)",
+      "goal": "Use Timer T's instantaneous contact T-a(순시) for immediate self-holding while delayed contacts switch from RL T-b(한시) to YL T-a(한시) after the preset delay.",
+      "terms": [
+        "한시동작 순시복귀 (On-Delay Timer)",
+        "순시 a접점 (Inst NO · 즉시 닫힘)",
+        "한시 b접점→열림 / 한시 a접점→닫힘"
+      ],
+      "test": "⚡ Power ON (RL is ON via T-b) → Tap PB1: Timer latches via T-a(순시) and counts down → At 0.0s, T-b opens (RL OFF) and T-a closes (YL ON)! Tap PB2 to reset."
+    }
+  }
 }

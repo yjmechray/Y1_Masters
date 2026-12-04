@@ -187,6 +187,52 @@
     .diag-modal-body { padding: 16px; overflow: auto; display: flex; align-items: center; justify-content: center; background: #ffffff; }
     .diag-modal-body svg { width: 100%; height: auto; max-height: 75vh; display: block !important; }
 
+
+    /* Step 2: Live Current-Flow, Timer Readout, Motor Telemetry & MAIA Briefing */
+    @keyframes currentDash { to { stroke-dashoffset: -28; } }
+    .wire-energized-r {
+      stroke: #f59e0b !important;
+      stroke-width: 5.2 !important;
+      opacity: 1 !important;
+      stroke-dasharray: 10 4;
+      animation: currentDash 0.55s linear infinite;
+      filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.85)) !important;
+    }
+    .wire-energized-3ph {
+      stroke: #10b981 !important;
+      stroke-width: 5.5 !important;
+      opacity: 1 !important;
+      stroke-dasharray: 12 4;
+      animation: currentDash 0.4s linear infinite;
+      filter: drop-shadow(0 0 7px rgba(16, 185, 129, 0.85)) !important;
+    }
+    .terminal.term-energized {
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.75), 0 0 8px rgba(245, 158, 11, 0.9) !important;
+    }
+    .flow-btn { display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 700; }
+    .flow-btn.active { background: #fffbeb; color: #b45309; border-color: #f59e0b; }
+
+    .timer-top-bar { display: flex; align-items: center; justify-content: space-between; gap: 4px; width: 100%; margin-bottom: 3px; padding: 0 2px; }
+    .timer-lcd { font-family: 'Consolas', monospace; font-size: 0.68rem; font-weight: 800; background: #0f172a; color: #38bdf8; padding: 1px 5px; border-radius: 4px; border: 1px solid #334155; min-width: 44px; text-align: center; letter-spacing: 0.02em; }
+    .timer-lcd.counting { color: #fde047; border-color: #eab308; box-shadow: 0 0 6px rgba(234, 179, 8, 0.4); }
+    .timer-lcd.done { color: #4ade80; border-color: #22c55e; box-shadow: 0 0 6px rgba(34, 197, 94, 0.45); }
+    .timer-sec-sel { font-size: 0.6rem; font-weight: 800; padding: 1px 3px !important; border: 1px solid #64748b !important; border-radius: 4px !important; background: #ffffff !important; color: #0f172a !important; box-shadow: none !important; cursor: pointer; }
+
+    .motor-badge { font-size: 0.58rem; font-weight: 800; padding: 1px 6px; border-radius: 999px; background: #e2e8f0; color: #475569; border: 1px solid #94a3b8; letter-spacing: 0.03em; margin-top: -2px; margin-bottom: 2px; white-space: nowrap; }
+    .motor-badge.fwd { background: #dcfce7; color: #166534; border-color: #22c55e; }
+    .motor-badge.rev { background: #dbeafe; color: #1e40af; border-color: #3b82f6; }
+    .motor-badge.star { background: #fef9c3; color: #854d0e; border-color: #eab308; }
+    .motor-badge.delta { background: #d1fae5; color: #065f46; border-color: #10b981; box-shadow: 0 0 8px rgba(16, 185, 129, 0.4); }
+    .motor-badge.open-err { background: #fee2e2; color: #991b1b; border-color: #ef4444; }
+    .spinning-star { animation: spinCW 0.68s linear infinite; }
+
+    .maia-brief { padding: 0.75rem 0.9rem; background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%); font-size: 0.78rem; line-height: 1.48; color: #1e293b; display: flex; flex-direction: column; gap: 0.48rem; }
+    .maia-brief-goal { margin: 0; font-weight: 600; color: #0f172a; }
+    .maia-term-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+    .maia-term-chip { font-size: 0.67rem; font-weight: 700; background: #ffffff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 2px 7px; border-radius: 999px; }
+    .maia-test-box { background: #ffffff; border: 1px solid #e2e8f0; border-left: 3px solid #059669; border-radius: 6px; padding: 6px 8px; font-size: 0.73rem; color: #334155; }
+    .maia-test-box b { color: #065f46; }
+
   </style>
 </head>
 <body>
@@ -216,6 +262,9 @@
         <span class="breaker-dot"></span>
         <span id="power-breaker-lbl">⚡ Power: OFF (배선)</span>
       </button>
+      <button id="flow-toggle-btn" class="flow-btn active" onclick="toggleLiveFlow()" title="Highlight live current paths when Power is ON (전류 흐름 시각화)">
+        <span>✨ Flow: ON</span>
+      </button>
       <button onclick="toggleSidebar()" id="sidebar-toggle-btn">Hide Sidebar</button>
       <button class="warning" onclick="undoWire()">Undo</button>
       <button class="danger" onclick="clearWires()">Clear</button>
@@ -231,6 +280,11 @@
   <div class="workspace">
     <div class="sidebar" id="sidebar">
       <div class="sidebar-content">
+        <details class="collapsible-panel" open>
+          <summary>🤖 MAIA Briefing (실습 가이드)</summary>
+          <div id="maia-brief-box" class="maia-brief"></div>
+        </details>
+
         <details class="collapsible-panel" open>
           <summary>Schematic Diagram (시퀀스 도면)</summary>
           <div id="diagram-container" class="diagram-container">
@@ -567,9 +621,13 @@
       pb1: false, pb2: false, pb3: false,
       x1: false, x2: false, rl: false, gl: false, yl: false, wl: false,
       mc1: false, mc2: false, mc3: false, t1_coil: false, t1_delay_active: false, 
-      thrTripped: false, motorDirection: 'none', shortedNodes: new Set(), powerOn: false
+      thrTripped: false, motorDirection: 'none', motorMode: 'stop',
+      shortedNodes: new Set(), liveControlNodes: new Set(), liveMainNodes: new Set(),
+      powerOn: false, showFlow: true, timerPresetMs: 3000, timerRemainingMs: 3000
     };
     let pendingLoadTimers = [];
+    window.timerTickInterval = null;
+    let CIRCUIT_BRIEFINGS = {"latch_basic": {"title": "1. Basic Latch (자기유지 기본 회로)", "goal": "Keep Relay X1 (릴레이) energized even after you release momentary pushbutton PB1.", "terms": ["자기유지 (Self-Holding)", "보조계전기 X1 (Relay)", "병렬 a접점 (Parallel NO)"], "test": "Flip ⚡ Power ON → Tap & release PB1. Notice current stays alive through X1's parallel NO(a) contact! (Flip Power OFF to reset since there is no Stop button yet.)"}, "latch_stop": {"title": "2. Latch w/ Stop (정지 우선 자기유지 회로)", "goal": "Standard industrial Start/Stop memory circuit driving Relay X1 and Red Lamp RL (적색 표시등).", "terms": ["기동 PB1 (Start · a접점)", "정지 PB2 (Stop · b접점 직렬)", "자기유지 X1-a"], "test": "⚡ Power ON → Tap PB1 (X1 + RL latch ON) → Tap PB2 NC(b) to break the series path and stop."}, "mc_latch": {"title": "3. MC Latch (전자접촉기 자기유지 및 운전/정지 표시)", "goal": "Control a 3-Phase Induction Motor (3상 유도전동기 IM) using Magnetic Contactor MC1 (전자접촉기) with Green standby (GL) and Red run (RL) status lamps.", "terms": ["전자접촉기 MC1 (주접점 R·S·T + 보조 a/b)", "퓨즈 F1/F2 (단락 보호)", "운전등 RL(a) / 정지등 GL(b)"], "test": "⚡ Power ON → GL lights immediately via MC1-b → Tap PB2 (Start): GL turns OFF, MC1 + RL + Motor turn ON → Tap PB1 (Stop): returns to standby GL."}, "interlock": {"title": "4. Interlock Circuit (인터록 · 상대방 동시투입 방지 회로)", "goal": "Ensure Relay X1 (RL) and Relay X2 (GL) can NEVER energize at the same time—critical for preventing opposing machine motions.", "terms": ["인터록 (Mutual Interlock)", "상대방 b접점 직렬 삽입 (X2-b in X1, X1-b in X2)", "선행 우선 회로"], "test": "⚡ Power ON → Tap PB1 (X1 + RL latch ON) → Try pressing PB2: X1's open NC(b) blocks X2! Tap PB3 (Stop) first, then tap PB2 (X2 + GL latch ON)."}, "a_contact": {"title": "5. a-contact Circuit (a접점 · 상시개방 NO 동작)", "goal": "Observe basic Arbeit / Normally Open (a접점 · 상시개방) relay amplification without a seal-in latch.", "terms": ["a접점 (Arbeit / Make / NO)", "코일 여자 시 닫힘 (Closes when energized)"], "test": "⚡ Power ON → Hold PB1 down: X1 energizes and closes X1-a to light RL → Release PB1: X1 and RL turn OFF immediately."}, "b_contact": {"title": "6. b-contact Circuit (b접점 · 상시폐쇄 NC 동작)", "goal": "Observe Break / Normally Closed (b접점 · 상시폐쇄) logic where pressing PB1 interrupts current.", "terms": ["b접점 (Break / NC)", "평상시 닫힘 · 동작 시 열림"], "test": "⚡ Power ON → Examine how PB1-NC(b) energizes X1 at rest (opening X1-b so GL stays OFF) → Hold PB1: X1 drops out, X1-b re-closes, and GL lights ON!"}, "c_contact": {"title": "7. c-contact Circuit (c접점 · a/b 전환 동작)", "goal": "Switch output cleanly between Green Lamp GL (via X1-b) at rest and Red Lamp RL (via X1-a) when active.", "terms": ["c접점 (Changeover / Form-C)", "교대 점등 (GL ↔ RL Switching)"], "test": "⚡ Power ON → GL is ON at rest (through X1-b) → Hold PB1: GL turns OFF and RL turns ON (through X1-a)."}, "and_circuit": {"title": "8. Series AND Circuit (직렬 AND 논리 회로)", "goal": "Red Lamp RL turns ON only when BOTH Relay X1 AND Relay X2 have been latched ON (two-condition safety logic).", "terms": ["직렬 연결 (Series AND Logic)", "X1-a 직렬 X2-a", "전체 리셋 PB3-b"], "test": "⚡ Power ON → Tap PB1 (only X1 latches; RL stays OFF) → Tap PB2 (X2 latches too; now X1-a + X2-a complete the series path and RL lights!) → Tap PB3 to reset."}, "or_circuit": {"title": "9. Parallel OR Circuit (병렬 OR 논리 회로)", "goal": "Red Lamp RL turns ON when EITHER Relay X1 OR Relay X2 is latched ON (multi-station start logic).", "terms": ["병렬 연결 (Parallel OR Logic)", "X1-a 병렬 X2-a", "다중 기동"], "test": "⚡ Power ON → Tap PB1 (RL lights via X1-a) → Tap PB3 (Reset) → Tap PB2 (RL also lights via X2-a!)."}, "motor_circuit": {"title": "10. Motor Control w/ THR (전동기 기동·정지 및 과부하 경보)", "goal": "Full industrial DOL motor starter with Thermal Overload Relay THR (열동계전기) trip cut-off and Yellow fault lamp YL.", "terms": ["주회로 (Main 3-Ph R·S·T)", "보조회로 (Control)", "THR 95-96(b접점 차단) / 95-98(a접점 경보 YL)"], "test": "⚡ Power ON (GL standby) → Tap PB1 (Motor spins CW + RL ON) → Click THR 'Trip' button: Motor stops immediately and YL fault lamp lights! Click THR again to reset."}, "motor_fwd_rev": {"title": "11. Motor FWD/REV Control (3상 전동기 정역 운전 회로)", "goal": "Run the 3-phase motor Forward (CW · 정회전) via MC1 or Reverse (CCW · 역회전) via MC2 by swapping two main phases (R↔T) with strict electrical interlock.", "terms": ["정역 운전 (FWD/REV)", "3상 중 2상 교차 (R↔T Phase Swap)", "MC1-b / MC2-b 상호 인터록 (합선 방지)"], "test": "⚡ Power ON → Tap PB1 (Motor spins FWD CW + RL) → Try PB2 (blocked by MC1-b interlock!) → Tap PB3 (Stop) → Tap PB2 (Motor spins REV CCW + GL)."}, "star_delta": {"title": "12. Y-Δ Motor Starting (Y-Δ 기동 회로 — 대용량 전동기)", "goal": "Start the 6-lead motor gently in Star/Wye (Y기동: MCM + MCY) to cut starting current to 1/3, then automatically switch to full Delta run (Δ운전: MCM + MCD) via Timer T!", "terms": ["Y기동 (MCY 중성점 단락 · YL)", "한시 전환 (Timer T_b 열림 → T_a 닫힘)", "Δ운전 (MCD 상전압 인가 · GL) + MCY/MCD 인터록"], "test": "⚡ Power ON → Tap PB1: MCM + MCY + Timer energize (Motor starts in Y-START, RL+YL ON) → Watch Timer count down to 0.0s: MCY drops out & MCD engages (Δ-RUN, RL+GL ON)! Tap PB2 to stop."}, "timer_circuit": {"title": "13. On-Delay Timer Circuit (타이머 순시 자기유지 · 한시 전환)", "goal": "Use Timer T's instantaneous contact T-a(순시) for immediate self-holding while delayed contacts switch from RL T-b(한시) to YL T-a(한시) after the preset delay.", "terms": ["한시동작 순시복귀 (On-Delay Timer)", "순시 a접점 (Inst NO · 즉시 닫힘)", "한시 b접점→열림 / 한시 a접점→닫힘"], "test": "⚡ Power ON (RL is ON via T-b) → Tap PB1: Timer latches via T-a(순시) and counts down → At 0.0s, T-b opens (RL OFF) and T-a closes (YL ON)! Tap PB2 to reset."}};
     window.timerTimeout = null;
 
     const wireColors = ['#e11d48', '#2563eb', '#16a34a', '#d97706', '#4f46e5', '#db2777'];
@@ -674,10 +732,25 @@
       ]
     };
 
+    function renderMaiaBriefing() {
+      const box = document.getElementById('maia-brief-box');
+      if (!box) return;
+      const key = lessonSelect.value;
+      const b = CIRCUIT_BRIEFINGS[key];
+      if (!b) { box.innerHTML = ''; return; }
+      const chips = (b.terms || []).map(t => `<span class="maia-term-chip">${t}</span>`).join('');
+      box.innerHTML = `
+        <p class="maia-brief-goal">${b.goal}</p>
+        <div class="maia-term-chips">${chips}</div>
+        <div class="maia-test-box"><b>▶ Test Guide (동작 확인):</b> ${b.test}</div>
+      `;
+    }
+
     lessonSelect.addEventListener('change', (e) => {
       document.querySelectorAll('#diagram-container svg').forEach(svg => svg.classList.remove('active'));
       const activeSvg = document.getElementById('diag_' + e.target.value);
       if(activeSvg) activeSvg.classList.add('active');
+      renderMaiaBriefing();
       clearWires();
     });
 
@@ -726,8 +799,18 @@
         `);
       });
 
-      createModule('timer1_mod', 735, 20, 110, 150, 'Timer (T) <span class="kr-sub">타이머</span>', `
-        <div class="timer-indicator" id="ind_t1"></div>
+      createModule('timer1_mod', 733, 20, 116, 154, 'Timer (T) <span class="kr-sub">타이머</span>', `
+        <div class="timer-top-bar" onclick="event.stopPropagation()">
+          <div class="timer-indicator" id="ind_t1" style="margin-bottom:0;"></div>
+          <span class="timer-lcd" id="timer-lcd">3.0s</span>
+          <select id="timer-sec-sel" class="timer-sec-sel" onchange="changeTimerPreset(this.value)" title="Timer delay setting (설정 시간)">
+            <option value="1">1s</option>
+            <option value="2">2s</option>
+            <option value="3" selected>3s</option>
+            <option value="5">5s</option>
+            <option value="8">8s</option>
+          </select>
+        </div>
         <div class="grid-row" style="gap:8px;">
             <div class="grid-col"><div class="terminal term-red" id="t1_coil_top"></div><div class="symbol">A1</div><div class="terminal term-red" id="t1_coil_bot"></div></div>
             <div class="grid-col"><div class="terminal term-yellow" id="t1_inst_no_top"></div><div class="symbol">Inst NO</div><div class="terminal term-yellow" id="t1_inst_no_bot"></div></div>
@@ -832,8 +915,9 @@
         </div>
       `);
 
-      createModule('motor_mod', 1070, 360, 170, 180, 'Motor (IM) <span class="kr-sub">3상 유도전동기</span>', `
-        <div class="grid-row" style="gap:4px; margin-top:5px;">
+      createModule('motor_mod', 1070, 360, 170, 192, 'Motor (IM) <span class="kr-sub">3상 유도전동기</span>', `
+        <div class="motor-badge" id="motor-mode-badge">STOP (정지)</div>
+        <div class="grid-row" style="gap:4px; margin-top:1px;">
             <div class="grid-col"><div class="terminal term-black" id="mot_U"></div><div class="symbol">U</div></div>
             <div class="grid-col"><div class="terminal term-black" id="mot_V"></div><div class="symbol">V</div></div>
             <div class="grid-col"><div class="terminal term-black" id="mot_W"></div><div class="symbol">W</div></div>
@@ -922,6 +1006,74 @@
       lbl.textContent = state.powerOn ? '⚡ Power: ON (통전 테스트)' : '⚡ Power: OFF (안전 배선)';
     }
 
+
+    function updateTimerLCD() {
+      const lcd = document.getElementById('timer-lcd');
+      if (!lcd) return;
+      if (!state.powerOn || !state.t1_coil) {
+        lcd.className = 'timer-lcd';
+        lcd.textContent = (state.timerPresetMs / 1000).toFixed(1) + 's';
+      } else if (state.t1_delay_active) {
+        lcd.className = 'timer-lcd done';
+        lcd.textContent = '0.0s✓';
+      } else {
+        lcd.className = 'timer-lcd counting';
+        lcd.textContent = Math.max(0, state.timerRemainingMs / 1000).toFixed(1) + 's';
+      }
+    }
+
+    function stopTimerCountdown() {
+      clearTimeout(window.timerTimeout);
+      clearInterval(window.timerTickInterval);
+      window.timerTimeout = null;
+      window.timerTickInterval = null;
+      state.timerRemainingMs = state.timerPresetMs;
+      updateTimerLCD();
+    }
+
+    function startTimerCountdown() {
+      clearTimeout(window.timerTimeout);
+      clearInterval(window.timerTickInterval);
+      const startedAt = Date.now();
+      const duration = state.timerPresetMs;
+      state.timerRemainingMs = duration;
+      updateTimerLCD();
+      window.timerTickInterval = setInterval(() => {
+        const elapsed = Date.now() - startedAt;
+        state.timerRemainingMs = Math.max(0, duration - elapsed);
+        updateTimerLCD();
+      }, 100);
+      window.timerTimeout = setTimeout(() => {
+        clearInterval(window.timerTickInterval);
+        window.timerTickInterval = null;
+        state.timerRemainingMs = 0;
+        state.t1_delay_active = true;
+        updateTimerLCD();
+        evaluateCircuit();
+      }, duration);
+    }
+
+    function changeTimerPreset(secVal) {
+      const sec = Math.max(1, Math.min(15, parseInt(secVal, 10) || 3));
+      state.timerPresetMs = sec * 1000;
+      if (state.powerOn && state.t1_coil && !state.t1_delay_active) {
+        startTimerCountdown();
+      } else {
+        state.timerRemainingMs = state.timerPresetMs;
+        updateTimerLCD();
+      }
+    }
+
+    function toggleLiveFlow() {
+      state.showFlow = !state.showFlow;
+      const btn = document.getElementById('flow-toggle-btn');
+      if (btn) {
+        btn.classList.toggle('active', state.showFlow);
+        btn.innerHTML = state.showFlow ? '<span>✨ Flow: ON</span>' : '<span>✨ Flow: OFF</span>';
+      }
+      evaluateCircuit();
+    }
+
     function togglePowerBreaker(forceState) {
       if (selectedTerminal) {
         selectedTerminal.classList.remove('selected');
@@ -930,9 +1082,9 @@
       }
       state.powerOn = typeof forceState === 'boolean' ? forceState : !state.powerOn;
       if (!state.powerOn) {
-        clearTimeout(window.timerTimeout);
         state.t1_coil = false;
         state.t1_delay_active = false;
+        stopTimerCountdown();
       }
       syncBreakerUI();
       evaluateCircuit();
@@ -941,9 +1093,9 @@
     function ensureSafeWiringPowerOff() {
       if (state.powerOn) {
         state.powerOn = false;
-        clearTimeout(window.timerTimeout);
         state.t1_coil = false;
         state.t1_delay_active = false;
+        stopTimerCountdown();
         syncBreakerUI();
         evaluateCircuit();
         return true;
@@ -1032,10 +1184,10 @@
     function clearWires() {
       pendingLoadTimers.forEach(t => clearTimeout(t));
       pendingLoadTimers = [];
-      clearTimeout(window.timerTimeout);
       state.powerOn = false;
       state.t1_coil = false;
       state.t1_delay_active = false;
+      stopTimerCountdown();
       syncBreakerUI();
       wires = [];
       document.querySelectorAll('.hint-flash').forEach(el => el.classList.remove('hint-flash'));
@@ -1132,6 +1284,31 @@
           </div>
         `).join('');
       }
+      syncLiveFlowClasses();
+    }
+
+    function syncLiveFlowClasses() {
+      const showLive = state.powerOn && state.showFlow && !isShortCircuit;
+      const isMainTerm = (id) => /^main_|^mc[123]_[RSTUVW]_|^thr1_[UVW]_|^mot_/.test(id);
+      const paths = document.querySelectorAll('.wire-path');
+      wires.forEach((w, index) => {
+          const p = paths[index];
+          if (!p) return;
+          p.classList.remove('wire-shorted', 'wire-energized-r', 'wire-energized-3ph');
+          if (isShortCircuit && state.shortedNodes.has(w.a) && state.shortedNodes.has(w.b)) {
+              p.classList.add('wire-shorted');
+          } else if (showLive) {
+              if (isMainTerm(w.a) && isMainTerm(w.b) && state.liveMainNodes.has(w.a) && state.liveMainNodes.has(w.b)) {
+                  p.classList.add('wire-energized-3ph');
+              } else if (state.liveControlNodes.has(w.a) && state.liveControlNodes.has(w.b)) {
+                  p.classList.add('wire-energized-r');
+              }
+          }
+      });
+      document.querySelectorAll('.terminal').forEach(term => {
+          const live = showLive && (state.liveControlNodes.has(term.id) || (isMainTerm(term.id) && state.liveMainNodes.has(term.id)));
+          term.classList.toggle('term-energized', live);
+      });
     }
 
     // --- LOGIC ENGINE ---
@@ -1240,10 +1417,10 @@
         if (state.t1_coil !== t1Energized) {
             state.t1_coil = t1Energized; changed = true;
             if (t1Energized) {
-                clearTimeout(window.timerTimeout);
-                window.timerTimeout = setTimeout(() => { state.t1_delay_active = true; evaluateCircuit(); }, 3000);
+                startTimerCountdown();
             } else {
-                clearTimeout(window.timerTimeout); state.t1_delay_active = false;
+                state.t1_delay_active = false;
+                stopTimerCountdown();
             }
         }
 
@@ -1261,20 +1438,47 @@
           state[stateKey] = (rNet.has(top) || rNet.has(bot) || mRNet.has(top) || mRNet.has(bot)) && (tNet.has(top) || tNet.has(bot) || mTNet.has(top) || mTNet.has(bot));
         });
 
-        // Motor Phase Rotation Logic
+        // Save live energized node sets for Step 2 visual current-flow highlighting
+        state.liveMainNodes = new Set([...mRNet, ...mSNet, ...mTNet]);
+        state.liveControlNodes = new Set([...rNet]);
+
+        // Motor Phase Rotation & Y-Delta Winding Logic
         let u_power = mRNet.has('mot_U') || mSNet.has('mot_U') || mTNet.has('mot_U');
         let v_power = mRNet.has('mot_V') || mSNet.has('mot_V') || mTNet.has('mot_V');
         let w_power = mRNet.has('mot_W') || mSNet.has('mot_W') || mTNet.has('mot_W');
-        
         let hasPrimary = u_power && v_power && w_power;
-        
+
+        const usesSixLeads = wires.some(w => /^mot_[XYZ]$/.test(w.a) || /^mot_[XYZ]$/.test(w.b)) || lessonSelect.value === 'star_delta';
         if (hasPrimary) {
-            if (mRNet.has('mot_U') && mSNet.has('mot_V') && mTNet.has('mot_W')) state.motorDirection = 'cw';
-            else if (mTNet.has('mot_U') && mSNet.has('mot_V') && mRNet.has('mot_W')) state.motorDirection = 'ccw';
-            else state.motorDirection = 'cw'; // default to cw
-            state.motorOn = true;
+            const dir = (mTNet.has('mot_U') && mSNet.has('mot_V') && mRNet.has('mot_W')) ? 'ccw' : 'cw';
+            if (usesSixLeads) {
+                const xNet = getConnected('mot_X');
+                const isStarClosed = xNet.has('mot_Y') && xNet.has('mot_Z') && !state.liveMainNodes.has('mot_X');
+                const x_p = mRNet.has('mot_X') || mSNet.has('mot_X') || mTNet.has('mot_X');
+                const y_p = mRNet.has('mot_Y') || mSNet.has('mot_Y') || mTNet.has('mot_Y');
+                const z_p = mRNet.has('mot_Z') || mSNet.has('mot_Z') || mTNet.has('mot_Z');
+                const isDeltaClosed = x_p && y_p && z_p;
+                if (isDeltaClosed) {
+                    state.motorDirection = dir;
+                    state.motorMode = 'delta';
+                    state.motorOn = true;
+                } else if (isStarClosed) {
+                    state.motorDirection = dir;
+                    state.motorMode = 'star';
+                    state.motorOn = true;
+                } else {
+                    state.motorDirection = 'none';
+                    state.motorMode = 'open_xyz';
+                    state.motorOn = false;
+                }
+            } else {
+                state.motorDirection = dir;
+                state.motorMode = dir === 'ccw' ? 'rev' : 'fwd';
+                state.motorOn = true;
+            }
         } else {
             state.motorDirection = 'none';
+            state.motorMode = 'stop';
             state.motorOn = false;
         }
       }
@@ -1303,18 +1507,28 @@
           else if (state.t1_coil) tInd.classList.add('on');
       }
 
+      updateTimerLCD();
+
       const motorBlade = document.getElementById('motor_blade');
       if(motorBlade) {
-          motorBlade.className.baseVal = "motor-blade" + (state.motorDirection === 'cw' ? " spinning-cw" : (state.motorDirection === 'ccw' ? " spinning-ccw" : ""));
+          let spinCls = "";
+          if (state.motorMode === 'star') spinCls = " spinning-star";
+          else if (state.motorDirection === 'cw') spinCls = " spinning-cw";
+          else if (state.motorDirection === 'ccw') spinCls = " spinning-ccw";
+          motorBlade.className.baseVal = "motor-blade" + spinCls;
       }
 
-      const paths = document.querySelectorAll('.wire-path');
-      wires.forEach((w, index) => {
-          if (paths[index]) {
-              if (isShortCircuit && state.shortedNodes.has(w.a) && state.shortedNodes.has(w.b)) paths[index].classList.add('wire-shorted');
-              else paths[index].classList.remove('wire-shorted');
-          }
-      });
+      const mBadge = document.getElementById('motor-mode-badge');
+      if (mBadge) {
+          if (state.motorMode === 'star') { mBadge.className = 'motor-badge star'; mBadge.textContent = 'Y-START (성형 기동)'; }
+          else if (state.motorMode === 'delta') { mBadge.className = 'motor-badge delta'; mBadge.textContent = 'Δ-RUN (삼각 운전)'; }
+          else if (state.motorMode === 'fwd') { mBadge.className = 'motor-badge fwd'; mBadge.textContent = 'FWD · CW (정회전)'; }
+          else if (state.motorMode === 'rev') { mBadge.className = 'motor-badge rev'; mBadge.textContent = 'REV · CCW (역회전)'; }
+          else if (state.motorMode === 'open_xyz') { mBadge.className = 'motor-badge open-err'; mBadge.textContent = 'OPEN X·Y·Z (결선 대기)'; }
+          else { mBadge.className = 'motor-badge'; mBadge.textContent = 'STOP (정지)'; }
+      }
+
+      syncLiveFlowClasses();
     }
 
     function showHint() {
@@ -1370,6 +1584,11 @@
     document.getElementById('diag_latch_basic').classList.add('active');
     buildHardware();
     syncBreakerUI();
+    renderMaiaBriefing();
+    fetch('https://raw.githubusercontent.com/yjmechray/Y1_Masters/refs/heads/main/data/Sequence_Control/Sequence_Circuits_Meta.json?t=' + Date.now())
+      .then(r => r.ok ? r.json() : null)
+      .then(d => { if (d && d.briefings) { CIRCUIT_BRIEFINGS = d.briefings; renderMaiaBriefing(); } })
+      .catch(() => {});
     if (window.innerWidth < 1150) {
       if (window.innerWidth < 768) {
         document.getElementById('sidebar').classList.add('collapsed');
