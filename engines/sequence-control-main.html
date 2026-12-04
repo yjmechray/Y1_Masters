@@ -8,7 +8,7 @@
   #app-root { min-height: 0 !important; height: 100vh !important; height: 100dvh !important; }
 </style>
 <script>(function(){
-  const LOCAL_MAP = {"urls": {"https://raw.githubusercontent.com/yjmechray/Y1_Masters/refs/heads/main/data/Sequence_Control/Sequence_Circuits_Meta.json": "Sequence_Control/Sequence_Circuits_Meta.json", "https://raw.githubusercontent.com/yjmechray/Y1_Masters/main/data/Sequence_Control/Sequence_Circuits_Meta.json": "Sequence_Control/Sequence_Circuits_Meta.json"}, "files": {"sequence_circuits_meta.json": "Sequence_Control/Sequence_Circuits_Meta.json"}};
+  const LOCAL_MAP = {"urls": {"https://raw.githubusercontent.com/yjmechray/Y1_Masters/refs/heads/main/data/Sequence_Control/Sequence_Circuits_Meta.json": "Sequence_Control/Sequence_Circuits_Meta.json", "https://raw.githubusercontent.com/yjmechray/Y1_Masters/main/data/Sequence_Control/Sequence_Circuits_Meta.json": "Sequence_Control/Sequence_Circuits_Meta.json", "https://raw.githubusercontent.com/yjmechray/Y1_Masters/refs/heads/main/data/Sequence_Control/Sequence_Study_Decks.json": "Sequence_Control/Sequence_Study_Decks.json", "https://raw.githubusercontent.com/yjmechray/Y1_Masters/main/data/Sequence_Control/Sequence_Study_Decks.json": "Sequence_Control/Sequence_Study_Decks.json"}, "files": {"sequence_circuits_meta.json": "Sequence_Control/Sequence_Circuits_Meta.json", "sequence_study_decks.json": "Sequence_Control/Sequence_Study_Decks.json"}};
   const origFetch = window.fetch.bind(window);
   window.fetch = function(input, init) {
     try {
@@ -259,6 +259,66 @@
     .coach-step-hint { color: #991b1b; font-weight: 600; margin-top: 4px; display: block; }
     .coach-foot { padding: 12px 18px; border-top: 1px solid var(--border); background: #f8fafc; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
 
+
+    /* Step 4: Mode Tabs, 3D Terminal Flashcards & Fault/Theory Quiz */
+    .mode-tabs { display: inline-flex; background: #f1f5f9; padding: 3px; border-radius: 10px; border: 1px solid #cbd5e1; gap: 3px; flex-wrap: wrap; }
+    .mode-tab { padding: 0.36rem 0.72rem; border: none; border-radius: 7px; font-size: 0.78rem; font-weight: 800; background: transparent; color: #475569; box-shadow: none; cursor: pointer; transition: all 0.15s; white-space: nowrap; }
+    .mode-tab:hover { background: rgba(255,255,255,0.6); color: #0f172a; transform: none; box-shadow: none; }
+    .mode-tab.active { background: #ffffff; color: #0f172a; box-shadow: 0 1px 4px rgba(15,23,42,0.12); }
+    .mode-tab.active.tab-fc { color: #059669; }
+    .mode-tab.active.tab-sq { color: #4f46e5; }
+    .seq-hidden { display: none !important; }
+
+    .study-panel { flex: 1; overflow-y: auto; background: radial-gradient(circle at 15% 0%, rgba(5,150,105,0.07), transparent 40%), radial-gradient(circle at 85% 10%, rgba(79,70,229,0.08), transparent 42%), #f8fafc; padding: 18px 14px 36px; }
+    .study-wrap { max-width: 780px; margin: 0 auto; width: 100%; }
+    .study-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+    .study-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .study-pill { padding: 5px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; border: 1px solid #cbd5e1; background: #ffffff; color: #475569; box-shadow: none; }
+    .study-pill.active { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+    .study-pill.active-fc { background: #059669; color: #ffffff; border-color: #059669; }
+    .study-pill.active-sq { background: #4f46e5; color: #ffffff; border-color: #4f46e5; }
+
+    /* 3D Flashcards */
+    .fc-meta-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; font-size: 0.8rem; font-weight: 800; color: #475569; }
+    .fc-stage { perspective: 1200px; width: 100%; height: min(56vh, 390px); min-height: 310px; cursor: pointer; user-select: none; margin-bottom: 14px; }
+    .fc-card3d { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.52s cubic-bezier(0.4, 0.2, 0.2, 1); border-radius: 20px; box-shadow: 0 14px 30px -10px rgba(15,23,42,0.14); }
+    .fc-card3d.flipped { transform: rotateY(180deg); }
+    .fc-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 20px; padding: 22px 24px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; overflow-y: auto; }
+    .fc-front { background: #ffffff; border: 2px solid #e2e8f0; }
+    .fc-back { background: linear-gradient(145deg, #ecfdf5 0%, #eff6ff 100%); border: 2px solid #6ee7b7; transform: rotateY(180deg); }
+    .fc-badge { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; padding: 3px 10px; border-radius: 999px; background: #d1fae5; color: #065f46; margin-bottom: 10px; }
+    .fc-title { font-size: clamp(1.2rem, 3.2vw, 1.65rem); font-weight: 800; color: #0f172a; margin: 0 0 4px; line-height: 1.25; }
+    .fc-kr { font-size: 0.92rem; font-weight: 700; color: #059669; margin: 0 0 14px; }
+    .fc-sym { font-family: 'Consolas', 'Courier New', monospace; font-size: 0.84rem; font-weight: 700; background: #0f172a; color: #38bdf8; padding: 10px 16px; border-radius: 10px; white-space: pre-wrap; max-width: 100%; line-height: 1.45; border: 1px solid #334155; }
+    .fc-hint-tap { font-size: 0.72rem; color: #94a3b8; font-weight: 600; margin-top: 12px; }
+    .fc-back-ans { font-size: clamp(1.05rem, 2.8vw, 1.35rem); font-weight: 800; color: #064e3b; margin: 0 0 4px; line-height: 1.3; }
+    .fc-back-kr { font-size: 0.86rem; font-weight: 700; color: #047857; margin: 0 0 12px; }
+    .fc-detail { font-size: 0.84rem; color: #1e293b; background: rgba(255,255,255,0.88); border: 1px solid #cbd5e1; border-radius: 12px; padding: 10px 14px; line-height: 1.5; max-width: 620px; margin-bottom: 10px; text-align: left; }
+    .fc-hook { font-size: 0.78rem; font-weight: 700; color: #92400e; background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 7px 12px; max-width: 620px; width: 100%; text-align: left; }
+    .fc-nav-row { display: flex; justify-content: center; gap: 10px; }
+    .fc-nav-row button { min-width: 110px; padding: 0.6rem 1.1rem; font-weight: 800; border-radius: 12px; }
+
+    /* Fault & Theory Quiz */
+    .sq-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 22px; box-shadow: 0 8px 24px -10px rgba(15,23,42,0.08); }
+    .sq-prog-wrap { width: 100%; height: 7px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-bottom: 18px; }
+    .sq-prog-bar { height: 100%; background: linear-gradient(90deg, #4f46e5, #06b6d4); border-radius: 999px; transition: width 0.28s ease; }
+    .sq-q-en { font-size: clamp(1rem, 2.6vw, 1.22rem); font-weight: 800; color: #0f172a; line-height: 1.4; margin: 0 0 6px; }
+    .sq-q-ko { font-size: 0.86rem; color: #64748b; font-weight: 600; line-height: 1.48; margin: 0 0 16px; }
+    .sq-opts { display: flex; flex-direction: column; gap: 9px; margin-bottom: 16px; }
+    .sq-opt { width: 100%; text-align: left; padding: 12px 14px; border-radius: 12px; border: 1.5px solid #e2e8f0; background: #ffffff; display: flex; align-items: flex-start; gap: 10px; font-size: 0.86rem; font-weight: 600; color: #1e293b; box-shadow: none; }
+    .sq-opt:hover:not(:disabled) { border-color: #818cf8; background: #eef2ff; transform: translateY(-1px); }
+    .sq-opt.ok { border-color: #16a34a !important; background: #f0fdf4 !important; color: #14532d !important; font-weight: 700; }
+    .sq-opt.bad { border-color: #dc2626 !important; background: #fef2f2 !important; color: #7f1d1d !important; }
+    .sq-opt.dim { opacity: 0.52; }
+    .sq-ltr { width: 26px; height: 26px; border-radius: 8px; background: #f1f5f9; color: #475569; font-weight: 800; font-size: 0.76rem; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .sq-opt.ok .sq-ltr { background: #16a34a; color: #ffffff; }
+    .sq-opt.bad .sq-ltr { background: #dc2626; color: #ffffff; }
+    .sq-fb { border-radius: 12px; padding: 14px 16px; margin-bottom: 14px; border: 1px solid #c7d2fe; background: #eef2ff; font-size: 0.83rem; line-height: 1.5; color: #1e1b4b; }
+    .sq-fb.ok { border-color: #bbf7d0; background: #f0fdf4; color: #14532d; }
+    .sq-fb.bad { border-color: #fecaca; background: #fef2f2; color: #7f1d1d; }
+    .sq-fb-hook { margin-top: 8px; padding: 7px 10px; border-radius: 8px; background: #fffbeb; border: 1px solid #fde68a; color: #92400e; font-weight: 700; font-size: 0.78rem; }
+    .sq-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+
   </style>
 </head>
 <body>
@@ -266,9 +326,14 @@
   <header>
     <div class="title-area">
       <h1>Sequence Control Lab <span class="maia-pill">🤖 MAIA · 시퀀스 제어</span> <span class="mastery-pill" id="mastery-pill">⭐ 0/13 Mastered</span></h1>
-      <p>Wire safely with Power OFF (배선 모드), then flip Power ON (전원 투입) to test!</p>
+      <p id="hdr-sub-caption">Wire safely with Power OFF (배선 모드), then flip Power ON (전원 투입) to test!</p>
     </div>
-    <div class="controls">
+    <div class="mode-tabs" role="tablist" aria-label="Sequence Control learning modes">
+      <button type="button" class="mode-tab active" id="tab-btn-lab" onclick="switchSeqMode('lab')">🔧 Lab Board (실기)</button>
+      <button type="button" class="mode-tab tab-fc" id="tab-btn-fc" onclick="switchSeqMode('fc')">🗂️ Terminal Cards (단자)</button>
+      <button type="button" class="mode-tab tab-sq" id="tab-btn-sq" onclick="switchSeqMode('sq')">📝 Fault &amp; Theory Quiz (필기)</button>
+    </div>
+    <div class="controls" id="lab-controls">
       <select id="lesson-select" aria-label="Select sequence circuit">
         <option value="latch_basic">1. Basic Latch (자기유지 기본)</option>
         <option value="latch_stop">2. Latch w/ Stop (정지 우선 자기유지)</option>
@@ -304,7 +369,7 @@
     Click two terminals to connect a wire. Press buttons to test.
   </div>
 
-  <div class="workspace">
+  <div class="workspace" id="lab-workspace">
     <div class="sidebar" id="sidebar">
       <div class="sidebar-content">
         <details class="collapsible-panel" open>
@@ -607,8 +672,88 @@
     </div>
   </div>
 
+
+  <!-- Step 4: Terminal & Symbol 3D Flashcards + Sequence & Fault-Finding Quiz -->
+  <div class="study-panel seq-hidden" id="study-panel">
+    <!-- 3D FLASHCARDS VIEW -->
+    <div class="study-wrap seq-hidden" id="fc-view">
+      <div class="study-top">
+        <div class="study-pills" id="fc-cat-pills"></div>
+        <button type="button" onclick="shuffleFlashcards()">⇄ Shuffle Cards</button>
+      </div>
+      <div class="fc-meta-bar">
+        <span id="fc-counter">Card 1 / 24</span>
+        <span style="font-size:0.74rem;color:#059669;">Tap card or press Space to flip · Swipe / ← →</span>
+      </div>
+      <div class="fc-stage" id="fc-stage" onclick="flipFlashcard()">
+        <div class="fc-card3d" id="fc-card3d">
+          <div class="fc-face fc-front">
+            <span class="fc-badge" id="fc-badge"></span>
+            <h2 class="fc-title" id="fc-front-title"></h2>
+            <p class="fc-kr" id="fc-front-kr"></p>
+            <div class="fc-sym" id="fc-sym"></div>
+            <span class="fc-hint-tap">Tap to reveal pinout &amp; MAIA memory hook ↻</span>
+          </div>
+          <div class="fc-face fc-back">
+            <span class="fc-badge" id="fc-back-badge"></span>
+            <h3 class="fc-back-ans" id="fc-back-title"></h3>
+            <p class="fc-back-kr" id="fc-back-kr"></p>
+            <div class="fc-detail" id="fc-detail"></div>
+            <div class="fc-hook" id="fc-hook"></div>
+          </div>
+        </div>
+      </div>
+      <div class="fc-nav-row">
+        <button type="button" id="fc-prev-btn" onclick="stepFlashcard(-1)">&larr; Prev</button>
+        <button type="button" class="success" onclick="flipFlashcard()">↻ Flip Card</button>
+        <button type="button" class="primary" id="fc-next-btn" onclick="stepFlashcard(1)">Next &rarr;</button>
+      </div>
+    </div>
+
+    <!-- FAULT & THEORY QUIZ VIEW -->
+    <div class="study-wrap seq-hidden" id="sq-view">
+      <div class="study-top">
+        <div class="study-pills" id="sq-cat-pills"></div>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <span id="sq-score-pill" style="font-size:0.78rem;font-weight:800;background:#eef2ff;color:#4338ca;padding:4px 10px;border-radius:999px;border:1px solid #c7d2fe;">Score: 0 / 0</span>
+          <button type="button" onclick="restartSeqQuiz(true)">⇄ Shuffle Quiz</button>
+        </div>
+      </div>
+
+      <div class="sq-card" id="sq-active-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:0.76rem;font-weight:800;color:#4f46e5;">
+          <span id="sq-q-cat"></span>
+          <span id="sq-q-num">Q 1 / 20</span>
+        </div>
+        <div class="sq-prog-wrap"><div class="sq-prog-bar" id="sq-prog-bar" style="width:5%"></div></div>
+        <h2 class="sq-q-en" id="sq-q-en"></h2>
+        <p class="sq-q-ko" id="sq-q-ko"></p>
+        <div class="sq-opts" id="sq-opts"></div>
+        <div class="sq-fb seq-hidden" id="sq-fb">
+          <div id="sq-fb-txt"></div>
+          <div class="sq-fb-hook" id="sq-fb-hook"></div>
+        </div>
+        <div class="sq-foot">
+          <button type="button" class="seq-hidden" id="sq-open-board-btn" style="color:#059669;border-color:#a7f3d0;background:#ecfdf5;">🔧 Inspect This Circuit on Lab Board &rarr;</button>
+          <button type="button" class="primary seq-hidden" id="sq-next-btn" onclick="nextSeqQuizQuestion()" style="margin-left:auto;">Next Question &rarr;</button>
+        </div>
+      </div>
+
+      <div class="sq-card seq-hidden" id="sq-res-card" style="text-align:center;padding:32px 20px;">
+        <div style="font-size:2.4rem;margin-bottom:6px;">🎯</div>
+        <h2 style="margin:0 0 6px;font-size:1.45rem;font-weight:800;color:#0f172a;" id="sq-res-title">Quiz Complete!</h2>
+        <p style="margin:0 0 18px;font-size:0.9rem;color:#475569;font-weight:600;" id="sq-res-sub"></p>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;">
+          <button type="button" class="danger seq-hidden" id="sq-retry-missed-btn" onclick="retryMissedSeqQuiz()">Retry Missed Questions</button>
+          <button type="button" class="primary" onclick="restartSeqQuiz(false)">Retake Deck</button>
+          <button type="button" onclick="switchSeqMode('lab')">🔧 Back to Lab Board</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Floating Board Zoom Controls -->
-  <div class="zoom-bar" aria-label="Board zoom controls">
+  <div class="zoom-bar" id="lab-zoom-bar" aria-label="Board zoom controls">
     <button type="button" onclick="fitBoardToScreen()" title="Fit entire board to screen">Fit</button>
     <button type="button" onclick="stepZoom(-0.15)" title="Zoom out">&minus;</button>
     <span class="zoom-pct" id="zoom-pct-lbl" onclick="setZoom(1)" style="cursor:pointer;" title="Reset to 100%">100%</span>
@@ -1961,6 +2106,290 @@
       document.getElementById('coach-modal').classList.remove('open');
     }
 
+    // --- STEP 4: TERMINAL & SYMBOL 3D FLASHCARDS + FAULT/THEORY QUIZ ---
+    let SEQ_STUDY_DECKS = {"module": "MAIA Sequence Control — Terminal Flashcards & Fault Quiz", "version": "phase-4", "flashcards": [{"id": "fc-1", "cat": "Contacts & Logic", "badge": "접점 기초", "frontTitle": "a-Contact (Arbeit / NO)", "frontKr": "a접점 · 상시개방 접점", "symbol": "── ○  /  ○ ──  (Open at rest)", "backTitle": "Closes ONLY when coil/button is actuated", "backKr": "평상시 열려 있다가 동작(여자) 시 닫히는 접점", "detail": "Used for Start pushbuttons (기동 버튼) and wired in PARALLEL (병렬) across Start for self-holding (자기유지) circuits.", "hook": "a = Arbeit (Work) = Active ONLY when working!"}, {"id": "fc-2", "cat": "Contacts & Logic", "badge": "접점 기초", "frontTitle": "b-Contact (Break / NC)", "frontKr": "b접점 · 상시폐쇄 접점", "symbol": "──●──●──  (Closed at rest)", "backTitle": "Closed at rest; OPENS when coil/button is actuated", "backKr": "평상시 닫혀 있다가 동작(여자) 시 열리는 접점", "detail": "Used in SERIES (직렬) for Stop buttons (정지 버튼), THR overload cut-off (95–96), and opponent mutual interlocks (상호 인터록).", "hook": "b = Break = Breaks the circuit when pressed or energized!"}, {"id": "fc-3", "cat": "Contacts & Logic", "badge": "접점 기초", "frontTitle": "c-Contact (Changeover / Form-C)", "frontKr": "c접점 · 전환 접점", "symbol": "COM ──┬── NC(b)\n      └── NO(a)", "backTitle": "Shared COM terminal that switches from NC(b) to NO(a)", "backKr": "공통(COM) 단자 하나로 a접점과 b접점을 교대 전환", "detail": "Powers Green Standby Lamp (GL via b) at rest, then flips cleanly to Red Run Lamp (RL via a) when energized.", "hook": "c = Changeover between standby (b) and active (a)."}, {"id": "fc-4", "cat": "Contacts & Logic", "badge": "타이머 접점", "frontTitle": "Timer Delayed Make (T-a)", "frontKr": "한시동작 순시복귀 a접점 (Del NO)", "symbol": "── ▲ ── (Closes after preset delay)", "backTitle": "Closes AFTER preset time (설정 시간 후 닫힘); opens INSTANTLY on power-off", "backKr": "코일 여자 후 설정 시간 경과 시 닫히고, 전원 차단 시 즉시 열림", "detail": "Engages Delta contactor MCD in Y-Δ starting (Circuit 12) and lights delayed lamp YL in Circuit 13.", "hook": "On-Delay = Waits to turn ON, resets in 0.0s when power drops!"}, {"id": "fc-5", "cat": "Contacts & Logic", "badge": "타이머 접점", "frontTitle": "Timer Delayed Break (T-b)", "frontKr": "한시동작 순시복귀 b접점 (Del NC)", "symbol": "──▲── (Closed first, opens after delay)", "backTitle": "Conducts immediately, then OPENS after preset delay", "backKr": "초기에 닫혀 통전하다가 설정 시간 경과 후 열림 (전원 차단 시 즉시 복귀)", "detail": "Powers Star contactor MCY during the first 3 seconds of Y-Δ starting, then opens to drop MCY out before MCD engages.", "hook": "T-b runs the 'before-timer' stage (Star start / initial RL)."}, {"id": "fc-6", "cat": "Contacts & Logic", "badge": "타이머 접점", "frontTitle": "Timer Instantaneous Contact (Inst NO)", "frontKr": "타이머 순시 a접점", "symbol": "── ○ / ○ ── (Acts immediately like a relay)", "backTitle": "Closes IMMEDIATELY when Timer coil energizes (0s delay)", "backKr": "타이머 코일 전원 인가와 동시에 즉시 닫히는 자기유지용 접점", "detail": "Essential when a momentary PB1 starts a standalone Timer (Circuit 13): wire Inst NO across PB1 so the Timer stays powered while counting!", "hook": "Never use Delayed NO for self-holding—use Inst NO (1–3)!"}, {"id": "fc-7", "cat": "Pinouts (8/14-Pin)", "badge": "8핀 소켓 실기", "frontTitle": "8-Pin Timer (T) — Coil Pins", "frontKr": "8핀 타이머 전원(코일) 단자 번호", "symbol": "[ ② ── ( T ) ── ⑦ ]", "backTitle": "Pins 2 and 7", "backKr": "2번 – 7번 단자 (전원 코일 A1 / A2)", "detail": "Standard Korean KSC/IEC 8-pin round socket rule shared by 8-pin Relay (2c) and 8-pin Timer: Coil is ALWAYS pins 2 and 7.", "hook": "2 & 7 = Coil Heaven on 8-pin Relays and Timers!"}, {"id": "fc-8", "cat": "Pinouts (8/14-Pin)", "badge": "8핀 소켓 실기", "frontTitle": "8-Pin Timer — Instantaneous NO Pins", "frontKr": "8핀 타이머 순시 a접점 번호", "symbol": "[ ① (COM) ──o/o── ③ (Inst NO) ]", "backTitle": "Pins 1 and 3 (순시 a접점)", "backKr": "1번(공통) – 3번(순시 a접점) [4번은 미사용/순시b]", "detail": "Wire Pins 1 and 3 in parallel with your Start Pushbutton PB1 to seal-in (자기유지) the Timer coil.", "hook": "1–3 = Instantaneous seal-in key!"}, {"id": "fc-9", "cat": "Pinouts (8/14-Pin)", "badge": "8핀 소켓 실기", "frontTitle": "8-Pin Timer — Delayed c-Contact Pins", "frontKr": "8핀 타이머 한시 c접점 번호", "symbol": "⑧(COM) ─┬─ ⑤ (한시 b · Del NC)\n        └─ ⑥ (한시 a · Del NO)", "backTitle": "Pin 8 = COM · Pin 5 = Del NC(b) · Pin 6 = Del NO(a)", "backKr": "8번(공통) – 5번(한시 b접점) / 8번(공통) – 6번(한시 a접점)", "detail": "In Y-Δ start, feed Pin 8 from control R-bus: Pin 5 goes to Star (MCY) branch, Pin 6 goes to Delta (MCD) branch!", "hook": "8 is the gate: 8–5 stays LIVE first (b), 8–6 clicks IN later (a)!"}, {"id": "fc-10", "cat": "Pinouts (8/14-Pin)", "badge": "8핀 소켓 실기", "frontTitle": "8-Pin Relay (X · 2c) Pin Map", "frontKr": "8핀 보조계전기(릴레이) 전체 핀배열", "symbol": "Coil: ②–⑦ | Left: ①-④(b)-③(a) | Right: ⑧-⑤(b)-⑥(a)", "backTitle": "Coil 2–7 · Group 1: 1(COM)–4(b)–3(a) · Group 2: 8(COM)–5(b)–6(a)", "backKr": "전원 2·7 / 좌측 1(공통)-4(b)-3(a) / 우측 8(공통)-5(b)-6(a)", "detail": "Two independent c-contact poles allow one 8-pin relay to handle both self-holding (1–3) and interlock or lamp switching (8–5 / 8–6).", "hook": "Outer commons 1 & 8; inner b-contacts 4 & 5; middle a-contacts 3 & 6!"}, {"id": "fc-11", "cat": "Pinouts (8/14-Pin)", "badge": "14핀 소켓 실기", "frontTitle": "14-Pin Mini Relay (MY4 · 4c) Coil Pins", "frontKr": "14핀 미니 릴레이 전원(코일) 단자", "symbol": "[ ⑬ ── ( MY4 ) ── ⑭ ]", "backTitle": "Pins 13 and 14 (Bottom row)", "backKr": "13번 – 14번 단자 (코일 전원), 4조의 c접점 보유", "detail": "Provides 4 independent NO/NC pairs (matches X1/X2's 4×NO + 4×NC layout on our emulator board!). COMs: 9,10,11,12; NC: 1,2,3,4; NO: 5,6,7,8.", "hook": "14-pin relay puts its coil at the very end: 13 & 14!"}, {"id": "fc-12", "cat": "Pinouts (8/14-Pin)", "badge": "실기 배선 규격", "frontTitle": "Panel Wiring Color Code", "frontKr": "시퀀스 제어반 전선 색상 구분", "symbol": "Main 3-Ph (주회로) vs Control (보조회로)", "backTitle": "Main: R·S·T Phase Colors (Black/Heavy) · Control: Yellow · Ground: Green-Yellow", "backKr": "주회로: 상별 구분(흑·적·청 또는 갈·흑·회) / 제어회로: 황색 / 접지: 녹황색", "detail": "Notice on our emulator board: 3-Phase Main terminals are Black, NO(a) terminals are Yellow, NC(b) are Blue, and Coil/Power are Red!", "hook": "Board terminal colors tell you the function at a glance: Yellow=NO(a), Blue=NC(b)!"}, {"id": "fc-13", "cat": "MC & THR", "badge": "전자접촉기", "frontTitle": "Magnetic Contactor (MC) — Main Terminals", "frontKr": "전자접촉기(MC) 주접점 단자 (R·S·T → U·V·W)", "symbol": "R  S  T  (1/L1  3/L2  5/L3)\n│  │  │\nU  V  W  (2/T1  4/T2  6/T3)", "backTitle": "Top R·S·T = 3-Phase Line Input · Bottom U·V·W = Motor Load Output", "backKr": "상단 R·S·T(전원측 입력) → 하단 U·V·W(부하/전동기측 출력)", "detail": "Equipped with arc-quenching chutes (소호장치) to safely switch high 3-phase motor currents—unlike small control relays (X).", "hook": "Alphabetical top-to-bottom: R·S·T comes before U·V·W!"}, {"id": "fc-14", "cat": "MC & THR", "badge": "전자접촉기", "frontTitle": "MC Coil (A1/A2) & Aux Contacts (a / b)", "frontKr": "전자접촉기 코일 및 보조접점 역할", "symbol": "[A1–A2 Coil]  [a: 13–14 NO]  [b: 21–22 NC]", "backTitle": "A1–A2 drives contactor; 'a' seals-in & lights RL; 'b' interlocks & lights GL", "backKr": "A1·A2 여자 시 주접점 투입 + 보조 a접점 닫힘(자기유지) + 보조 b접점 열림(인터록)", "detail": "Never connect 3-phase power across A1–A2 to S-phase or short R↔T through an auxiliary contact!", "hook": "A1–A2 is the brain; R·S·T→U·V·W is the muscle; a & b are the messengers!"}, {"id": "fc-15", "cat": "MC & THR", "badge": "과부하 보호", "frontTitle": "THR Control Terminals: 95 – 96 – 98", "frontKr": "열동형 과부하계전기(THR) 보조단자 번호", "symbol": "95(COM) ─┬─ 96 (NC · b접점 차단)\n         └─ 98 (NO · a접점 경보)", "backTitle": "95 = Common · 95–96 = NC Trip Cut-off · 95–98 = NO Fault Lamp/Buzzer", "backKr": "95(공통) – 96(b접점: 과부하 시 제어전원 차단) / 98(a접점: 황색/백색 경보등 점등)", "detail": "Jumper F1 out to 95: route 96 to the Stop button (cuts MC on overload), and route 98 to YL/WL alarm lamp!", "hook": "95–96 stays fixed (NC normal run); 95–98 alerts late when hot (NO trip)!"}, {"id": "fc-16", "cat": "MC & THR", "badge": "과부하 보호", "frontTitle": "THR Bimetal Main Path (U·V·W → U'·V'·W')", "frontKr": "열동계전기(THR) 주회로 바이메탈 원리", "symbol": "MC (U·V·W) ──[ ♨ THR ]──▶ Motor (U·V·W)", "backTitle": "Always conducts 3-phase current; bends from heat to trip 95–96 mechanically", "backKr": "주회로 자체를 끊지 않고 과전류 열로 바이메탈이 휘어 보조접점(95-96)을 개방해 MC를 차단", "detail": "THR cannot interrupt short-circuit arcs directly—it relies on MC opening when 95–96 breaks!", "hook": "THR senses the fever in U·V·W, then tells 95–96 to pull the plug on MC!"}, {"id": "fc-17", "cat": "MC & THR", "badge": "단락 보호", "frontTitle": "Fuse (F1 / F2) vs THR", "frontKr": "퓨즈(F)와 열동계전기(THR)의 보호 역할 차이", "symbol": "Fuse = Short-Circuit (단락) · THR = Overload (과부하)", "backTitle": "Fuse melts instantly on short-circuit; THR trips after sustained motor overload", "backKr": "퓨즈(MCCB/F): 상간 단락 대전류 즉시 차단 / THR: 전동기 과부하 소손 방지", "detail": "Control circuit power is always tapped from R and T phases right into F1_in and F2_in before feeding any control switches.", "hook": "Fuse stops sudden explosions (단락); THR stops slow overheating (과부하)!"}, {"id": "fc-18", "cat": "MC & THR", "badge": "안전 원칙", "frontTitle": "Why Stop Pushbuttons Use NC (b접점)", "frontKr": "정지(Stop) 버튼에 반드시 b접점을 쓰는 이유", "symbol": "R ──[ F1 ]──[ THR 95-96 ]──[ Stop PB (b) ]──▶", "backTitle": "Fail-Safe Design: A broken/loose Stop wire safely STOPS the machine", "backKr": "페일 세이프(Fail-Safe): 정지선 단선이나 접촉 불량 발생 시 기계가 안전하게 정지되도록 설계", "detail": "If Stop used an NO contact to trigger a reset relay, a severed Stop wire would make it impossible to stop a running motor!", "hook": "Series b-contact = Fail-Safe Stop priority!"}, {"id": "fc-19", "cat": "Motor & Circuits", "badge": "핵심 공식", "frontTitle": "Self-Holding (Seal-In) Boolean Formula", "frontKr": "정지 우선 자기유지 논리식", "symbol": "X = (PB_start + X_a) · PB_stop_b", "backTitle": "(Start OR Seal-in) AND (NOT Stop)", "backKr": "기동 버튼(PB1)과 자기유지 a접점(X-a)은 병렬(OR), 정지 b접점(PB2)은 직렬(AND)", "detail": "Placing Stop NC(b) in series with the coil guarantees Stop Priority (정지 우선) even if someone holds Start and Stop together.", "hook": "Parallel to remember (OR), Series to stop (AND)!"}, {"id": "fc-20", "cat": "Motor & Circuits", "badge": "인터록", "frontTitle": "Mutual Interlock Wiring Rule", "frontKr": "상호 인터록(Interlock) 배선 공식", "symbol": "Branch 1: ──[ X2-b ]──( X1 ) | Branch 2: ──[ X1-b ]──( X2 )", "backTitle": "Put the OPPONENT's NC(b) contact in series right before YOUR coil", "backKr": "상대방 계전기/접촉기의 b접점을 내 코일 바로 앞 직렬로 교차 삽입", "detail": "Mandatory in FWD/REV (MC1 vs MC2) and Y-Δ (MCY vs MCD) where simultaneous closure causes a dead 3-phase short circuit!", "hook": "Cross your enemy's b-contact in front of your coil!"}, {"id": "fc-21", "cat": "Motor & Circuits", "badge": "정역 운전", "frontTitle": "3-Phase Motor Reversal (FWD ↔ REV)", "frontKr": "3상 유도전동기 역회전(역상) 결선법", "symbol": "FWD (MC1): R→U, S→V, T→W\nREV (MC2): T→U, S→V, R→W", "backTitle": "Swap ANY TWO of the three phases (standard: swap R ↔ T, keep S → V)", "backKr": "3상(R·S·T) 중 임의의 2상(주로 R상과 T상)을 서로 바꾸어 결선하면 회전자계가 반대로 회전", "detail": "Warning: Swapping all 3 phases cyclically (R→V, S→W, T→U) keeps the same CW phase sequence and will NOT reverse the motor!", "hook": "Keep middle S→V straight; cross outer R↔T to reverse!"}, {"id": "fc-22", "cat": "Motor & Circuits", "badge": "전동기 권선", "frontTitle": "6-Terminal Motor Leads (U·V·W & X·Y·Z)", "frontKr": "6단자 3상 전동기 권선 대응", "symbol": "Winding 1: U ∿∿ X | Winding 2: V ∿∿ Y | Winding 3: W ∿∿ Z", "backTitle": "Three internal coils (U–X, V–Y, W–Z); both ends brought out for Y-Δ switching", "backKr": "3상 각 권선의 시단(U·V·W)과 종단(X·Y·Z) 6개 단자를 인출하여 Y결선/Δ결선 전환", "detail": "If X·Y·Z are left unconnected ('OPEN X·Y·Z'), zero current can flow through the motor windings even when U·V·W have power!", "hook": "Top U·V·W enters the coils; bottom X·Y·Z closes Star or Delta!"}, {"id": "fc-23", "cat": "Motor & Circuits", "badge": "Y-Δ 기동", "frontTitle": "Y-Start (Star) Current & Torque Reduction", "frontKr": "Y-Δ 기동 시 기동전류 및 기동토크 비율", "symbol": "V_phase = V_line / √3  ⇒  I_start = 1/3 · I_DOL", "backTitle": "Starting line current AND starting torque both drop to 1/3 (33.3%) of DOL", "backKr": "전전압(직입) 기동 대비 상전압은 1/√3배, 선전류(기동전류)와 기동토크는 각각 1/3로 감소", "detail": "MCY shorts X–Y–Z together at start to protect factory transformers and prevent voltage sag on large motors (≥5.5–15 kW).", "hook": "Star (Y) cuts surge current to 1/3; Delta (Δ) delivers full 3/3 power!"}, {"id": "fc-24", "cat": "Motor & Circuits", "badge": "Y-Δ 기동", "frontTitle": "Y → Δ Contactor Switching Sequence", "frontKr": "Y-Δ 기동 접촉기 동작 순서 (MCM · MCY · MCD)", "symbol": "Start: [MCM + MCY + T] ──(delay)──▶ Run: [MCM + MCD]", "backTitle": "1) MCM + MCY + Timer ON (Y-Start) → 2) Timer opens MCY → 3) MCD closes (Δ-Run)", "backKr": "기동 시 MCM·MCY·T 동시 투입(성형 기동) → 설정 시간 후 T한시동작으로 MCY 소자 후 MCD 투입(삼각 운전)", "detail": "If MCY and MCD ever close together, MCY's star jumper directly shorts MCD's 3-phase R·S·T output!", "hook": "MCM stays ON the whole time; MCY hands the baton safely to MCD!"}], "quiz": [{"id": "sq-1", "cat": "Find the Fault", "circuitRef": "latch_stop", "qEn": "In Circuit 2 (Latch w/ Stop), pressing PB1 turns Relay X1 and Red Lamp RL ON, but both turn OFF immediately as soon as you release PB1. What is the fault?", "qKo": "정지 우선 자기유지 회로에서 PB1을 누르는 동안에만 X1과 RL이 켜지고 손을 떼면 즉시 꺼진다. 원인은?", "options": ["Missing or open parallel X1 NO(a) self-holding contact across PB1 (PB1과 병렬 연결된 X1-a 자기유지 배선 누락)", "PB2 was wired using its NC(b) contact instead of NO(a) (PB2를 b접점으로 배선함)", "RL lamp was wired in parallel with X1 coil (RL을 X1 코일과 병렬 연결함)", "Ctrl Pow R and T phases were reversed (제어전원 R상과 T상이 바뀜)"], "ans": 0, "exp": "Momentary Start button PB1 opens as soon as you release your finger. Without X1's parallel NO(a) seal-in contact (자기유지 접점) bypassing PB1, coil current is lost immediately.", "hook": "Turns ON while held, dies on release = Missing parallel NO(a) seal-in!"}, {"id": "sq-2", "cat": "Find the Fault", "circuitRef": "motor_fwd_rev", "qEn": "In Circuit 11 (Motor FWD/REV), running Forward (PB1) works, but pressing Reverse (PB2) without pressing Stop first triggers ⚠️ SHORT CIRCUIT! What critical wiring was omitted?", "qKo": "정역 운전 회로에서 정회전 중 정지 버튼을 누르지 않고 역회전(PB2)을 눌렀더니 3상 단락(합선) 경고가 발생했다. 누락된 회로는?", "options": ["Mutual interlock NC(b) contacts (MC2-b before MC1 coil & MC1-b before MC2 coil) (상호 인터록 b접점 누락)", "Self-holding NO(a) contacts across PB1 and PB2 (자기유지 a접점 누락)", "Thermal Overload Relay THR 95–98 alarm wire (THR 98번 경보선 누락)", "Green standby pilot lamp GL return wire (녹색등 귀로선 누락)"], "ans": 0, "exp": "Because MC2 swaps phases R and T relative to MC1, if MC1 and MC2 close simultaneously, Phase R connects directly to Phase T! Series interlock contacts MC1-b and MC2-b prevent both contactors from ever pulling in together.", "hook": "FWD + REV without b-contact interlock = Instant R↔T phase explosion!"}, {"id": "sq-3", "cat": "Find the Fault", "circuitRef": "motor_fwd_rev", "qEn": "In Motor FWD/REV Control, pressing PB1 spins the motor CW (FWD), and after stopping, pressing PB2 energizes MC2—yet the motor STILL spins CW instead of CCW! Why?", "qKo": "정역 회로에서 MC2가 정상 동작함에도 전동기가 역회전(CCW)하지 않고 계속 정회전(CW)한다. 원인은?", "options": ["MC2 main output U·V·W was wired identically to MC1 (no 2-phase R↔T swap) or all 3 phases were shifted cyclically", "MC2 auxiliary a-contact was wired in parallel with PB2", "THR 95–96 NC contact remained closed", "Control fuse F1 was tapped from Phase R"], "ans": 0, "exp": "To reverse a 3-phase induction motor's rotating magnetic field, you must swap EXACTLY TWO phases (e.g., MC2 U→W, V→V, W→U). Wiring U→U, V→V, W→W (or cyclic shift U→V, V→W, W→U) preserves CW rotation!", "hook": "Swap 2 phases (keep V straight, cross U↔W) — shifting all 3 keeps the same spin!"}, {"id": "sq-4", "cat": "Find the Fault", "circuitRef": "timer_circuit", "qEn": "In Circuit 13 (Timer Circuit), holding PB1 starts the Timer countdown, but releasing PB1 after 0.5s immediately resets the Timer to 3.0s! What mistake was made?", "qKo": "타이머 회로(13번)에서 PB1을 짧게 눌렀다 떼면 타이머가 자기유지되지 않고 즉시 초기화된다. 잘못 배선된 접점은?", "options": ["Wired Timer's Delayed NO (한시 a접점) across PB1 instead of Instantaneous NO (순시 a접점)", "Wired PB2 using its NC(b) contact at the top of the circuit", "Connected Red Lamp RL to Delayed NC (한시 b접점)", "Set the Timer preset selector to 3 seconds"], "ans": 0, "exp": "Delayed NO (한시 a접점, pins 8–6) stays OPEN during the 3-second countdown, so it cannot hold the Timer coil when PB1 is released! You must use Timer's Instantaneous NO (순시 a접점, pins 1–3) for self-holding.", "hook": "Self-holding needs 0.0s reaction—always seal-in a Timer with Inst NO (1–3)!"}, {"id": "sq-5", "cat": "Find the Fault", "circuitRef": "motor_circuit", "qEn": "In Circuit 10 (Motor Control w/ THR), clicking 'Trip' on THR lights Yellow Lamp YL, BUT MC1 stays latched and the motor keeps spinning! Why?", "qKo": "전동기 제어 회로에서 THR을 트립시켰더니 황색 경보등(YL)은 켜지나 전동기가 멈추지 않고 계속 회전한다. 원인은?", "options": ["Control feed bypassed THR 95–96 NC(b) and went straight from F1 to PB3 Stop (제어선이 THR 95-96 b접점을 거치지 않음)", "THR 95–98 NO(a) was connected to YL top terminal", "MC1 auxiliary b-contact was connected to Green Lamp GL", "Main 3-phase wires passed through THR U·V·W"], "ans": 0, "exp": "THR's main U·V·W bimetal strip never opens physically—it only flips control contacts 95–96 (opens) and 95–98 (closes). If MC1's control rung isn't fed through 95–96 NC(b), tripping THR won't cut power to MC1!", "hook": "F1_out → THR 95 → THR 96 → Stop PB: never skip 95–96!"}, {"id": "sq-6", "cat": "Find the Fault", "circuitRef": "star_delta", "qEn": "In Circuit 12 (Y-Δ Starting), pressing PB1 latches MCM and Timer T, yet the motor shows 'OPEN X·Y·Z' and stays still for 3s before spinning in Δ-RUN! What is broken?", "qKo": "Y-Δ 기동 회로에서 PB1을 누르면 MCM과 타이머는 동작하나 초기 3초간 전동기가 돌지 않다가 3초 후 Δ운전으로만 회전한다. 원인은?", "options": ["Star contactor MCY (MC3) coil path or MC3's R-S-T star-point jumper is open (MCY 코일 또는 중성점 단락선 누락)", "Delta contactor MCD (MC2) main R·S·T input is disconnected", "Fuse F1 is blown on the control circuit", "PB2 Stop button is stuck open"], "ans": 0, "exp": "During the initial Y-start stage, MC3 (MCY) must close and tie Motor X–Y–Z together via its R–S–T star jumper. If MCY doesn't pull in or its jumper is missing, the 6-lead motor windings remain open-circuited until MCD closes!", "hook": "Dead during Y-stage, alive in Δ-stage = Check MCY (MC3) & its R-S-T star bridge!"}, {"id": "sq-7", "cat": "Find the Fault", "circuitRef": "and_circuit", "qEn": "In Circuit 8 (Series AND), tapping PB1 alone immediately lights Red Lamp RL even though X2 has NOT been pressed yet! What did the student wire by mistake?", "qKo": "직렬 AND 회로(8번)에서 PB1만 눌렀는데도 X2 동작 없이 즉시 RL이 점등되었다. 어떤 배선 실수인가?", "options": ["Wired X1-a and X2-a in PARALLEL (OR) instead of SERIES (AND) (X1-a와 X2-a를 직렬이 아닌 병렬로 결선함)", "Used X2 NC(b) in series with X1 NO(a)", "Forgot to connect RL bottom terminal to Ctrl Pow T", "Wired PB3 NC(b) at the supply entrance"], "ans": 0, "exp": "In an AND circuit, X1 NO(a) bottom must connect to X2 NO(a) top in a single series chain before RL so BOTH relays must be ON. Connecting both tops to R and both bottoms to RL creates a Parallel OR circuit!", "hook": "Series chain (head-to-tail) = AND; side-by-side bridges = OR!"}, {"id": "sq-8", "cat": "Find the Fault", "circuitRef": "a_contact", "qEn": "When you flip ⚡ Power ON and press PB1, the banner immediately flashes '⚠️ SHORT CIRCUIT! Phase lines crossed.' What causes this classic beginner error?", "qKo": "전원을 켜고 PB1을 누르자마자 단락 경고(SHORT CIRCUIT)가 발생했다. 초보자가 가장 흔히 범하는 배선 실수는?", "options": ["Connecting PB1 NO(a) directly between Ctrl Pow R and Ctrl Pow T with no coil or lamp load in series (부하 없이 스위치 양단에 R·T 전원 직결)", "Connecting Relay X1 coil top to PB1 NO bottom and coil bottom to Pow T", "Leaving unused X1 NC contacts unconnected", "Using yellow wire for control connections"], "ans": 0, "exp": "Switches and relay contacts have near-zero resistance! Every path from R to T MUST pass through a load (Relay coil, MC coil, Timer coil, or Pilot Lamp)—never wire a switch directly across R and T.", "hook": "Never connect R to T without a Load (Coil or Lamp) eating the voltage!"}, {"id": "sq-9", "cat": "Ladder & Logic", "circuitRef": "latch_stop", "qEn": "Which Boolean logic expression represents a standard Stop-Priority Self-Holding circuit (Start = PB1, Stop = PB2, Relay = X)?", "qKo": "기동 버튼 PB1(a접점), 정지 버튼 PB2(b접점), 릴레이 X로 구성된 정지 우선 자기유지 회로의 논리식은?", "options": ["X = (PB1 + X) · PB2'", "X = (PB1 · X) + PB2", "X = PB1 + X + PB2'", "X = (PB1 + PB2') · X"], "ans": 0, "exp": "Start (PB1) and the seal-in contact (X) are in parallel (OR: PB1 + X), and that parallel group is in series (AND: ·) with the normally-closed Stop contact (PB2').", "hook": "(Start + Self) · Stop' — OR to latch, AND-NOT to stop!"}, {"id": "sq-10", "cat": "Ladder & Logic", "circuitRef": "b_contact", "qEn": "Why do industrial safety standards require Stop pushbuttons and Emergency Stops to use NC (b접점) contacts instead of NO (a접점)?", "qKo": "산업용 시퀀스 제어에서 정지 버튼 및 비상정지 스위치에 반드시 b접점(NC)을 사용하는 가장 핵심적인 이유는?", "options": ["Fail-safe protection: if a wire breaks or loosens, the circuit de-energizes and stops safely (단선 시 안전 정지 페일세이프)", "NC contacts consume more electrical power at standby", "NO contacts cannot carry 220V control voltage", "b-contacts prevent the motor from spinning counter-clockwise"], "ans": 0, "exp": "With a series NC (b접점) Stop circuit, current must flow continuously to keep the contactor latched. Any broken wire or loose screw immediately drops out the contactor instead of leaving a dangerous machine stuck ON.", "hook": "Broken wire = Machine stops safely (Fail-Safe)!"}, {"id": "sq-11", "cat": "Ladder & Logic", "circuitRef": "star_delta", "qEn": "Compared to Direct-On-Line (전전압 직입) starting, how much are the starting line current and starting torque reduced during the Y (Star) stage of a Y-Δ starter?", "qKo": "3상 유도전동기의 Y-Δ 기동 시, 전전압(Δ 직입) 기동과 비교한 기동전류 및 기동토크의 크기는?", "options": ["Both starting line current and starting torque become 1/3 (기동전류 1/3, 기동토크 1/3)", "Starting current becomes 1/√3 and torque becomes 1/2", "Starting current becomes 3 times larger and torque becomes 1/3", "Starting current becomes 1/3 while starting torque stays 100% unchanged"], "ans": 0, "exp": "In Star (Y), each winding receives V_line / √3, so phase current drops by 1/√3 AND line current equals phase current (another 1/√3 factor relative to Δ's √3), yielding (1/√3)² = 1/3 line current and 1/3 torque!", "hook": "(1/√3)² = 1/3 current AND 1/3 torque in Star!"}, {"id": "sq-12", "cat": "Ladder & Logic", "circuitRef": "timer_circuit", "qEn": "How does an On-Delay Timer (한시동작 순시복귀 타이머) behave when power to its coil (A1/A2) is cut AFTER the delay has elapsed?", "qKo": "한시동작 순시복귀형 타이머(On-Delay Timer)가 설정 시간 후 동작 완료된 상태에서 코일 전원을 차단하면 접점은 어떻게 되는가?", "options": ["All contacts (both instantaneous and delayed) reset IMMEDIATELY with zero delay (순시 및 한시 접점 모두 즉시 복귀)", "Delayed contacts wait another 3 seconds before resetting", "Delayed contacts remain latched permanently until power returns", "Only instantaneous contacts reset while delayed contacts stay closed"], "ans": 0, "exp": "'한시동작 순시복귀' literally means Timed-Operate, Instantaneous-Reset: it delays ONLY when energizing, and snaps back to normal instantly the moment coil power is removed.", "hook": "한시동작 (slow to act) + 순시복귀 (instant to reset)!"}, {"id": "sq-13", "cat": "Ladder & Logic", "circuitRef": "interlock", "qEn": "Circuit 4 (Interlock) is also called a 'First-In Priority Circuit' (선행 우선 회로). What must an operator do to switch from X1 (RL) to X2 (GL)?", "qKo": "선행 우선 인터록 회로(4번)에서 X1(적색등)이 동작 중일 때 X2(녹색등)로 전환하기 위한 올바른 조작 순서는?", "options": ["Press Stop (PB3) first to drop out X1 (re-closing X1-b), then press PB2 (정지 PB3을 먼저 눌러 X1 해제 후 PB2 조작)", "Hold PB1 and PB2 down at the exact same time", "Flip the Live Flow visual button OFF", "Press PB2 twice rapidly to override X1-b"], "ans": 0, "exp": "While X1 is energized, X1-b in X2's rung stays open, locking out PB2. Pressing PB3 (Stop) de-energizes X1, re-closing X1-b so PB2 can safely energize X2.", "hook": "Stop before you swap—that's First-In Priority!"}, {"id": "sq-14", "cat": "Ladder & Logic", "circuitRef": "c_contact", "qEn": "In standard Korean industrial control panels (Circuits 3, 7, 10), what do Red Lamp (RL) and Green Lamp (GL) indicate?", "qKo": "국내 산업 현장의 시퀀스 제어반(전자접촉기·전동기 제어)에서 적색등(RL)과 녹색등(GL)의 표준 표시는?", "options": ["RL (via a-contact) = Running / Live Danger (운전 중) · GL (via b-contact) = Stopped / Safe Standby (정지 대기)", "RL = Safe Standby · GL = Motor Running at Full Speed", "RL = Overload Tripped · GL = Fuse Blown", "Both RL and GL turn ON together during normal stop"], "ans": 0, "exp": "In Korean/IEC electrical control standards, Red (적색 RL, wired to MC-a) warns that power/machinery is LIVE and running, while Green (녹색 GL, wired to MC-b) indicates safe stopped standby.", "hook": "Red = Running/Energized (활선 운전); Green = Safe Standby (안전 정지)!"}, {"id": "sq-15", "cat": "Pinout & Hardware", "circuitRef": "timer_circuit", "qEn": "On a standard 8-pin On-Delay Timer socket, which pin numbers correspond to Coil Power, Instantaneous NO, Delayed NC, and Delayed NO?", "qKo": "표준 8핀 타이머 소켓에서 [전원 코일 / 순시 a접점 / 한시 b접점 / 한시 a접점]의 단자 번호 조합으로 옳은 것은?", "options": ["Coil: 2–7 · Inst NO: 1–3 · Del NC(b): 8–5 · Del NO(a): 8–6", "Coil: 1–8 · Inst NO: 2–7 · Del NC(b): 3–4 · Del NO(a): 5–6", "Coil: 13–14 · Inst NO: 1–4 · Del NC(b): 8–6 · Del NO(a): 8–5", "Coil: 2–7 · Inst NO: 8–6 · Del NC(b): 1–3 · Del NO(a): 1–4"], "ans": 0, "exp": "Memorize this golden 8-pin Timer map for every practical test: 2–7 = Coil, 1–3 = Instantaneous NO (순시 a), 8 = Delayed COM, 8–5 = Delayed NC (한시 b), 8–6 = Delayed NO (한시 a).", "hook": "2-7 Power, 1-3 Instant, 8-5 Before, 8-6 After!"}, {"id": "sq-16", "cat": "Pinout & Hardware", "circuitRef": "motor_circuit", "qEn": "On a Thermal Overload Relay (THR · 열동형 과부하계전기), what are the roles of terminals 95, 96, and 98?", "qKo": "열동형 과부하계전기(THR)의 보조단자 95, 96, 98번의 기능 연결이 올바른 것은?", "options": ["95 = Common · 95–96 = NC(b) cuts MC coil on trip · 95–98 = NO(a) turns ON fault lamp/buzzer", "95 = Coil A1 · 96 = Coil A2 · 98 = Ground", "95–96 = NO(a) fault alarm · 95–98 = NC(b) normal run path", "95, 96, 98 = 3-phase main motor output terminals"], "ans": 0, "exp": "Terminal 95 is the common feed (from Fuse F1 out). Under normal operation 95–96 (NC) powers the control circuit; on overload trip, 95–96 opens to stop the motor and 95–98 (NO) closes to light YL/WL.", "hook": "95–96 Normal Run (NC); 95–98 Trip Alarm (NO)!"}, {"id": "sq-17", "cat": "Pinout & Hardware", "circuitRef": "latch_basic", "qEn": "On an 8-pin Control Relay (8핀 릴레이 · 2c), if Pin 1 is Common #1 and Pin 8 is Common #2, which pins are the NO (a접점) contacts?", "qKo": "8핀 보조계전기(2c 릴레이)에서 1번과 8번이 각각 공통(COM) 단자일 때, a접점(NO) 쌍에 해당하는 번호는?", "options": ["1–3 and 8–6 (while 1–4 and 8–5 are NC b-contacts)", "1–4 and 8–5 (while 1–3 and 8–6 are NC b-contacts)", "2–7 and 1–8", "3–6 and 4–5"], "ans": 0, "exp": "On a standard 8-pin 2c relay (with 2–7 as the coil): Left pole is 1(COM)–4(NC)–3(NO), and Right pole is 8(COM)–5(NC)–6(NO).", "hook": "1–3 & 8–6 = Make (NO/a); 1–4 & 8–5 = Break (NC/b)!"}, {"id": "sq-18", "cat": "Pinout & Hardware", "circuitRef": "mc_latch", "qEn": "Why must you use a Magnetic Contactor (MC · 전자접촉기) rather than a small Control Relay (X · 보조계전기) to switch a 3-phase induction motor?", "qKo": "3상 유도전동기의 주회로 개폐 시 소형 보조계전기(릴레이 X) 대신 반드시 전자접촉기(MC)를 사용해야 하는 이유는?", "options": ["MC has high-current 3-phase main contacts (R·S·T / U·V·W) and arc-extinguishing chutes (소호장치)", "Control Relays cannot operate on AC control voltage", "Magnetic Contactors do not require a coil to operate", "Relays only have b-contacts and no a-contacts"], "ans": 0, "exp": "Switching an inductive 3-phase motor draws heavy inrush current and creates intense electrical arcs. Magnetic Contactors include heavy main contacts and arc chutes (소호실) designed for power switching, whereas Relays handle low-current logic only.", "hook": "Relay (X) = Brain logic; Contactor (MC) = High-power muscle + arc shield!"}, {"id": "sq-19", "cat": "Pinout & Hardware", "circuitRef": "interlock", "qEn": "On a 14-pin Mini Control Relay (MY4 · 4c), which two pin numbers supply power to the electromagnet coil?", "qKo": "14핀 미니 릴레이(MY4 · 4c) 소켓에서 코일 전원(A1, A2)을 인가하는 단자 번호는?", "options": ["Pins 13 and 14", "Pins 2 and 7", "Pins 1 and 14", "Pins 7 and 8"], "ans": 0, "exp": "Unlike 8-pin octal sockets (2 & 7), 14-pin rectangular MY4 relays place the coil on the bottom pair: Pins 13 and 14 (with 4×NC on 1–4, 4×NO on 5–8, and 4×COM on 9–12).", "hook": "8-pin coil = 2 & 7; 14-pin coil = 13 & 14!"}, {"id": "sq-20", "cat": "Pinout & Hardware", "circuitRef": "motor_circuit", "qEn": "What is the distinct protection role of Control Fuses (F1/F2) vs. the Thermal Overload Relay (THR) in a motor starter panel?", "qKo": "전동기 제어반에서 퓨즈(F1/F2)와 열동형 과부하계전기(THR)의 보호 목적을 바르게 구분한 것은?", "options": ["Fuse protects wiring against instantaneous Short-Circuits (단락 보호); THR protects the motor windings against sustained Overloads (과부하 보호)", "Fuse protects against motor overload; THR protects against phase-to-phase short circuits", "Both devices only light pilot lamps without interrupting any circuit", "THR reverses motor rotation while Fuse reduces starting current to 1/3"], "ans": 0, "exp": "Short circuits draw huge instantaneous fault currents that melt Fuses immediately, whereas mechanical motor overloads draw 1.2×–2× rated current over seconds/minutes, heating THR's bimetal to trip 95–96 before insulation burns.", "hook": "Fuse = Short-Circuit shield (단락); THR = Motor Overload guard (과부하)!"}]};
+    let seqActiveMode = 'lab'; // 'lab' | 'fc' | 'sq'
+
+    // Flashcard state
+    let fcCat = 'ALL';
+    let fcList = [];
+    let fcIdx = 0;
+    let fcFlipped = false;
+    let fcTouchX = 0;
+
+    // Quiz state
+    let sqCat = 'ALL';
+    let sqList = [];
+    let sqMissed = [];
+    let sqIdx = 0;
+    let sqScore = 0;
+    let sqAnswered = false;
+    let sqCorrectOptIdx = 0;
+
+    function switchSeqMode(mode) {
+      seqActiveMode = mode;
+      ['lab', 'fc', 'sq'].forEach(m => {
+        const btn = document.getElementById('tab-btn-' + m);
+        if (btn) btn.classList.toggle('active', m === mode);
+      });
+      const isLab = mode === 'lab';
+      document.getElementById('lab-controls').classList.toggle('seq-hidden', !isLab);
+      document.getElementById('status-panel').classList.toggle('seq-hidden', !isLab);
+      document.getElementById('lab-workspace').classList.toggle('seq-hidden', !isLab);
+      document.getElementById('lab-zoom-bar').classList.toggle('seq-hidden', !isLab);
+      document.getElementById('study-panel').classList.toggle('seq-hidden', isLab);
+      document.getElementById('fc-view').classList.toggle('seq-hidden', mode !== 'fc');
+      document.getElementById('sq-view').classList.toggle('seq-hidden', mode !== 'sq');
+
+      const cap = document.getElementById('hdr-sub-caption');
+      if (cap) {
+        if (mode === 'lab') cap.textContent = 'Wire safely with Power OFF (배선 모드), then flip Power ON (전원 투입) to test!';
+        else if (mode === 'fc') cap.textContent = 'Master 8/14-pin relay & timer pinouts, MC/THR terminals, and sequence symbols (단자·기호 마스터)!';
+        else cap.textContent = 'Diagnose real wiring faults & ace sequence logic exam questions (실기 고장진단 · 필기 대비)!';
+      }
+
+      if (mode === 'lab') {
+        setTimeout(renderWires, 30);
+      } else if (mode === 'fc') {
+        if (!fcList.length) initFlashcards();
+      } else if (mode === 'sq') {
+        if (!sqList.length) initSeqQuiz();
+      }
+    }
+
+    function shuffleCopy(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // --- Flashcards Logic ---
+    function initFlashcards() {
+      const all = SEQ_STUDY_DECKS.flashcards || [];
+      const cats = ['ALL', ...new Set(all.map(c => c.cat))];
+      const box = document.getElementById('fc-cat-pills');
+      box.innerHTML = '';
+      cats.forEach(c => {
+        const cnt = c === 'ALL' ? all.length : all.filter(x => x.cat === c).length;
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'study-pill' + (c === fcCat ? ' active-fc' : '');
+        b.textContent = c === 'ALL' ? `All (${cnt})` : `${c} (${cnt})`;
+        b.onclick = () => { fcCat = c; initFlashcards(); };
+        box.appendChild(b);
+      });
+      fcList = fcCat === 'ALL' ? all.slice() : all.filter(x => x.cat === fcCat);
+      fcIdx = 0;
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      if (!fcList.length) return;
+      fcFlipped = false;
+      document.getElementById('fc-card3d').classList.remove('flipped');
+      const item = fcList[fcIdx];
+      document.getElementById('fc-counter').textContent = `Card ${fcIdx + 1} / ${fcList.length}`;
+      document.getElementById('fc-badge').textContent = item.badge || item.cat;
+      document.getElementById('fc-back-badge').textContent = item.badge || item.cat;
+      document.getElementById('fc-front-title').textContent = item.frontTitle;
+      document.getElementById('fc-front-kr').textContent = item.frontKr;
+      document.getElementById('fc-sym').textContent = item.symbol || '';
+      document.getElementById('fc-back-title').textContent = item.backTitle;
+      document.getElementById('fc-back-kr').textContent = item.backKr;
+      document.getElementById('fc-detail').textContent = item.detail;
+      document.getElementById('fc-hook').textContent = '🧠 Memory Hook: ' + item.hook;
+      document.getElementById('fc-prev-btn').disabled = fcIdx === 0;
+      document.getElementById('fc-next-btn').textContent = fcIdx === fcList.length - 1 ? 'Restart ↻' : 'Next →';
+    }
+
+    function flipFlashcard() {
+      fcFlipped = !fcFlipped;
+      document.getElementById('fc-card3d').classList.toggle('flipped', fcFlipped);
+    }
+
+    function stepFlashcard(dir) {
+      if (!fcList.length) return;
+      let next = fcIdx + dir;
+      if (next < 0) return;
+      if (next >= fcList.length) next = 0;
+      if (fcFlipped) {
+        fcFlipped = false;
+        document.getElementById('fc-card3d').classList.remove('flipped');
+        setTimeout(() => { fcIdx = next; renderFlashcard(); }, 160);
+      } else {
+        fcIdx = next;
+        renderFlashcard();
+      }
+    }
+
+    function shuffleFlashcards() {
+      fcList = shuffleCopy(fcList);
+      fcIdx = 0;
+      renderFlashcard();
+    }
+
+    const fcStageEl = document.getElementById('fc-stage');
+    if (fcStageEl) {
+      fcStageEl.addEventListener('touchstart', e => { if (e.touches.length === 1) fcTouchX = e.touches[0].clientX; }, { passive: true });
+      fcStageEl.addEventListener('touchend', e => {
+        if (!e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - fcTouchX;
+        if (Math.abs(dx) > 55) stepFlashcard(dx < 0 ? 1 : -1);
+      }, { passive: true });
+    }
+
+    // --- Fault & Theory Quiz Logic ---
+    function initSeqQuiz(doShuffle = false) {
+      const all = SEQ_STUDY_DECKS.quiz || [];
+      const cats = ['ALL', ...new Set(all.map(q => q.cat))];
+      const box = document.getElementById('sq-cat-pills');
+      box.innerHTML = '';
+      cats.forEach(c => {
+        const cnt = c === 'ALL' ? all.length : all.filter(x => x.cat === c).length;
+        const icon = c === 'Find the Fault' ? '🔍 ' : (c === 'Ladder & Logic' ? '📐 ' : (c === 'Pinout & Hardware' ? '🔌 ' : ''));
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'study-pill' + (c === sqCat ? ' active-sq' : '');
+        b.textContent = c === 'ALL' ? `All (${cnt})` : `${icon}${c} (${cnt})`;
+        b.onclick = () => { sqCat = c; initSeqQuiz(false); };
+        box.appendChild(b);
+      });
+      const base = sqCat === 'ALL' ? all.slice() : all.filter(x => x.cat === sqCat);
+      sqList = doShuffle ? shuffleCopy(base) : base;
+      sqMissed = [];
+      sqIdx = 0;
+      sqScore = 0;
+      document.getElementById('sq-res-card').classList.add('seq-hidden');
+      document.getElementById('sq-active-card').classList.remove('seq-hidden');
+      renderSeqQuizQuestion();
+    }
+
+    function restartSeqQuiz(doShuffle) {
+      initSeqQuiz(doShuffle);
+    }
+
+    function retryMissedSeqQuiz() {
+      if (!sqMissed.length) return;
+      sqList = shuffleCopy(sqMissed);
+      sqMissed = [];
+      sqIdx = 0;
+      sqScore = 0;
+      document.getElementById('sq-res-card').classList.add('seq-hidden');
+      document.getElementById('sq-active-card').classList.remove('seq-hidden');
+      renderSeqQuizQuestion();
+    }
+
+    function renderSeqQuizQuestion() {
+      if (!sqList.length) return;
+      sqAnswered = false;
+      const q = sqList[sqIdx];
+      document.getElementById('sq-q-cat').textContent = q.cat.toUpperCase();
+      document.getElementById('sq-q-num').textContent = `Q ${sqIdx + 1} / ${sqList.length}`;
+      document.getElementById('sq-score-pill').textContent = `Score: ${sqScore} / ${sqList.length}`;
+      document.getElementById('sq-prog-bar').style.width = `${Math.round(((sqIdx + 1) / sqList.length) * 100)}%`;
+      document.getElementById('sq-q-en').textContent = q.qEn;
+      document.getElementById('sq-q-ko').textContent = q.qKo;
+
+      const paired = shuffleCopy(q.options.map((txt, i) => ({ txt, ok: i === q.ans })));
+      sqCorrectOptIdx = paired.findIndex(p => p.ok);
+
+      const optsEl = document.getElementById('sq-opts');
+      optsEl.innerHTML = '';
+      paired.forEach((item, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sq-opt';
+        const ltr = document.createElement('span');
+        ltr.className = 'sq-ltr';
+        ltr.textContent = String.fromCharCode(65 + i);
+        const txtSpan = document.createElement('span');
+        txtSpan.textContent = item.txt;
+        btn.append(ltr, txtSpan);
+        btn.onclick = () => answerSeqQuiz(i);
+        optsEl.appendChild(btn);
+      });
+
+      document.getElementById('sq-fb').classList.add('seq-hidden');
+      document.getElementById('sq-next-btn').classList.add('seq-hidden');
+      const jumpBtn = document.getElementById('sq-open-board-btn');
+      if (q.circuitRef) {
+        jumpBtn.classList.remove('seq-hidden');
+        jumpBtn.onclick = () => {
+          lessonSelect.value = q.circuitRef;
+          lessonSelect.dispatchEvent(new Event('change'));
+          switchSeqMode('lab');
+        };
+      } else {
+        jumpBtn.classList.add('seq-hidden');
+      }
+    }
+
+    function answerSeqQuiz(picked) {
+      if (sqAnswered) return;
+      sqAnswered = true;
+      const q = sqList[sqIdx];
+      const ok = picked === sqCorrectOptIdx;
+      if (ok) sqScore++; else sqMissed.push(q);
+      document.getElementById('sq-score-pill').textContent = `Score: ${sqScore} / ${sqList.length}`;
+
+      const btns = document.getElementById('sq-opts').querySelectorAll('button');
+      btns.forEach((b, i) => {
+        b.disabled = true;
+        if (i === sqCorrectOptIdx) b.classList.add('ok');
+        else if (i === picked && !ok) b.classList.add('bad');
+        else b.classList.add('dim');
+      });
+
+      const fb = document.getElementById('sq-fb');
+      fb.className = 'sq-fb ' + (ok ? 'ok' : 'bad');
+      document.getElementById('sq-fb-txt').innerHTML = `<b>${ok ? '✓ Correct!' : '✕ MAIA Diagnostic:'}</b> ${q.exp}`;
+      document.getElementById('sq-fb-hook').textContent = '🧠 Memory Hook: ' + q.hook;
+      fb.classList.remove('seq-hidden');
+
+      const nxt = document.getElementById('sq-next-btn');
+      nxt.textContent = sqIdx === sqList.length - 1 ? 'View Final Score →' : 'Next Question →';
+      nxt.classList.remove('seq-hidden');
+    }
+
+    function nextSeqQuizQuestion() {
+      if (sqIdx < sqList.length - 1) {
+        sqIdx++;
+        renderSeqQuizQuestion();
+      } else {
+        document.getElementById('sq-active-card').classList.add('seq-hidden');
+        const res = document.getElementById('sq-res-card');
+        res.classList.remove('seq-hidden');
+        const pct = Math.round((sqScore / Math.max(1, sqList.length)) * 100);
+        document.getElementById('sq-res-title').textContent = pct >= 85 ? '🎉 Sequence Control Exam Ready!' : 'Good Practice Run!';
+        document.getElementById('sq-res-sub').textContent = `You scored ${sqScore} / ${sqList.length} (${pct}%). ${sqMissed.length ? `Review your ${sqMissed.length} missed item(s) below!` : 'Zero missed questions — flawless mastery!'}`;
+        const retryBtn = document.getElementById('sq-retry-missed-btn');
+        retryBtn.classList.toggle('seq-hidden', sqMissed.length === 0);
+        if (sqMissed.length) retryBtn.textContent = `Retry Missed (${sqMissed.length})`;
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+      if (seqActiveMode === 'fc') {
+        if (e.key === ' ') { e.preventDefault(); flipFlashcard(); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); stepFlashcard(1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); stepFlashcard(-1); }
+      } else if (seqActiveMode === 'sq' && !document.getElementById('sq-active-card').classList.contains('seq-hidden')) {
+        if (!sqAnswered) {
+          const map = { '1': 0, '2': 1, '3': 2, '4': 3, 'a': 0, 'b': 1, 'c': 2, 'd': 3 };
+          const idx = map[e.key.toLowerCase()];
+          if (idx !== undefined) answerSeqQuiz(idx);
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          nextSeqQuizQuestion();
+        }
+      }
+    });
+
+
     function showHint() {
       let targetWires = lessons[document.getElementById('lesson-select').value];
       if(!targetWires) targetWires = [];
@@ -2020,6 +2449,10 @@
     fetch('https://raw.githubusercontent.com/yjmechray/Y1_Masters/refs/heads/main/data/Sequence_Control/Sequence_Circuits_Meta.json?t=' + Date.now())
       .then(r => r.ok ? r.json() : null)
       .then(d => { if (d && d.briefings) { CIRCUIT_BRIEFINGS = d.briefings; renderMaiaBriefing(); } })
+      .catch(() => {});
+    fetch('https://raw.githubusercontent.com/yjmechray/Y1_Masters/refs/heads/main/data/Sequence_Control/Sequence_Study_Decks.json?t=' + Date.now())
+      .then(r => r.ok ? r.json() : null)
+      .then(d => { if (d && d.flashcards && d.quiz) { SEQ_STUDY_DECKS = d; } })
       .catch(() => {});
     if (window.innerWidth < 1150) {
       if (window.innerWidth < 768) {
