@@ -233,13 +233,39 @@
     .maia-test-box { background: #ffffff; border: 1px solid #e2e8f0; border-left: 3px solid #059669; border-radius: 6px; padding: 6px 8px; font-size: 0.73rem; color: #334155; }
     .maia-test-box b { color: #065f46; }
 
+
+    /* Step 3: MAIA Diagnostic Coach & Check My Circuit */
+    .check-btn { background: linear-gradient(135deg, #059669, #10b981); color: #ffffff; border-color: #059669; font-weight: 800; display: inline-flex; align-items: center; gap: 0.35rem; box-shadow: 0 2px 8px rgba(5, 150, 105, 0.3); }
+    .check-btn:hover { background: linear-gradient(135deg, #047857, #059669); color: #ffffff; }
+    .mastery-pill { font-size: 0.72rem; font-weight: 800; background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; padding: 0.2rem 0.55rem; border-radius: 999px; white-space: nowrap; }
+
+    .coach-modal { position: fixed; inset: 0; z-index: 110; background: rgba(15, 23, 42, 0.72); display: none; align-items: center; justify-content: center; padding: 14px; backdrop-filter: blur(3px); }
+    .coach-modal.open { display: flex; }
+    .coach-card { background: #ffffff; border-radius: 16px; max-width: 620px; width: 100%; max-height: 88vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.38); border: 1px solid var(--border); }
+    .coach-head { padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); background: #f8fafc; }
+    .coach-head.pass { background: linear-gradient(135deg, #ecfdf5, #d1fae5); border-bottom-color: #a7f3d0; }
+    .coach-head.fail { background: linear-gradient(135deg, #fffbeb, #fef3c7); border-bottom-color: #fde68a; }
+    .coach-head h3 { margin: 0; font-size: 1rem; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px; }
+    .coach-body { padding: 16px 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+    .coach-summary { font-size: 0.86rem; font-weight: 600; color: #1e293b; line-height: 1.5; margin: 0; }
+    .coach-steps { display: flex; flex-direction: column; gap: 8px; }
+    .coach-step { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border-radius: 10px; border: 1px solid #e2e8f0; background: #f8fafc; font-size: 0.8rem; line-height: 1.45; }
+    .coach-step.ok { background: #f0fdf4; border-color: #bbf7d0; }
+    .coach-step.bad { background: #fef2f2; border-color: #fecaca; }
+    .coach-ico { width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 900; flex-shrink: 0; margin-top: 1px; }
+    .coach-step.ok .coach-ico { background: #16a34a; color: #ffffff; }
+    .coach-step.bad .coach-ico { background: #dc2626; color: #ffffff; }
+    .coach-step-title { font-weight: 800; color: #0f172a; display: block; }
+    .coach-step-hint { color: #991b1b; font-weight: 600; margin-top: 4px; display: block; }
+    .coach-foot { padding: 12px 18px; border-top: 1px solid var(--border); background: #f8fafc; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+
   </style>
 </head>
 <body>
 
   <header>
     <div class="title-area">
-      <h1>Sequence Control Lab <span class="maia-pill">🤖 MAIA · 시퀀스 제어</span></h1>
+      <h1>Sequence Control Lab <span class="maia-pill">🤖 MAIA · 시퀀스 제어</span> <span class="mastery-pill" id="mastery-pill">⭐ 0/13 Mastered</span></h1>
       <p>Wire safely with Power OFF (배선 모드), then flip Power ON (전원 투입) to test!</p>
     </div>
     <div class="controls">
@@ -268,7 +294,8 @@
       <button onclick="toggleSidebar()" id="sidebar-toggle-btn">Hide Sidebar</button>
       <button class="warning" onclick="undoWire()">Undo</button>
       <button class="danger" onclick="clearWires()">Clear</button>
-      <button class="success" onclick="showHint()">Hint</button>
+      <button class="check-btn" onclick="runCheckMyCircuit()" title="Let MAIA test & diagnose your circuit behavior (시퀀스 동작 채점 및 진단)">✓ Check Circuit</button>
+      <button onclick="showHint()" title="Flash one missing connection">💡 Pin Hint</button>
       <button class="primary" onclick="loadLessonTarget()">Load Target</button>
     </div>
   </header>
@@ -599,6 +626,21 @@
     </div>
   </div>
 
+  <!-- MAIA Diagnostic Coach Modal -->
+  <div class="coach-modal" id="coach-modal" onclick="if(event.target===this)closeCoachModal()">
+    <div class="coach-card" role="dialog" aria-modal="true" aria-labelledby="coach-title">
+      <div class="coach-head" id="coach-head">
+        <h3 id="coach-title">🤖 MAIA Circuit Diagnostic</h3>
+        <button type="button" onclick="closeCoachModal()">✕</button>
+      </div>
+      <div class="coach-body">
+        <p class="coach-summary" id="coach-summary"></p>
+        <div class="coach-steps" id="coach-steps"></div>
+      </div>
+      <div class="coach-foot" id="coach-foot"></div>
+    </div>
+  </div>
+
   <script>
     // Created by Ray from Global U Class, AI Convergence Mechanical Engineering 2nd Year 1st Sem
     const board = document.getElementById('board');
@@ -626,6 +668,9 @@
       powerOn: false, showFlow: true, timerPresetMs: 3000, timerRemainingMs: 3000
     };
     let pendingLoadTimers = [];
+    let usedLoadTarget = false;
+    const MASTERY_STORAGE_KEY = 'maia_seq_mastered_v1';
+    let masteredCircuits = new Set();
     window.timerTickInterval = null;
     let CIRCUIT_BRIEFINGS = {"latch_basic": {"title": "1. Basic Latch (자기유지 기본 회로)", "goal": "Keep Relay X1 (릴레이) energized even after you release momentary pushbutton PB1.", "terms": ["자기유지 (Self-Holding)", "보조계전기 X1 (Relay)", "병렬 a접점 (Parallel NO)"], "test": "Flip ⚡ Power ON → Tap & release PB1. Notice current stays alive through X1's parallel NO(a) contact! (Flip Power OFF to reset since there is no Stop button yet.)"}, "latch_stop": {"title": "2. Latch w/ Stop (정지 우선 자기유지 회로)", "goal": "Standard industrial Start/Stop memory circuit driving Relay X1 and Red Lamp RL (적색 표시등).", "terms": ["기동 PB1 (Start · a접점)", "정지 PB2 (Stop · b접점 직렬)", "자기유지 X1-a"], "test": "⚡ Power ON → Tap PB1 (X1 + RL latch ON) → Tap PB2 NC(b) to break the series path and stop."}, "mc_latch": {"title": "3. MC Latch (전자접촉기 자기유지 및 운전/정지 표시)", "goal": "Control a 3-Phase Induction Motor (3상 유도전동기 IM) using Magnetic Contactor MC1 (전자접촉기) with Green standby (GL) and Red run (RL) status lamps.", "terms": ["전자접촉기 MC1 (주접점 R·S·T + 보조 a/b)", "퓨즈 F1/F2 (단락 보호)", "운전등 RL(a) / 정지등 GL(b)"], "test": "⚡ Power ON → GL lights immediately via MC1-b → Tap PB2 (Start): GL turns OFF, MC1 + RL + Motor turn ON → Tap PB1 (Stop): returns to standby GL."}, "interlock": {"title": "4. Interlock Circuit (인터록 · 상대방 동시투입 방지 회로)", "goal": "Ensure Relay X1 (RL) and Relay X2 (GL) can NEVER energize at the same time—critical for preventing opposing machine motions.", "terms": ["인터록 (Mutual Interlock)", "상대방 b접점 직렬 삽입 (X2-b in X1, X1-b in X2)", "선행 우선 회로"], "test": "⚡ Power ON → Tap PB1 (X1 + RL latch ON) → Try pressing PB2: X1's open NC(b) blocks X2! Tap PB3 (Stop) first, then tap PB2 (X2 + GL latch ON)."}, "a_contact": {"title": "5. a-contact Circuit (a접점 · 상시개방 NO 동작)", "goal": "Observe basic Arbeit / Normally Open (a접점 · 상시개방) relay amplification without a seal-in latch.", "terms": ["a접점 (Arbeit / Make / NO)", "코일 여자 시 닫힘 (Closes when energized)"], "test": "⚡ Power ON → Hold PB1 down: X1 energizes and closes X1-a to light RL → Release PB1: X1 and RL turn OFF immediately."}, "b_contact": {"title": "6. b-contact Circuit (b접점 · 상시폐쇄 NC 동작)", "goal": "Observe Break / Normally Closed (b접점 · 상시폐쇄) logic where pressing PB1 interrupts current.", "terms": ["b접점 (Break / NC)", "평상시 닫힘 · 동작 시 열림"], "test": "⚡ Power ON → Examine how PB1-NC(b) energizes X1 at rest (opening X1-b so GL stays OFF) → Hold PB1: X1 drops out, X1-b re-closes, and GL lights ON!"}, "c_contact": {"title": "7. c-contact Circuit (c접점 · a/b 전환 동작)", "goal": "Switch output cleanly between Green Lamp GL (via X1-b) at rest and Red Lamp RL (via X1-a) when active.", "terms": ["c접점 (Changeover / Form-C)", "교대 점등 (GL ↔ RL Switching)"], "test": "⚡ Power ON → GL is ON at rest (through X1-b) → Hold PB1: GL turns OFF and RL turns ON (through X1-a)."}, "and_circuit": {"title": "8. Series AND Circuit (직렬 AND 논리 회로)", "goal": "Red Lamp RL turns ON only when BOTH Relay X1 AND Relay X2 have been latched ON (two-condition safety logic).", "terms": ["직렬 연결 (Series AND Logic)", "X1-a 직렬 X2-a", "전체 리셋 PB3-b"], "test": "⚡ Power ON → Tap PB1 (only X1 latches; RL stays OFF) → Tap PB2 (X2 latches too; now X1-a + X2-a complete the series path and RL lights!) → Tap PB3 to reset."}, "or_circuit": {"title": "9. Parallel OR Circuit (병렬 OR 논리 회로)", "goal": "Red Lamp RL turns ON when EITHER Relay X1 OR Relay X2 is latched ON (multi-station start logic).", "terms": ["병렬 연결 (Parallel OR Logic)", "X1-a 병렬 X2-a", "다중 기동"], "test": "⚡ Power ON → Tap PB1 (RL lights via X1-a) → Tap PB3 (Reset) → Tap PB2 (RL also lights via X2-a!)."}, "motor_circuit": {"title": "10. Motor Control w/ THR (전동기 기동·정지 및 과부하 경보)", "goal": "Full industrial DOL motor starter with Thermal Overload Relay THR (열동계전기) trip cut-off and Yellow fault lamp YL.", "terms": ["주회로 (Main 3-Ph R·S·T)", "보조회로 (Control)", "THR 95-96(b접점 차단) / 95-98(a접점 경보 YL)"], "test": "⚡ Power ON (GL standby) → Tap PB1 (Motor spins CW + RL ON) → Click THR 'Trip' button: Motor stops immediately and YL fault lamp lights! Click THR again to reset."}, "motor_fwd_rev": {"title": "11. Motor FWD/REV Control (3상 전동기 정역 운전 회로)", "goal": "Run the 3-phase motor Forward (CW · 정회전) via MC1 or Reverse (CCW · 역회전) via MC2 by swapping two main phases (R↔T) with strict electrical interlock.", "terms": ["정역 운전 (FWD/REV)", "3상 중 2상 교차 (R↔T Phase Swap)", "MC1-b / MC2-b 상호 인터록 (합선 방지)"], "test": "⚡ Power ON → Tap PB1 (Motor spins FWD CW + RL) → Try PB2 (blocked by MC1-b interlock!) → Tap PB3 (Stop) → Tap PB2 (Motor spins REV CCW + GL)."}, "star_delta": {"title": "12. Y-Δ Motor Starting (Y-Δ 기동 회로 — 대용량 전동기)", "goal": "Start the 6-lead motor gently in Star/Wye (Y기동: MCM + MCY) to cut starting current to 1/3, then automatically switch to full Delta run (Δ운전: MCM + MCD) via Timer T!", "terms": ["Y기동 (MCY 중성점 단락 · YL)", "한시 전환 (Timer T_b 열림 → T_a 닫힘)", "Δ운전 (MCD 상전압 인가 · GL) + MCY/MCD 인터록"], "test": "⚡ Power ON → Tap PB1: MCM + MCY + Timer energize (Motor starts in Y-START, RL+YL ON) → Watch Timer count down to 0.0s: MCY drops out & MCD engages (Δ-RUN, RL+GL ON)! Tap PB2 to stop."}, "timer_circuit": {"title": "13. On-Delay Timer Circuit (타이머 순시 자기유지 · 한시 전환)", "goal": "Use Timer T's instantaneous contact T-a(순시) for immediate self-holding while delayed contacts switch from RL T-b(한시) to YL T-a(한시) after the preset delay.", "terms": ["한시동작 순시복귀 (On-Delay Timer)", "순시 a접점 (Inst NO · 즉시 닫힘)", "한시 b접점→열림 / 한시 a접점→닫힘"], "test": "⚡ Power ON (RL is ON via T-b) → Tap PB1: Timer latches via T-a(순시) and counts down → At 0.0s, T-b opens (RL OFF) and T-a closes (YL ON)! Tap PB2 to reset."}};
     window.timerTimeout = null;
@@ -1189,6 +1234,7 @@
       state.t1_delay_active = false;
       stopTimerCountdown();
       syncBreakerUI();
+      usedLoadTarget = false;
       wires = [];
       document.querySelectorAll('.hint-flash').forEach(el => el.classList.remove('hint-flash'));
       renderWires(); evaluateCircuit();
@@ -1531,6 +1577,390 @@
       syncLiveFlowClasses();
     }
 
+
+    // --- STEP 3: PURE SANDBOX BEHAVIORAL SIMULATOR & MAIA DIAGNOSTIC COACH ---
+    function loadMasteryProgress() {
+      try {
+        const raw = localStorage.getItem(MASTERY_STORAGE_KEY);
+        if (raw) JSON.parse(raw).forEach(k => masteredCircuits.add(k));
+      } catch (_) {}
+      updateMasteryUI();
+    }
+
+    function saveMasteryProgress(circuitKey) {
+      masteredCircuits.add(circuitKey);
+      try { localStorage.setItem(MASTERY_STORAGE_KEY, JSON.stringify([...masteredCircuits])); } catch (_) {}
+      updateMasteryUI();
+    }
+
+    function updateMasteryUI() {
+      const pill = document.getElementById('mastery-pill');
+      if (pill) pill.textContent = `⭐ ${masteredCircuits.size}/13 Mastered`;
+      Array.from(lessonSelect.options).forEach(opt => {
+        const clean = opt.text.replace(/^✓\s*/, '');
+        opt.text = masteredCircuits.has(opt.value) ? `✓ ${clean}` : clean;
+      });
+    }
+
+    function createSimState() {
+      return {
+        pb1: false, pb2: false, pb3: false,
+        x1: false, x2: false, rl: false, gl: false, yl: false, wl: false,
+        mc1: false, mc2: false, mc3: false,
+        t1_coil: false, t1_delay_active: false,
+        thrTripped: false, short: false,
+        motorOn: false, motorDirection: 'none', motorMode: 'stop'
+      };
+    }
+
+    function stepSandbox(wireList, sim, circuitKey) {
+      let changed = true;
+      let iter = 0;
+      const usesSixLeads = wireList.some(w => /^mot_[XYZ]$/.test(w.a) || /^mot_[XYZ]$/.test(w.b)) || circuitKey === 'star_delta';
+
+      while (changed && iter < 18) {
+        changed = false;
+        iter++;
+        const g = {};
+        const edge = (u, v) => {
+          if (!u || !v) return;
+          (g[u] || (g[u] = [])).push(v);
+          (g[v] || (g[v] = [])).push(u);
+        };
+        const reach = (start) => {
+          const vis = new Set();
+          if (!g[start]) return vis;
+          const q = [start];
+          vis.add(start);
+          while (q.length) {
+            const cur = q.shift();
+            (g[cur] || []).forEach(nx => { if (!vis.has(nx)) { vis.add(nx); q.push(nx); } });
+          }
+          return vis;
+        };
+
+        wireList.forEach(w => edge(w.a, w.b));
+        [1, 2, 3].forEach(i => {
+          const pb = `pb${i}`;
+          if (sim[pb]) edge(`${pb}_no_top`, `${pb}_no_bot`);
+          else edge(`${pb}_nc_top`, `${pb}_nc_bot`);
+        });
+        [1, 2].forEach(i => {
+          const x = `x${i}`;
+          if (sim[x]) { for (let j = 1; j <= 4; j++) edge(`${x}_no${j}_top`, `${x}_no${j}_bot`); }
+          else { for (let j = 1; j <= 4; j++) edge(`${x}_nc${j}_top`, `${x}_nc${j}_bot`); }
+        });
+        if (sim.t1_coil) edge('t1_inst_no_top', 't1_inst_no_bot');
+        if (sim.t1_delay_active) edge('t1_delay_no_top', 't1_delay_no_bot');
+        else edge('t1_delay_nc_top', 't1_delay_nc_bot');
+
+        ['mc1', 'mc2', 'mc3'].forEach(mc => {
+          if (sim[mc]) {
+            edge(`${mc}_R_in`, `${mc}_U_out`); edge(`${mc}_S_in`, `${mc}_V_out`); edge(`${mc}_T_in`, `${mc}_W_out`);
+            edge(`${mc}_no_top`, `${mc}_no_bot`);
+          } else {
+            edge(`${mc}_nc_top`, `${mc}_nc_bot`);
+          }
+        });
+        edge('thr1_U_in', 'thr1_U_out'); edge('thr1_V_in', 'thr1_V_out'); edge('thr1_W_in', 'thr1_W_out');
+        if (sim.thrTripped) edge('thr1_95', 'thr1_98'); else edge('thr1_95', 'thr1_96');
+        edge('fuse_R_in', 'fuse_R_out'); edge('fuse_T_in', 'fuse_T_out');
+
+        let rNet = reach('pow_R'), tNet = reach('pow_T');
+        let mRNet = reach('main_R'), mSNet = reach('main_S'), mTNet = reach('main_T');
+        if (mRNet.has('pow_R') || rNet.has('main_R')) { const m = new Set([...rNet, ...mRNet]); rNet = m; mRNet = m; }
+        if (mTNet.has('pow_T') || tNet.has('main_T')) { const m = new Set([...tNet, ...mTNet]); tNet = m; mTNet = m; }
+
+        sim.short =
+          rNet.has('pow_T') || rNet.has('main_S') || rNet.has('main_T') ||
+          tNet.has('pow_R') || tNet.has('main_R') || tNet.has('main_S') ||
+          mRNet.has('pow_T') || mRNet.has('main_S') || mRNet.has('main_T') ||
+          mSNet.has('pow_R') || mSNet.has('pow_T') || mSNet.has('main_R') || mSNet.has('main_T') ||
+          mTNet.has('pow_R') || mTNet.has('main_R') || mTNet.has('main_S');
+
+        if (sim.short) {
+          rNet = new Set(); tNet = new Set(); mRNet = new Set(); mSNet = new Set(); mTNet = new Set();
+        }
+
+        const energized = (top, bot) =>
+          (rNet.has(top) || rNet.has(bot) || mRNet.has(top) || mRNet.has(bot)) &&
+          (tNet.has(top) || tNet.has(bot) || mTNet.has(top) || mTNet.has(bot));
+
+        [1, 2].forEach(i => {
+          const x = `x${i}`, on = energized(`${x}_coil_top`, `${x}_coil_bot`);
+          if (sim[x] !== on) { sim[x] = on; changed = true; }
+        });
+
+        const tOn = energized('t1_coil_top', 't1_coil_bot');
+        if (sim.t1_coil !== tOn) {
+          sim.t1_coil = tOn;
+          if (!tOn) sim.t1_delay_active = false;
+          changed = true;
+        }
+
+        ['mc1', 'mc2', 'mc3'].forEach(mc => {
+          const on = energized(`${mc}_coil_top`, `${mc}_coil_bot`);
+          if (sim[mc] !== on) { sim[mc] = on; changed = true; }
+        });
+
+        ['rl', 'gl', 'yl', 'wl'].forEach(l => {
+          sim[l] = energized(`lamp_${l}_top`, `lamp_${l}_bot`);
+        });
+
+        const uP = mRNet.has('mot_U') || mSNet.has('mot_U') || mTNet.has('mot_U');
+        const vP = mRNet.has('mot_V') || mSNet.has('mot_V') || mTNet.has('mot_V');
+        const wP = mRNet.has('mot_W') || mSNet.has('mot_W') || mTNet.has('mot_W');
+        const liveMain = new Set([...mRNet, ...mSNet, ...mTNet]);
+
+        if (uP && vP && wP) {
+          const dir = (mTNet.has('mot_U') && mSNet.has('mot_V') && mRNet.has('mot_W')) ? 'ccw' : 'cw';
+          if (usesSixLeads) {
+            const xNet = reach('mot_X');
+            const starClosed = xNet.has('mot_Y') && xNet.has('mot_Z') && !liveMain.has('mot_X');
+            const deltaClosed =
+              (mRNet.has('mot_X') || mSNet.has('mot_X') || mTNet.has('mot_X')) &&
+              (mRNet.has('mot_Y') || mSNet.has('mot_Y') || mTNet.has('mot_Y')) &&
+              (mRNet.has('mot_Z') || mSNet.has('mot_Z') || mTNet.has('mot_Z'));
+            if (deltaClosed) { sim.motorOn = true; sim.motorDirection = dir; sim.motorMode = 'delta'; }
+            else if (starClosed) { sim.motorOn = true; sim.motorDirection = dir; sim.motorMode = 'star'; }
+            else { sim.motorOn = false; sim.motorDirection = 'none'; sim.motorMode = 'open_xyz'; }
+          } else {
+            sim.motorOn = true; sim.motorDirection = dir; sim.motorMode = dir === 'ccw' ? 'rev' : 'fwd';
+          }
+        } else {
+          sim.motorOn = false; sim.motorDirection = 'none'; sim.motorMode = 'stop';
+        }
+      }
+      return sim;
+    }
+
+    function gradeCircuitBehavior(circuitKey, wireList) {
+      const steps = [];
+      if (!wireList || wireList.length === 0) {
+        return {
+          passed: false,
+          empty: true,
+          steps: [{
+            ok: false,
+            label: "No wires connected yet (배선 없음)",
+            hint: "Connect terminals on the board following the MAIA Briefing & Schematic Diagram, then click ✓ Check Circuit!"
+          }]
+        };
+      }
+
+      const sim = createSimState();
+      const run = (patch = {}) => { Object.assign(sim, patch); return stepSandbox(wireList, sim, circuitKey); };
+      const check = (label, ok, hint) => steps.push({ label, ok: Boolean(ok), hint });
+
+      // Universal Step 0: Initial Power-On Short-Circuit & Standby Safety
+      run({});
+      if (sim.short) {
+        check(
+          "Power-On Safety Check (투입 시 단락 여부)",
+          false,
+          "Direct short circuit (상간 단락) detected! R and T (or 3-phase R·S·T) are connected together without a load coil or lamp in between."
+        );
+        return { passed: false, steps };
+      }
+      check("Power-On Safety: Zero short circuits (단락 없음)", true, "");
+
+      if (circuitKey === 'latch_basic') {
+        check("Standby: Relay X1 starts OFF at rest (초기 X1 소자)", !sim.x1, "X1 energized immediately without pressing PB1—make sure you wired PB1 NO(a), not NC(b)!");
+        run({ pb1: true });
+        check("Press PB1: Relay X1 coil energizes (PB1 누름 → X1 여자)", sim.x1 && !sim.short, "X1 did not energize when pressing PB1. Check path: Ctrl Pow R → PB1 NO(a) → X1 Coil(R) → Ctrl Pow T.");
+        run({ pb1: false });
+        check("Release PB1: Self-holding latch keeps X1 ON (PB1 해제 후 자기유지)", sim.x1 && !sim.short, "X1 turned OFF as soon as PB1 was released! Wire an X1 NO(a) contact (자기유지 접점) in parallel across PB1 NO(a).");
+      }
+      else if (circuitKey === 'latch_stop') {
+        check("Standby: X1 & Red Lamp RL start OFF (초기 대기 상태)", !sim.x1 && !sim.rl, "X1 or RL is already ON at standby—check that PB1 uses NO(a) and PB2 uses NC(b).");
+        run({ pb1: true });
+        check("Press PB1: Both X1 and RL turn ON (기동 및 적색등 점등)", sim.x1 && sim.rl && !sim.short, !sim.x1 ? "X1 coil did not energize—check R → PB1 NO(a) → PB2 NC(b) → X1 Coil → T." : "X1 energized, but Red Lamp RL did not light—connect RL in parallel with X1 coil and return RL bottom to T.");
+        run({ pb1: false });
+        check("Release PB1: X1 & RL stay latched ON (자기유지 동작)", sim.x1 && sim.rl, "Circuit dropped out when PB1 was released! Connect X1 NO(a) in parallel with PB1 NO(a).");
+        run({ pb2: true });
+        const stopped = !sim.x1 && !sim.rl;
+        run({ pb2: false });
+        check("Press PB2 (Stop): Breaks latch and resets OFF (PB2 b접점 정지)", stopped && !sim.x1 && !sim.rl, "Pressing PB2 did not stop the circuit—PB2 NC(b) must be in series with the latch path before X1 coil.");
+      }
+      else if (circuitKey === 'mc_latch') {
+        check("Standby: Green Lamp GL is ON via MC1-b, Motor STOP (정지등 GL 점등)", sim.gl && !sim.rl && !sim.mc1 && !sim.motorOn, "In standby, GL should light through MC1 NC(b) while MC1 & Motor are OFF. Also check Fuses F1/F2 from 3-Ph R & T.");
+        run({ pb2: true });
+        check("Press PB2 (Start): MC1, RL & 3-Ph Motor turn ON, GL turns OFF", sim.mc1 && sim.rl && !sim.gl && sim.motorOn && !sim.short, !sim.mc1 ? "MC1 coil (A1/A2) did not energize when pressing PB2 NO(a)—check F1 → PB1 NC(b) → PB2 NO(a) → MC1 A1/A2 → F2." : (!sim.motorOn ? "MC1 energized, but 3-Ph Motor (IM) is not spinning! Check Main 3-Ph R·S·T → MC1 → THR → Motor U·V·W." : "Check pilot lamps: RL should be ON (via MC1-a) and GL should turn OFF (via MC1-b)."));
+        run({ pb2: false });
+        check("Release PB2: MC1-a seal-in keeps Motor running (전자접촉기 자기유지)", sim.mc1 && sim.motorOn && sim.rl, "Motor stopped when PB2 was released! Wire MC1's auxiliary 'a' contact in parallel across PB2 NO(a).");
+        run({ pb1: true });
+        const mcCut = !sim.mc1 && !sim.motorOn;
+        run({ pb1: false });
+        check("Press & Release PB1 (Stop): Motor stops & GL standby lamp returns", mcCut && !sim.mc1 && sim.gl, "Pressing PB1 NC(b) did not stop MC1—place PB1 NC(b) in series at the top of the control rung.");
+      }
+      else if (circuitKey === 'interlock') {
+        check("Standby: X1, X2, RL, GL all OFF", !sim.x1 && !sim.x2 && !sim.rl && !sim.gl, "Relays/lamps should be OFF before pressing PB1 or PB2.");
+        run({ pb1: true }); run({ pb1: false });
+        check("Tap PB1: X1 & Red Lamp RL latch ON (X1 선행 기동 및 자기유지)", sim.x1 && sim.rl && !sim.x2, "Tapping PB1 should latch X1 and light RL via X1 NO(a).");
+        run({ pb2: true });
+        const blockedX2 = sim.x1 && !sim.x2 && !sim.short;
+        run({ pb2: false });
+        check("Mutual Interlock #1: Pressing PB2 while X1 is ON blocks X2 (인터록 동작)", blockedX2, "X2 turned ON while X1 was already active! Insert X1 NC(b) in series before X2 coil to block simultaneous operation.");
+        run({ pb3: true }); run({ pb3: false });
+        run({ pb2: true }); run({ pb2: false });
+        const latchedX2 = sim.x2 && sim.gl && !sim.x1;
+        run({ pb1: true });
+        const blockedX1 = latchedX2 && sim.x2 && !sim.x1 && !sim.short;
+        run({ pb1: false });
+        check("Reset (PB3) → Tap PB2: X2 & GL latch ON and block PB1/X1 (양방향 인터록)", blockedX1, !latchedX2 ? "After tapping PB3 (Stop), tapping PB2 should latch X2 and light Green Lamp GL." : "X1 turned ON while X2 was active! Insert X2 NC(b) in series before X1 coil.");
+      }
+      else if (circuitKey === 'a_contact') {
+        check("Standby: X1 & RL are OFF when PB1 is released", !sim.x1 && !sim.rl, "Circuit should be OFF at rest—use PB1 NO(a) and X1 NO(a).");
+        run({ pb1: true });
+        check("Hold PB1: X1 energizes and X1-a closes to light RL (a접점 점등)", sim.x1 && sim.rl && !sim.short, "Holding PB1 should energize X1 coil and light RL through X1 NO(a).");
+        run({ pb1: false });
+        check("Release PB1: Momentary reset — X1 & RL turn OFF (무자기유지 확인)", !sim.x1 && !sim.rl, "X1 or RL stayed ON after releasing PB1—this basic a-contact exercise should NOT have a seal-in latch.");
+      }
+      else if (circuitKey === 'b_contact') {
+        check("Standby: PB1-b keeps X1 energized so X1-b holds GL OFF (평상시 X1 여자 · GL 소등)", sim.x1 && !sim.gl, "At rest, PB1 NC(b) should power X1 coil, which opens X1 NC(b) so Green Lamp GL stays OFF.");
+        run({ pb1: true });
+        check("Hold PB1: PB1-b opens → X1 drops out → X1-b re-closes & GL lights ON!", !sim.x1 && sim.gl && !sim.short, "Pressing PB1 NC(b) should de-energize X1 so X1 NC(b) closes and lights Green Lamp GL.");
+        run({ pb1: false });
+      }
+      else if (circuitKey === 'c_contact') {
+        check("Standby: Green Lamp GL ON (via X1-b), Red Lamp RL OFF", !sim.x1 && sim.gl && !sim.rl, "At rest, X1 is OFF so X1 NC(b) should light GL while X1 NO(a) keeps RL OFF.");
+        run({ pb1: true });
+        check("Hold PB1: Switches cleanly from GL OFF to RL ON (c접점 전환 동작)", sim.x1 && !sim.gl && sim.rl && !sim.short, "When PB1 NO(a) energizes X1, X1-b must turn GL OFF and X1-a must turn RL ON.");
+        run({ pb1: false });
+        check("Release PB1: Returns to GL ON, RL OFF", !sim.x1 && sim.gl && !sim.rl, "Releasing PB1 should return X1 OFF and GL ON.");
+      }
+      else if (circuitKey === 'and_circuit') {
+        check("Standby: X1, X2, and RL all OFF", !sim.x1 && !sim.x2 && !sim.rl, "All relays and lamps should start OFF.");
+        run({ pb1: true }); run({ pb1: false });
+        check("Condition 1 Only (Tap PB1): X1 latches ON, RL stays OFF (직렬 AND 대기)", sim.x1 && !sim.x2 && !sim.rl, !sim.x1 ? "PB1 did not latch X1—check X1's parallel NO(a) seal-in." : "RL turned ON with only X1 active! Wire X1 NO(a) and X2 NO(a) in SERIES (직렬), not parallel.");
+        run({ pb2: true }); run({ pb2: false });
+        check("Condition 1 + 2 (Tap PB2): X1 AND X2 both ON → RL lights ON!", sim.x1 && sim.x2 && sim.rl && !sim.short, "With both X1 and X2 latched ON, series contacts X1-a → X2-a should light Red Lamp RL.");
+        run({ pb3: true }); run({ pb3: false });
+        check("Press PB3 (Reset): Resets X1, X2, and RL OFF", !sim.x1 && !sim.x2 && !sim.rl, "PB3 NC(b) at the supply feed should break and reset both X1 and X2.");
+      }
+      else if (circuitKey === 'or_circuit') {
+        check("Standby: X1, X2, and RL all OFF", !sim.x1 && !sim.x2 && !sim.rl, "All relays and lamps should start OFF.");
+        run({ pb1: true }); run({ pb1: false });
+        check("Branch A (Tap PB1 only): X1 latches & RL lights ON (병렬 OR #1)", sim.x1 && !sim.x2 && sim.rl && !sim.short, "Latching X1 alone should light RL through X1 NO(a) in parallel with X2 NO(a).");
+        run({ pb3: true }); run({ pb3: false });
+        const resetMid = !sim.x1 && !sim.x2 && !sim.rl;
+        run({ pb2: true }); run({ pb2: false });
+        check("Reset (PB3) → Branch B (Tap PB2 only): X2 latches & RL also lights ON (병렬 OR #2)", resetMid && !sim.x1 && sim.x2 && sim.rl && !sim.short, !resetMid ? "PB3 NC(b) did not reset X1." : "Latching X2 alone should also light RL via parallel X2 NO(a).");
+      }
+      else if (circuitKey === 'motor_circuit') {
+        check("Standby: GL ON, Motor STOP, YL OFF", sim.gl && !sim.rl && !sim.yl && !sim.motorOn, "Check standby path: F1 → THR(95-96) → PB3-b → MC1-b → GL → F2.");
+        run({ pb1: true }); run({ pb1: false });
+        check("Tap PB1 (Start): MC1 latches, 3-Ph Motor spins CW, RL ON & GL OFF", sim.mc1 && sim.motorOn && sim.rl && !sim.gl && !sim.short, !sim.mc1 ? "MC1 did not latch ON—check THR(95-96), PB3-b, PB1-a, and MC1-a seal-in." : (!sim.motorOn ? "MC1 latched, but 3-Ph Motor is not spinning—check Main R·S·T → MC1 → THR → Motor U·V·W." : "Check RL (via MC1-a) and GL (via MC1-b) status lamps."));
+        run({ pb3: true }); run({ pb3: false });
+        const stoppedOk = !sim.mc1 && !sim.motorOn && sim.gl;
+        run({ pb1: true }); run({ pb1: false });
+        run({ thrTripped: true });
+        check("Stop (PB3) & Overload Trip (THR): Cuts MC1/Motor and lights YL alarm (95-98)", stoppedOk && !sim.mc1 && !sim.motorOn && sim.yl && !sim.short, !stoppedOk ? "PB3 NC(b) did not stop the motor." : "When THR trips, 95-96(NC) must cut MC1 power and 95-98(NO) must light Yellow Lamp YL!");
+      }
+      else if (circuitKey === 'motor_fwd_rev') {
+        check("Standby: MC1 & MC2 OFF, Motor STOP", !sim.mc1 && !sim.mc2 && !sim.motorOn, "Both contactors and motor should be OFF at standby.");
+        run({ pb1: true }); run({ pb1: false });
+        check("Forward (Tap PB1): MC1 latches, RL ON, Motor spins FWD CW (정회전)", sim.mc1 && !sim.mc2 && sim.rl && sim.motorDirection === 'cw' && !sim.short, !sim.mc1 ? "MC1 did not latch—check F1 → THR(95-96) → PB3-b → PB1-a/MC1-a → MC2-b → MC1 coil → F2." : "Check 3-phase Forward wiring: Main R·S·T → MC1 → THR → Motor U·V·W (CW).");
+        run({ pb2: true });
+        const fwdInterlockOk = sim.mc1 && !sim.mc2 && !sim.short;
+        run({ pb2: false });
+        check("Interlock Safety: Pressing PB2 while running FWD blocks MC2 (합선 방지 인터록)", fwdInterlockOk, "DANGER: MC2 engaged (or shorted phases!) while MC1 was running! Wire MC1-b in series before MC2 coil and MC2-b before MC1 coil.");
+        run({ pb3: true }); run({ pb3: false });
+        run({ pb2: true }); run({ pb2: false });
+        check("Stop (PB3) → Reverse (Tap PB2): MC2 latches, GL ON, Motor spins REV CCW (R↔T 역회전)", !sim.mc1 && sim.mc2 && sim.gl && sim.motorDirection === 'ccw' && !sim.short, !sim.mc2 ? "After PB3 Stop, tapping PB2 did not latch MC2." : (sim.motorDirection !== 'ccw' ? "MC2 latched, but Motor did not reverse (CCW)! Swap phases R and T on MC2 output (MC2 U→W, V→V, W→U)." : "Check Green Lamp GL on MC2-a."));
+        run({ thrTripped: true });
+        check("Overload Trip (THR): Cuts motor power & lights YL fault lamp", !sim.mc1 && !sim.mc2 && !sim.motorOn && sim.yl, "Tripping THR must open 95-96 to stop the motor and close 95-98 to light YL.");
+      }
+      else if (circuitKey === 'star_delta') {
+        check("Standby: MCM(MC1), MCD(MC2), MCY(MC3) all OFF, Motor STOP", !sim.mc1 && !sim.mc2 && !sim.mc3 && !sim.motorOn, "All contactors should start OFF.");
+        run({ pb1: true }); run({ pb1: false });
+        check("Tap PB1 (Y-Start): MCM + MCY + Timer ON, Motor in Y-START (성형 기동 · RL+YL)", sim.mc1 && sim.mc3 && !sim.mc2 && sim.t1_coil && sim.motorMode === 'star' && sim.rl && sim.yl && !sim.short, !sim.mc1 || !sim.t1_coil ? "MCM (MC1) and Timer (T) must latch ON via PB1-a / MCM-a." : (sim.motorMode !== 'star' ? "Motor did not enter Y-START! Check MCY (MC3) coil via T-b(delay) → MCD-b, and jumper MC3 R-S-T inputs with X-Y-Z connected to MC3 U-V-W." : "Check RL (MCM) and YL (MCY) lamps."));
+        run({ t1_delay_active: true });
+        check("Timer Elapsed (Y → Δ Switch): MCY drops out, MCD engages, Motor in Δ-RUN (삼각 운전 · RL+GL)", sim.mc1 && sim.mc2 && !sim.mc3 && sim.motorMode === 'delta' && sim.rl && sim.gl && !sim.short, sim.short ? "SHORT CIRCUIT during Y→Δ switchover! Ensure MCY-b and MCD-b interlocks prevent MC2 and MC3 from closing together." : (sim.motorMode !== 'delta' ? "Motor did not switch to Δ-RUN! Check T-a(delay) → MCY-b → MCD(MC2) coil, and 3-phase feed Main R·S·T → MC2 → Motor X·Y·Z." : "Check GL indicator lamp on MCD."));
+        run({ pb2: true }); run({ pb2: false });
+        const sdStopped = !sim.mc1 && !sim.mc2 && !sim.mc3 && !sim.motorOn;
+        run({ thrTripped: true });
+        check("Stop (PB2) & THR Overload Alarm (WL 백색 경보등)", sdStopped && sim.wl, !sdStopped ? "PB2 NC(b) did not stop MCM/MCD/Timer." : "When THR trips, 95-98(NO) should light White Lamp WL in Circuit 12.");
+      }
+      else if (circuitKey === 'timer_circuit') {
+        check("Standby: Timer OFF, Red Lamp RL ON via T-b(한시), YL OFF", !sim.t1_coil && sim.rl && !sim.yl, "At rest (after PB2-b), T-b(delay NC) is closed so Red Lamp RL should light immediately while YL is OFF.");
+        run({ pb1: true }); run({ pb1: false });
+        check("Tap PB1: Timer latches via T-a(순시 / Inst NO), counting down while RL stays ON", sim.t1_coil && sim.rl && !sim.yl && !sim.short, "Timer dropped out when PB1 was released (or didn't start)! Use Timer's Instantaneous contact 'Inst NO' (순시 a접점) across PB1—not Delayed NO.");
+        run({ t1_delay_active: true });
+        check("Delay Reached: T-b(한시) opens (RL OFF) & T-a(한시) closes (YL ON)", sim.t1_coil && !sim.rl && sim.yl && !sim.short, "After delay, T-b(Del NC) should turn RL OFF and T-a(Del NO) should turn Yellow Lamp YL ON.");
+        run({ pb2: true }); run({ pb2: false });
+        check("Tap PB2 (Reset): Timer resets immediately, RL ON & YL OFF (순시복귀)", !sim.t1_coil && sim.rl && !sim.yl, "Pressing PB2 NC(b) should drop out Timer T immediately and restore RL ON.");
+      }
+
+      const passed = steps.length > 0 && steps.every(s => s.ok);
+      return { passed, steps };
+    }
+
+    function runCheckMyCircuit() {
+      const key = lessonSelect.value;
+      const titleText = lessonSelect.options[lessonSelect.selectedIndex].text.replace(/^✓\s*/, '');
+      const result = gradeCircuitBehavior(key, wires);
+
+      const modal = document.getElementById('coach-modal');
+      const head = document.getElementById('coach-head');
+      const titleEl = document.getElementById('coach-title');
+      const sumEl = document.getElementById('coach-summary');
+      const stepsEl = document.getElementById('coach-steps');
+      const footEl = document.getElementById('coach-foot');
+
+      const passCount = result.steps.filter(s => s.ok).length;
+      if (result.passed) {
+        head.className = 'coach-head pass';
+        if (!usedLoadTarget) {
+          saveMasteryProgress(key);
+          titleEl.textContent = '🎉 Circuit Mastered! (시퀀스 실기 합격!)';
+          sumEl.innerHTML = `Awesome work, Master! Your <b>${titleText}</b> passed all <b>${result.steps.length}/${result.steps.length}</b> electrical & behavioral checks on your own! Flip <b>⚡ Power: ON</b> anytime to play with it live.`;
+        } else {
+          titleEl.textContent = '✅ Target Circuit Verified (동작 검증 완료)';
+          sumEl.innerHTML = `All <b>${result.steps.length}/${result.steps.length}</b> behavioral checks passed! Want to earn your ⭐ Solo Mastery badge? Click <b>Clear</b> and try wiring <b>${titleText}</b> from the schematic!`;
+        }
+      } else {
+        head.className = 'coach-head fail';
+        titleEl.textContent = `🤖 MAIA Diagnostic Coach (${passCount}/${result.steps.length} Passed)`;
+        sumEl.innerHTML = `Almost there, Master! Here is what happened when I simulated your <b>${titleText}</b> step-by-step:`;
+      }
+
+      stepsEl.innerHTML = result.steps.map(st => `
+        <div class="coach-step ${st.ok ? 'ok' : 'bad'}">
+          <span class="coach-ico">${st.ok ? '✓' : '!'}</span>
+          <div>
+            <span class="coach-step-title">${st.label}</span>
+            ${!st.ok && st.hint ? `<span class="coach-step-hint">💡 MAIA Hint: ${st.hint}</span>` : ''}
+          </div>
+        </div>
+      `).join('');
+
+      footEl.innerHTML = '';
+      if (!result.passed) {
+        const hintBtn = document.createElement('button');
+        hintBtn.className = 'success';
+        hintBtn.textContent = '💡 Flash Next Missing Pin Pair';
+        hintBtn.onclick = () => { closeCoachModal(); showHint(); };
+        footEl.appendChild(hintBtn);
+      } else {
+        const testLiveBtn = document.createElement('button');
+        testLiveBtn.className = 'primary';
+        testLiveBtn.textContent = state.powerOn ? '⚡ Continue Live Test' : '⚡ Flip Power ON & Test Live';
+        testLiveBtn.onclick = () => { closeCoachModal(); if (!state.powerOn) togglePowerBreaker(true); };
+        footEl.appendChild(testLiveBtn);
+      }
+      const closeBtn = document.createElement('button');
+      closeBtn.textContent = 'Close';
+      closeBtn.onclick = closeCoachModal;
+      footEl.appendChild(closeBtn);
+
+      modal.classList.add('open');
+    }
+
+    function closeCoachModal() {
+      document.getElementById('coach-modal').classList.remove('open');
+    }
+
     function showHint() {
       let targetWires = lessons[document.getElementById('lesson-select').value];
       if(!targetWires) targetWires = [];
@@ -1550,6 +1980,7 @@
 
     function loadLessonTarget() {
       clearWires();
+      usedLoadTarget = true;
       let targetWires = lessons[document.getElementById('lesson-select').value] || [];
       if (targetWires.length === 0) return;
       targetWires.forEach((w, i) => {
@@ -1584,6 +2015,7 @@
     document.getElementById('diag_latch_basic').classList.add('active');
     buildHardware();
     syncBreakerUI();
+    loadMasteryProgress();
     renderMaiaBriefing();
     fetch('https://raw.githubusercontent.com/yjmechray/Y1_Masters/refs/heads/main/data/Sequence_Control/Sequence_Circuits_Meta.json?t=' + Date.now())
       .then(r => r.ok ? r.json() : null)
