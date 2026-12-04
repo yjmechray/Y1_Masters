@@ -1,0 +1,1385 @@
+<!-- Created by YJU_Mech_RAY for the Greater Glory and Honor to GOD!!! -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style id="offline-mobile-fix">
+  html, body { max-width: 100% !important; overflow-x: clip; -webkit-overflow-scrolling: touch; }
+  body { min-height: 100%; padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
+  #app-root { min-height: 0 !important; height: 100vh !important; height: 100dvh !important; }
+</style>
+<script>(function(){
+  const LOCAL_MAP = {"urls": {"https://raw.githubusercontent.com/yjmechray/Y1_Masters/refs/heads/main/data/Sequence_Control/Sequence_Circuits_Meta.json": "Sequence_Control/Sequence_Circuits_Meta.json", "https://raw.githubusercontent.com/yjmechray/Y1_Masters/main/data/Sequence_Control/Sequence_Circuits_Meta.json": "Sequence_Control/Sequence_Circuits_Meta.json"}, "files": {"sequence_circuits_meta.json": "Sequence_Control/Sequence_Circuits_Meta.json"}};
+  const origFetch = window.fetch.bind(window);
+  window.fetch = function(input, init) {
+    try {
+      const raw = typeof input === 'string' ? input : (input && input.url ? input.url : String(input));
+      const clean = raw.split('?')[0].split('#')[0];
+      if (window.parent && window.parent !== window && typeof window.parent.__OFFLINE_HUB_RESOLVE_FETCH__ === 'function') {
+        const synced = window.parent.__OFFLINE_HUB_RESOLVE_FETCH__(clean);
+        if (synced !== null) {
+          return Promise.resolve(new Response(synced, { status: 200, statusText: 'OK', headers: { 'Content-Type': 'application/json; charset=utf-8' } }));
+        }
+      }
+      let key = LOCAL_MAP.urls[clean] || LOCAL_MAP.files[clean.split('/').pop().toLowerCase()];
+      if (key) return origFetch('../data/' + key);
+    } catch (e) {}
+    return origFetch(input, init);
+  };
+})();</script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Sequence Control Emulator</title>
+  <style>
+    :root {
+      --bg: #f1f5f9; --card: #ffffff; --text: #1e293b; --border: #cbd5e1;
+      --primary: #2563eb; --primary-hover: #1d4ed8; --danger: #ef4444; --danger-hover: #dc2626;
+      --success: #10b981; --success-hover: #059669; --warning: #f59e0b; --warning-hover: #d97706;
+      --panel-bg: linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 100%); --panel-border: #94a3b8;
+      --term-red: radial-gradient(circle at 30% 30%, #fca5a5, #dc2626 40%, #7f1d1d);
+      --term-yellow: radial-gradient(circle at 30% 30%, #fef08a, #eab308 40%, #854d0e);
+      --term-blue: radial-gradient(circle at 30% 30%, #93c5fd, #2563eb 40%, #1e3a8a);
+      --term-black: radial-gradient(circle at 30% 30%, #64748b, #1e293b 40%, #0f172a);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Segoe UI', system-ui, sans-serif; background-color: var(--bg); color: var(--text); display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+    header { background: var(--card); padding: 0.75rem 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; z-index: 10; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+    .title-area h1 { margin: 0; font-size: 1.2rem; font-weight: 600; }
+    .title-area p { margin: 0.2rem 0 0; font-size: 0.8rem; color: #64748b; }
+    .controls { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
+    button { padding: 0.5rem 1rem; border: 1px solid var(--border); border-radius: 0.5rem; font-size: 0.9rem; font-weight: 600; background: var(--card); cursor: pointer; transition: all 0.2s ease; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+    select { padding: 0.5rem 1rem; border: 2px solid var(--primary); border-radius: 0.5rem; font-size: 0.95rem; font-weight: 800; color: var(--primary-hover); background: var(--card); cursor: pointer; transition: all 0.2s ease; animation: selectGlow 1.5s infinite alternate; outline: none; }
+    @keyframes selectGlow { 0% { box-shadow: 0 0 5px rgba(37, 99, 235, 0.4); } 100% { box-shadow: 0 0 15px rgba(37, 99, 235, 0.9); } }
+    button:hover { background: #f8fafc; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transform: translateY(-1px); }
+    button.primary { background: var(--primary); color: white; border-color: var(--primary); } button.primary:hover { background: var(--primary-hover); }
+    button.danger { background: var(--danger); color: white; border-color: var(--danger); } button.danger:hover { background: var(--danger-hover); }
+    button.warning { background: var(--warning); color: white; border-color: var(--warning); } button.warning:hover { background: var(--warning-hover); }
+    button.success { background: var(--success); color: white; border-color: var(--success); } button.success:hover { background: var(--success-hover); }
+    
+    @keyframes flashHint { 0%, 100% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.8); transform: scale(1.2); background: #86efac; } 50% { box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.4); transform: scale(1); } }
+    .hint-flash { animation: flashHint 1.5s infinite !important; z-index: 50; }
+
+    .status-bar { background: #eff6ff; color: #1e3a8a; padding: 0.4rem 1rem; text-align: center; font-size: 0.85rem; font-weight: 500; border-bottom: 1px solid #bfdbfe; border-top: 1px solid #bfdbfe; flex-shrink: 0; z-index: 9; transition: background 0.3s, color 0.3s; }
+    .status-bar.error { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
+    .status-bar.warning { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+    .status-bar.short { background: #fef2f2; color: #dc2626; border-color: #ef4444; font-weight: bold; animation: pulse 1s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.8; } }
+
+    .workspace { display: flex; flex: 1; overflow: hidden; flex-direction: row; }
+    .sidebar { width: 340px; background: var(--card); border-right: 1px solid var(--border); display: flex; flex-direction: column; z-index: 5; flex-shrink: 0; transition: width 0.3s ease; }
+    .sidebar.collapsed { width: 0; border-right: none; }
+    .sidebar-content { width: 340px; display: flex; flex-direction: column; height: 100%; overflow-y: auto; transition: opacity 0.2s ease; }
+    .sidebar.collapsed .sidebar-content { opacity: 0; pointer-events: none; }
+    .collapsible-panel { border-bottom: 1px solid var(--border); }
+    .collapsible-panel summary { padding: 0.75rem 1rem; font-weight: 600; font-size: 0.9rem; cursor: pointer; background: #f8fafc; list-style: none; user-select: none; display: flex; justify-content: space-between; align-items: center; transition: background 0.2s; }
+    .collapsible-panel summary:hover { background: #f1f5f9; }
+    .collapsible-panel summary::-webkit-details-marker { display: none; }
+    .collapsible-panel summary::after { content: '▼'; font-size: 0.85rem; color: var(--primary); background: #e2e8f0; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; border-radius: 50%; transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease; }
+    .collapsible-panel summary:hover::after { background: #cbd5e1; color: var(--primary-hover); }
+    .collapsible-panel[open] summary::after { transform: rotate(-180deg); background: var(--primary); color: white; }
+
+    .diagram-container { padding: 0.75rem; background: #ffffff; overflow-x: auto; }
+    .diagram-container svg { width: 100%; height: auto; max-height: 280px; display: none; }
+    .diagram-container svg.active { display: block; }
+    .dw { stroke: #1e293b; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .dt { font: 14px 'Segoe UI', sans-serif; fill: #1e293b; }
+    .dt.bold { font-weight: bold; font-size: 16px; }
+
+    .wire-list-compact { padding: 0.5rem; background: #f8fafc; max-height: 30vh; overflow-y: auto; }
+    .wire-item { display: flex; justify-content: space-between; align-items: center; padding: 0.25rem 0.5rem; background: #ffffff; border: 1px solid var(--border); border-radius: 0.25rem; margin-bottom: 0.25rem; font-size: 0.7rem; font-family: monospace; }
+    .wire-item button { padding: 0.15rem 0.4rem; background: #fee2e2; color: #dc2626; border: none; border-radius: 0.25rem; font-size: 0.65rem; cursor: pointer; }
+    .wire-item button:hover { background: #fecaca; }
+
+    .board-container { flex: 1; position: relative; background: radial-gradient(circle at 50% 50%, #f8fafc, #e2e8f0); overflow: auto; padding: 1.5rem; display: flex; align-items: flex-start; justify-content: flex-start; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain; }
+    .board { position: relative; width: 1350px; height: 680px; background: #d1d5db; border: 4px solid #94a3b8; border-radius: 12px; box-shadow: inset 0 0 20px rgba(0,0,0,0.05), 0 20px 25px -5px rgba(0, 0, 0, 0.1); margin: 0 auto; flex-shrink: 0; transform-origin: top left; will-change: transform; }
+
+    #wire-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; }
+    
+    /* PURE CSS HOVER - No DOM movement required */
+    .wire-path { fill: none; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(1px 3px 3px rgba(0,0,0,0.25)); pointer-events: stroke; cursor: pointer; opacity: 0.8; transition: stroke-width 0.1s, opacity 0.1s, stroke 0.1s; }
+    .wire-path:hover, .wire-highlighted { stroke-width: 7 !important; opacity: 1 !important; stroke: #3b82f6 !important; z-index: 20; filter: drop-shadow(2px 5px 5px rgba(0,0,0,0.4)) !important; }
+    .wire-temp { fill: none; stroke: #94a3b8; stroke-width: 3.5; stroke-dasharray: 6 6; stroke-linecap: round; pointer-events: none; }
+    
+    @keyframes shortBlink { 0%, 100% { stroke: #ef4444; filter: drop-shadow(0 0 10px #ef4444); } 50% { stroke: #fca5a5; filter: drop-shadow(0 0 2px #ef4444); } }
+    .wire-shorted { animation: shortBlink 0.3s infinite !important; stroke-width: 6 !important; opacity: 1 !important; z-index: 50; }
+
+    .module { position: absolute; background: var(--panel-bg); border: 2px solid var(--panel-border); border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1), inset 0 1px 0 rgba(255,255,255,0.6); display: flex; flex-direction: column; align-items: center; padding: 0.3rem 0.4rem; z-index: 5; }
+    .module-screws::before, .module-screws::after { content: ''; position: absolute; width: 5px; height: 5px; background: #64748b; border-radius: 50%; box-shadow: inset 1px 1px 2px rgba(0,0,0,0.5); }
+    .module-screws::before { top: 5px; left: 5px; } .module-screws::after { bottom: 5px; right: 5px; }
+    .module-title { font-size: 0.7rem; font-weight: bold; background: #94a3b8; color: white; padding: 0.1rem 0.6rem; border-radius: 4px; margin-bottom: 0.4rem; text-transform: uppercase; letter-spacing: 0.05em; text-align: center; }
+
+    .terminal-group { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; }
+    .terminal { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #334155; box-shadow: 0 1px 2px rgba(255,255,255,0.8), inset 0 2px 4px rgba(0,0,0,0.6); position: relative; cursor: pointer; transition: transform 0.1s; z-index: 30; background-color: white; }
+    .terminal::after { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 6px; height: 6px; background: #020617; border-radius: 50%; box-shadow: inset 0 1px 2px rgba(0,0,0,0.8); }
+    .terminal:hover, .terminal.selected { transform: scale(1.3); z-index: 40; }
+    .terminal.selected { box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.5); }
+
+    .term-red { background: var(--term-red); } .term-yellow { background: var(--term-yellow); } .term-blue { background: var(--term-blue); } .term-black { background: var(--term-black); }
+    .grid-row { display: flex; gap: 0.4rem; justify-content: center; } .grid-col { display: flex; flex-direction: column; gap: 0.2rem; align-items: center; } 
+    .symbol { font-size: 0.6rem; color: #475569; font-weight: 600; text-align: center; margin: 0.1rem 0; }
+
+    .pb-actuator { width: 32px; height: 32px; border-radius: 50%; border: 2px solid #94a3b8; background: radial-gradient(circle at 30% 30%, #f8fafc, #cbd5e1 60%); box-shadow: 0 4px 0 #94a3b8, 0 5px 5px rgba(0,0,0,0.2); cursor: pointer; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 0.65rem; margin-bottom: 0.4rem; user-select: none; transition: all 0.1s; }
+    .pb-actuator:active, .pb-actuator.pressed { transform: translateY(4px); box-shadow: 0 0 0 #94a3b8, 0 1px 2px rgba(0,0,0,0.2); }
+
+    .lamp-dome { width: 36px; height: 36px; border-radius: 50%; margin-bottom: 0.4rem; border: 3px solid #64748b; box-shadow: inset 0 4px 8px rgba(255,255,255,0.4), 0 4px 6px rgba(0,0,0,0.2); transition: all 0.2s; }
+    .lamp-red { background: radial-gradient(circle at 30% 30%, #fca5a5, #991b1b); } .lamp-green { background: radial-gradient(circle at 30% 30%, #86efac, #166534); }
+    .lamp-yellow { background: radial-gradient(circle at 30% 30%, #fde047, #b45309); } .lamp-white { background: radial-gradient(circle at 30% 30%, #ffffff, #94a3b8); }
+    .lamp-red.on { background: radial-gradient(circle at 40% 40%, #ffbaba, #ff0000); box-shadow: 0 0 25px #ff0000, inset 0 4px 8px rgba(255,255,255,0.6); }
+    .lamp-green.on { background: radial-gradient(circle at 40% 40%, #baffc9, #00ff00); box-shadow: 0 0 25px #00ff00, inset 0 4px 8px rgba(255,255,255,0.6); }
+    .lamp-yellow.on { background: radial-gradient(circle at 40% 40%, #fef08a, #eab308); box-shadow: 0 0 25px #eab308, inset 0 4px 8px rgba(255,255,255,0.6); }
+    .lamp-white.on { background: radial-gradient(circle at 40% 40%, #ffffff, #e2e8f0); box-shadow: 0 0 25px #ffffff, inset 0 4px 8px rgba(255,255,255,0.6); }
+
+    .relay-indicator { width: 8px; height: 8px; border-radius: 50%; background: #475569; margin-bottom: 0.3rem; }
+    .relay-indicator.on { background: #ef4444; box-shadow: 0 0 8px #ef4444; }
+    .timer-indicator { width: 8px; height: 8px; border-radius: 50%; background: #475569; margin-bottom: 0.3rem; }
+    .timer-indicator.on { background: #3b82f6; box-shadow: 0 0 8px #3b82f6; }
+    .timer-indicator.delayed { background: #10b981; box-shadow: 0 0 8px #10b981; }
+
+    .motor-casing { width: 70px; height: 70px; border-radius: 50%; border: 5px solid #475569; background: radial-gradient(circle at 50% 50%, #94a3b8, #cbd5e1); display: flex; align-items: center; justify-content: center; position: relative; margin: 8px 0; box-shadow: inset 0 0 10px rgba(0,0,0,0.5), 0 5px 10px rgba(0,0,0,0.3); }
+    .motor-blade { width: 50px; height: 50px; position: absolute; transform-origin: center; }
+    .spinning-cw { animation: spinCW 0.3s linear infinite; } .spinning-ccw { animation: spinCCW 0.3s linear infinite; }
+    @keyframes spinCW { 100% { transform: rotate(360deg); } } @keyframes spinCCW { 100% { transform: rotate(-360deg); } }
+    .thr-trip-btn { background: var(--danger); color: white; border: none; border-radius: 4px; padding: 2px 6px; font-size: 0.55rem; font-weight: bold; cursor: pointer; margin-bottom: 4px; }
+    .thr-trip-btn.tripped { background: #fbbf24; color: #78350f; animation: pulse 1s infinite; }
+
+    @media (max-width: 768px) {
+      .workspace { flex-direction: column; } .sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--border); max-height: 40vh; transition: max-height 0.3s ease, opacity 0.3s ease; }
+      .sidebar-content { width: 100%; } .sidebar.collapsed { width: 100%; max-height: 0; border-bottom: none; opacity: 0; }
+      .board-container { padding: 0.5rem; } header { align-items: flex-start; } .controls { width: 100%; justify-content: space-between; } select { flex: 1; }
+    }
+
+    header { padding: 0.55rem 1rem; gap: 0.65rem; border-bottom: 1px solid var(--border); }
+    .title-area h1 { font-size: 1.1rem; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 0.45rem; }
+    .maia-pill { font-size: 0.68rem; font-weight: 800; background: #dbeafe; color: #1d4ed8; padding: 0.15rem 0.5rem; border-radius: 999px; letter-spacing: 0.03em; }
+    .controls { gap: 0.45rem; }
+    button { padding: 0.42rem 0.78rem; font-size: 0.82rem; border-radius: 0.5rem; }
+    select { padding: 0.42rem 0.75rem; font-size: 0.86rem; max-width: 100%; animation: none; box-shadow: 0 1px 3px rgba(37,99,235,0.15); }
+    .breaker-btn { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 800; border-width: 2px; }
+    .breaker-btn.off { background: #f8fafc; color: #334155; border-color: #94a3b8; }
+    .breaker-btn.on { background: #dcfce7; color: #166534; border-color: #16a34a; box-shadow: 0 0 12px rgba(22, 163, 74, 0.35); }
+    .breaker-dot { width: 9px; height: 9px; border-radius: 50%; background: #94a3b8; }
+    .breaker-btn.on .breaker-dot { background: #16a34a; box-shadow: 0 0 6px #16a34a; }
+    @keyframes breakerNudge { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); box-shadow: 0 0 0 5px rgba(245, 158, 11, 0.45); } }
+    .breaker-nudge { animation: breakerNudge 0.45s ease 2 !important; }
+
+    .status-bar { font-size: 0.82rem; font-weight: 600; padding: 0.42rem 0.9rem; }
+    .status-bar.safe-off { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+    .status-bar.live-on { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+
+    .module-title { font-size: 0.64rem; padding: 0.1rem 0.45rem; margin-bottom: 0.28rem; line-height: 1.15; white-space: nowrap; }
+    .kr-sub { font-size: 0.56rem; font-weight: 700; color: #e2e8f0; opacity: 0.95; margin-left: 2px; }
+
+    .sidebar-content { overflow-x: hidden; }
+    .diagram-container { position: relative; overflow-x: hidden; }
+    .expand-diag-btn { width: 100%; margin-top: 0.45rem; padding: 0.35rem 0.6rem; font-size: 0.75rem; font-weight: 700; color: #1d4ed8; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 0.4rem; }
+    .expand-diag-btn:hover { background: #dbeafe; }
+
+    .zoom-bar { position: fixed; right: 16px; bottom: 16px; z-index: 45; display: inline-flex; align-items: center; gap: 4px; background: rgba(15, 23, 42, 0.88); color: #f8fafc; padding: 5px 7px; border-radius: 999px; box-shadow: 0 8px 20px rgba(15,23,42,0.28); backdrop-filter: blur(6px); }
+    .zoom-bar button { background: transparent; color: #f8fafc; border: 1px solid rgba(255,255,255,0.18); padding: 3px 9px; font-size: 0.75rem; font-weight: 700; border-radius: 999px; box-shadow: none; }
+    .zoom-bar button:hover { background: rgba(255,255,255,0.15); transform: none; }
+    .zoom-pct { font-size: 0.72rem; font-weight: 700; min-width: 42px; text-align: center; color: #cbd5e1; }
+
+    .diag-modal { position: fixed; inset: 0; z-index: 100; background: rgba(15, 23, 42, 0.72); display: none; align-items: center; justify-content: center; padding: 16px; backdrop-filter: blur(3px); }
+    .diag-modal.open { display: flex; }
+    .diag-modal-card { background: #ffffff; border-radius: 14px; max-width: 960px; width: 100%; max-height: 90vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.35); }
+    .diag-modal-head { padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; background: #f8fafc; }
+    .diag-modal-head h3 { margin: 0; font-size: 0.95rem; font-weight: 800; color: #0f172a; }
+    .diag-modal-body { padding: 16px; overflow: auto; display: flex; align-items: center; justify-content: center; background: #ffffff; }
+    .diag-modal-body svg { width: 100%; height: auto; max-height: 75vh; display: block !important; }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="title-area">
+      <h1>Sequence Control Lab <span class="maia-pill">🤖 MAIA · 시퀀스 제어</span></h1>
+      <p>Wire safely with Power OFF (배선 모드), then flip Power ON (전원 투입) to test!</p>
+    </div>
+    <div class="controls">
+      <select id="lesson-select" aria-label="Select sequence circuit">
+        <option value="latch_basic">1. Basic Latch (자기유지 기본)</option>
+        <option value="latch_stop">2. Latch w/ Stop (정지 우선 자기유지)</option>
+        <option value="mc_latch">3. MC Latch (전자접촉기 자기유지)</option>
+        <option value="interlock">4. Interlock (인터록 회로)</option>
+        <option value="a_contact">5. a-contact (a접점 · 상시개방 NO)</option>
+        <option value="b_contact">6. b-contact (b접점 · 상시폐쇄 NC)</option>
+        <option value="c_contact">7. c-contact (c접점 · 전환접점)</option>
+        <option value="and_circuit">8. Series AND (직렬 AND 회로)</option>
+        <option value="or_circuit">9. Parallel OR (병렬 OR 회로)</option>
+        <option value="motor_circuit">10. Motor Control (전동기 기동·정지)</option>
+        <option value="motor_fwd_rev">11. Motor FWD/REV (정역 운전 회로)</option>
+        <option value="star_delta">12. Y-Δ Starting (Y-Δ 기동 회로)</option>
+        <option value="timer_circuit">13. Timer Circuit (타이머 순시·한시)</option>
+      </select>
+      <button id="power-breaker-btn" class="breaker-btn off" onclick="togglePowerBreaker()" title="Main Power Breaker (주전원 차단기)">
+        <span class="breaker-dot"></span>
+        <span id="power-breaker-lbl">⚡ Power: OFF (배선)</span>
+      </button>
+      <button onclick="toggleSidebar()" id="sidebar-toggle-btn">Hide Sidebar</button>
+      <button class="warning" onclick="undoWire()">Undo</button>
+      <button class="danger" onclick="clearWires()">Clear</button>
+      <button class="success" onclick="showHint()">Hint</button>
+      <button class="primary" onclick="loadLessonTarget()">Load Target</button>
+    </div>
+  </header>
+
+  <div id="status-panel" class="status-bar">
+    Click two terminals to connect a wire. Press buttons to test.
+  </div>
+
+  <div class="workspace">
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-content">
+        <details class="collapsible-panel" open>
+          <summary>Schematic Diagram (시퀀스 도면)</summary>
+          <div id="diagram-container" class="diagram-container">
+            <!-- 1. Basic Latch -->
+            <svg id="diag_latch_basic" class="active" viewBox="0 0 200 180">
+              <path class="dw" d="M 30 30 H 140 M 30 150 H 140 M 80 30 V 45 M 80 75 V 90 M 90 45 V 75 M 90 60 H 100 M 140 30 V 45 M 140 75 V 90 M 150 45 V 75 M 80 90 H 140 M 80 90 V 105 M 80 135 V 150" />
+              <text x="10" y="36" class="dt bold">R</text><text x="10" y="156" class="dt bold">T</text>
+              <circle cx="80" cy="45" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="80" cy="75" r="3" fill="white" stroke="#1e293b" stroke-width="2"/>
+              <text x="105" y="65" class="dt bold">PB1</text>
+              <circle cx="140" cy="45" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="140" cy="75" r="3" fill="white" stroke="#1e293b" stroke-width="2"/>
+              <text x="160" y="65" class="dt bold">X1</text>
+              <circle cx="80" cy="120" r="15" class="dw" /><text x="71" y="126" class="dt bold">X1</text>
+              <circle cx="30" cy="30" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="30" cy="150" r="3" fill="white" stroke="#1e293b" stroke-width="2"/>
+              <circle cx="80" cy="30" r="3" fill="#1e293b"/><circle cx="140" cy="30" r="3" fill="#1e293b"/><circle cx="80" cy="90" r="3" fill="#1e293b"/><circle cx="140" cy="90" r="3" fill="#1e293b"/><circle cx="80" cy="150" r="3" fill="#1e293b"/>
+            </svg>
+            <!-- 2. Latch Stop -->
+            <svg id="diag_latch_stop" viewBox="0 0 240 240">
+              <path class="dw" d="M 30 30 H 160 M 30 100 V 220 H 160 M 80 30 V 45 M 80 75 V 90 M 90 45 V 75 M 90 60 H 100 M 140 30 V 45 M 140 75 V 90 M 150 45 V 75 M 80 90 H 140 M 80 90 V 110 M 80 140 V 155 M 83 110 V 140 M 83 125 H 93 M 80 155 H 140 M 80 155 V 165 M 80 195 V 220 M 140 155 V 165 M 140 195 V 220" />
+              <text x="10" y="36" class="dt bold">R</text><text x="10" y="106" class="dt bold">T</text>
+              <circle cx="30" cy="30" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="30" cy="100" r="3" fill="white" stroke="#1e293b" stroke-width="2"/>
+              <circle cx="80" cy="45" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="80" cy="75" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="105" y="65" class="dt bold">PB1</text>
+              <circle cx="140" cy="45" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="140" cy="75" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="160" y="65" class="dt bold">Xa</text>
+              <circle cx="80" cy="110" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="80" cy="140" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="100" y="132" class="dt bold">PB2</text>
+              <circle cx="80" cy="180" r="15" class="dw" /><text x="73" y="186" class="dt bold">X</text><circle cx="140" cy="180" r="15" class="dw" /><text x="134" y="186" class="dt bold">L</text>
+              <circle cx="80" cy="30" r="3" fill="#1e293b"/><circle cx="140" cy="30" r="3" fill="#1e293b"/><circle cx="80" cy="90" r="3" fill="#1e293b"/><circle cx="80" cy="155" r="3" fill="#1e293b"/><circle cx="80" cy="220" r="3" fill="#1e293b"/><circle cx="140" cy="220" r="3" fill="#1e293b"/>
+            </svg>
+            <!-- 3. MC Latch -->
+            <svg id="diag_mc_latch" viewBox="0 0 500 240">
+              <path class="dw" d="M 30 30 H 480 M 30 210 H 480 M 70 30 H 100 M 70 210 H 100 M 100 30 H 120 M 123 30 H 157 M 140 30 V 20 H 150 M 160 30 H 180 M 180 30 H 420 M 180 30 V 60 M 190 60 V 90 M 190 75 H 200 M 180 90 V 120 M 180 120 V 140 M 180 170 V 210 M 260 30 V 60 M 270 60 V 90 M 260 90 V 120 H 180 M 340 30 V 60 M 343 60 V 90 M 340 90 V 140 M 340 170 V 210 M 420 30 V 60 M 430 60 V 90 M 420 90 V 140 M 420 170 V 210" />
+              <text x="10" y="36" class="dt bold">R</text><text x="10" y="216" class="dt bold">T</text>
+              <circle cx="30" cy="30" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="30" cy="210" r="3" fill="white" stroke="#1e293b" stroke-width="2"/>
+              <rect x="50" y="20" width="20" height="20" class="dw" /> <text x="52" y="15" class="dt">F1</text>
+              <rect x="50" y="200" width="20" height="20" class="dw" /> <text x="52" y="195" class="dt">F2</text>
+              <circle cx="120" cy="30" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="160" cy="30" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="125" y="15" class="dt bold">PB(STP)</text>
+              <circle cx="180" cy="30" r="3" fill="#1e293b" />
+              <circle cx="180" cy="60" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="180" cy="90" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="205" y="80" class="dt bold">PB(ST)</text>
+              <circle cx="180" cy="120" r="3" fill="#1e293b" />
+              <circle cx="180" cy="155" r="15" class="dw" /><text x="169" y="161" class="dt bold">MC</text>
+              <circle cx="180" cy="210" r="3" fill="#1e293b" /><circle cx="260" cy="30" r="3" fill="#1e293b" />
+              <circle cx="260" cy="60" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="260" cy="90" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="275" y="80" class="dt bold">MC-a</text>
+              <circle cx="340" cy="30" r="3" fill="#1e293b" />
+              <circle cx="340" cy="60" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="340" cy="90" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="350" y="80" class="dt bold">MC-b</text>
+              <circle cx="340" cy="155" r="15" fill="none" stroke="#16a34a" stroke-width="2" /><text x="330" y="161" class="dt bold" style="fill: #16a34a;">GL</text>
+              <circle cx="340" cy="210" r="3" fill="#1e293b" /><circle cx="420" cy="30" r="3" fill="#1e293b" />
+              <circle cx="420" cy="60" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="420" cy="90" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="435" y="80" class="dt bold">MC-a</text>
+              <circle cx="420" cy="155" r="15" fill="none" stroke="#dc2626" stroke-width="2" /><text x="410" y="161" class="dt bold" style="fill: #dc2626;">RL</text><circle cx="420" cy="210" r="3" fill="#1e293b" />
+            </svg>
+            <!-- 4. Interlock Circuit -->
+            <svg id="diag_interlock" viewBox="0 0 480 260">
+              <path class="dw" d="M 30 30 H 60 M 90 30 H 400 M 30 230 H 400 M 60 30 V 25 M 90 30 V 25 M 60 25 H 90 M 75 25 V 15 H 65 M 120 30 V 45 M 120 45 H 180 M 130 45 V 75 M 130 60 H 140 M 190 45 V 75 M 120 75 H 180 M 120 75 V 105 M 123 105 V 135 M 123 120 H 133 M 120 135 V 150 M 120 150 H 180 M 120 150 V 170 M 120 200 V 230 M 180 150 V 170 M 180 200 V 230 M 280 30 V 45 M 280 45 H 340 M 290 45 V 75 M 290 60 H 300 M 350 45 V 75 M 280 75 H 340 M 280 75 V 105 M 283 105 V 135 M 283 120 H 293 M 280 135 V 150 M 280 150 H 340 M 280 150 V 170 M 280 200 V 230 M 340 150 V 170 M 340 200 V 230" />
+              <text x="10" y="36" class="dt bold">R</text><text x="10" y="236" class="dt bold">T</text>
+              <circle cx="60" cy="30" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="90" cy="30" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="65" y="12" class="dt bold">PB3</text>
+              <circle cx="120" cy="30" r="3" fill="#1e293b"/><circle cx="120" cy="45" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="180" cy="45" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="85" y="66" class="dt bold">PB1</text><text x="195" y="66" class="dt bold">X1</text>
+              <circle cx="120" cy="75" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="180" cy="75" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="120" cy="75" r="3" fill="#1e293b"/>
+              <circle cx="120" cy="105" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="120" cy="135" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="140" y="126" class="dt bold">X2</text><circle cx="120" cy="150" r="3" fill="#1e293b"/>
+              <circle cx="120" cy="185" r="15" class="dw" /><text x="109" y="191" class="dt bold">X1</text><circle cx="120" cy="230" r="3" fill="#1e293b"/>
+              <circle cx="180" cy="185" r="15" class="dw" /><text x="173" y="191" class="dt bold">R</text><circle cx="180" cy="230" r="3" fill="#1e293b"/>
+              <circle cx="280" cy="30" r="3" fill="#1e293b"/><circle cx="280" cy="45" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="340" cy="45" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="245" y="66" class="dt bold">PB2</text><text x="355" y="66" class="dt bold">X2</text>
+              <circle cx="280" cy="75" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="340" cy="75" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="280" cy="75" r="3" fill="#1e293b"/>
+              <circle cx="280" cy="105" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="280" cy="135" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="300" y="126" class="dt bold">X1</text><circle cx="280" cy="150" r="3" fill="#1e293b"/>
+              <circle cx="280" cy="185" r="15" class="dw" /><text x="269" y="191" class="dt bold">X2</text><circle cx="280" cy="230" r="3" fill="#1e293b"/>
+              <circle cx="340" cy="185" r="15" class="dw" /><text x="332" y="191" class="dt bold">G</text><circle cx="340" cy="230" r="3" fill="#1e293b"/>
+            </svg>
+            <!-- 5~9. Basic Contact Circuits -->
+            <svg id="diag_a_contact" viewBox="0 0 200 160">
+              <path class="dw" d="M 30 30 H 150 M 30 80 V 130 H 150 M 80 30 V 45 M 80 75 V 100 M 80 130 V 130 M 90 45 V 75 M 90 60 H 100 M 140 30 V 45 M 140 75 V 100 M 140 130 V 130 M 150 45 V 75" />
+              <circle cx="80" cy="45" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="80" cy="75" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="105" y="65" class="dt bold">PB</text>
+              <circle cx="80" cy="115" r="15" class="dw" /><text x="73" y="121" class="dt bold">X</text>
+              <circle cx="140" cy="45" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="140" cy="75" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="160" y="65" class="dt bold">X</text>
+              <circle cx="140" cy="115" r="15" fill="none" stroke="#dc2626" stroke-width="2" /><text x="129" y="121" class="dt bold" style="fill: #dc2626;">RL</text>
+              <circle cx="30" cy="30" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="30" cy="80" r="3" fill="white" stroke="#1e293b" stroke-width="2"/>
+              <circle cx="80" cy="30" r="3" fill="#1e293b" /><circle cx="80" cy="130" r="3" fill="#1e293b" /><circle cx="140" cy="30" r="3" fill="#1e293b" /><circle cx="140" cy="130" r="3" fill="#1e293b" /><text x="10" y="36" class="dt bold">R</text><text x="10" y="86" class="dt bold">T</text>
+            </svg>
+            <svg id="diag_b_contact" viewBox="0 0 200 160">
+              <path class="dw" d="M 30 30 H 150 M 30 80 V 130 H 150 M 80 30 V 45 M 80 75 V 100 M 80 130 V 130 M 83 45 V 75 M 83 60 H 93 M 140 30 V 45 M 140 75 V 100 M 140 130 V 130 M 143 45 V 75" />
+              <circle cx="80" cy="45" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="80" cy="75" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="98" y="65" class="dt bold">PB</text>
+              <circle cx="80" cy="115" r="15" class="dw" /><text x="73" y="121" class="dt bold">X</text>
+              <circle cx="140" cy="45" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="140" cy="75" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="153" y="65" class="dt bold">X</text>
+              <circle cx="140" cy="115" r="15" fill="none" stroke="#16a34a" stroke-width="2" /><text x="128" y="121" class="dt bold" style="fill: #16a34a;">GL</text>
+              <circle cx="30" cy="30" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="30" cy="80" r="3" fill="white" stroke="#1e293b" stroke-width="2"/>
+              <circle cx="80" cy="30" r="3" fill="#1e293b" /><circle cx="80" cy="130" r="3" fill="#1e293b" /><circle cx="140" cy="30" r="3" fill="#1e293b" /><circle cx="140" cy="130" r="3" fill="#1e293b" /><text x="10" y="36" class="dt bold">R</text><text x="10" y="86" class="dt bold">T</text>
+            </svg>
+            <svg id="diag_c_contact" viewBox="0 0 260 160">
+              <path class="dw" d="M 30 30 H 200 M 30 80 V 130 H 200 M 80 30 V 45 M 80 75 V 100 M 80 130 V 130 M 90 45 V 75 M 90 60 H 100 M 140 30 V 45 M 140 75 V 100 M 140 130 V 130 M 150 45 V 75 M 200 30 V 45 M 200 75 V 100 M 200 130 V 130 M 203 45 V 75" />
+              <circle cx="80" cy="45" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="80" cy="75" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="105" y="65" class="dt bold">PB</text>
+              <circle cx="80" cy="115" r="15" class="dw" /><text x="73" y="121" class="dt bold">X</text>
+              <circle cx="140" cy="45" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="140" cy="75" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="160" y="65" class="dt bold">X</text>
+              <circle cx="140" cy="115" r="15" fill="none" stroke="#dc2626" stroke-width="2" /><text x="129" y="121" class="dt bold" style="fill: #dc2626;">RL</text>
+              <circle cx="200" cy="45" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="200" cy="75" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="213" y="65" class="dt bold">X</text>
+              <circle cx="200" cy="115" r="15" fill="none" stroke="#16a34a" stroke-width="2" /><text x="188" y="121" class="dt bold" style="fill: #16a34a;">GL</text>
+              <circle cx="30" cy="30" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="30" cy="80" r="3" fill="white" stroke="#1e293b" stroke-width="2"/>
+              <circle cx="80" cy="30" r="3" fill="#1e293b" /><circle cx="80" cy="130" r="3" fill="#1e293b" /><circle cx="140" cy="30" r="3" fill="#1e293b" /><circle cx="140" cy="130" r="3" fill="#1e293b" /><circle cx="200" cy="30" r="3" fill="#1e293b" /><circle cx="200" cy="130" r="3" fill="#1e293b" /><text x="10" y="36" class="dt bold">R</text><text x="10" y="86" class="dt bold">T</text>
+            </svg>
+            <svg id="diag_and_circuit" viewBox="0 0 400 190">
+              <path class="dw" d="M 30 30 H 60 M 90 30 H 370 M 30 170 H 370 M 60 30 V 25 M 90 30 V 25 M 60 25 H 90 M 75 25 V 15 H 65 M 110 30 V 45 M 120 45 V 75 M 120 60 H 130 M 110 75 V 120 M 110 150 V 170 M 170 30 V 45 M 180 45 V 75 M 170 75 V 95 H 110 M 230 30 V 45 M 240 45 V 75 M 240 60 H 250 M 230 75 V 120 M 230 150 V 170 M 290 30 V 45 M 300 45 V 75 M 290 75 V 95 H 230 M 350 30 V 40 M 360 40 V 65 M 350 65 V 75 M 360 75 V 100 M 350 100 V 120 M 350 150 V 170" />
+              <circle cx="60" cy="30" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="90" cy="30" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="65" y="12" class="dt bold">PB3</text><text x="10" y="36" class="dt bold">R</text><text x="10" y="176" class="dt bold">T</text><circle cx="30" cy="30" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="30" cy="170" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="110" cy="30" r="3" fill="#1e293b"/><circle cx="110" cy="45" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="110" cy="75" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="135" y="65" class="dt bold">PB1</text><circle cx="110" cy="95" r="3" fill="#1e293b"/><circle cx="110" cy="135" r="15" class="dw" /><text x="101" y="141" class="dt bold">X1</text><circle cx="110" cy="170" r="3" fill="#1e293b"/><circle cx="170" cy="30" r="3" fill="#1e293b"/><circle cx="170" cy="45" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="170" cy="75" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="185" y="65" class="dt bold">X1</text><circle cx="230" cy="30" r="3" fill="#1e293b"/><circle cx="230" cy="45" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="230" cy="75" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="255" y="65" class="dt bold">PB2</text><circle cx="230" cy="95" r="3" fill="#1e293b"/><circle cx="230" cy="135" r="15" class="dw" /><text x="221" y="141" class="dt bold">X2</text><circle cx="230" cy="170" r="3" fill="#1e293b"/><circle cx="290" cy="30" r="3" fill="#1e293b"/><circle cx="290" cy="45" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="290" cy="75" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="305" y="65" class="dt bold">X2</text><circle cx="350" cy="30" r="3" fill="#1e293b"/><circle cx="350" cy="40" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="350" cy="65" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="365" y="58" class="dt bold">X1</text><circle cx="350" cy="75" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="350" cy="100" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="365" y="93" class="dt bold">X2</text><circle cx="350" cy="135" r="15" fill="none" stroke="#dc2626" stroke-width="2" /><text x="339" y="141" class="dt bold" style="fill: #dc2626;">RL</text><circle cx="350" cy="170" r="3" fill="#1e293b"/>
+            </svg>
+            <svg id="diag_or_circuit" viewBox="0 0 480 190">
+              <path class="dw" d="M 30 30 H 60 M 90 30 H 450 M 30 170 H 450 M 60 30 V 25 M 90 30 V 25 M 60 25 H 90 M 75 25 V 15 H 65 M 120 30 V 42 M 123 45 H 187 M 130 45 V 75 M 130 60 H 140 M 200 45 V 75 M 187 75 H 123 M 120 75 V 120 M 120 150 V 170 M 240 30 V 42 M 243 45 H 307 M 250 45 V 75 M 250 60 H 260 M 320 45 V 75 M 307 75 H 243 M 240 75 V 120 M 240 150 V 170 M 360 30 V 42 M 363 45 H 427 M 370 45 V 75 M 440 45 V 75 M 427 75 H 363 M 360 75 V 120 M 360 150 V 170" />
+              <circle cx="60" cy="30" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="90" cy="30" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="65" y="12" class="dt bold">PB3</text><text x="10" y="36" class="dt bold">R</text><text x="10" y="176" class="dt bold">T</text><circle cx="30" cy="30" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="30" cy="170" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="120" cy="30" r="3" fill="#1e293b"/><circle cx="120" cy="45" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="190" cy="45" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="145" y="68" class="dt bold">PB1</text><text x="205" y="68" class="dt bold">X1</text><circle cx="120" cy="75" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="190" cy="75" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="120" cy="75" r="3" fill="#1e293b"/> <circle cx="120" cy="135" r="15" class="dw" /><text x="109" y="141" class="dt bold">X1</text><circle cx="120" cy="170" r="3" fill="#1e293b"/><circle cx="240" cy="30" r="3" fill="#1e293b"/><circle cx="240" cy="45" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="310" cy="45" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="265" y="68" class="dt bold">PB2</text><text x="325" y="68" class="dt bold">X2</text><circle cx="240" cy="75" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="310" cy="75" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="240" cy="75" r="3" fill="#1e293b"/> <circle cx="240" cy="135" r="15" class="dw" /><text x="229" y="141" class="dt bold">X2</text><circle cx="240" cy="170" r="3" fill="#1e293b"/><circle cx="360" cy="30" r="3" fill="#1e293b"/><circle cx="360" cy="45" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="430" cy="45" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="375" y="68" class="dt bold">X1</text><text x="445" y="68" class="dt bold">X2</text><circle cx="360" cy="75" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="430" cy="75" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="360" cy="75" r="3" fill="#1e293b"/> <circle cx="360" cy="135" r="15" fill="none" stroke="#dc2626" stroke-width="2" /><text x="349" y="141" class="dt bold" style="fill: #dc2626;">RL</text><circle cx="360" cy="170" r="3" fill="#1e293b"/>
+            </svg>
+
+            <!-- 10. Motor Control Circuit -->
+            <svg id="diag_motor_circuit" viewBox="0 0 580 340">
+              <text x="10" y="20" class="dt bold" style="font-size: 18px;">Main</text>
+              <path class="dw" d="M 30 40 V 80 M 50 40 V 80 M 70 40 V 80" />
+              <text x="25" y="35" class="dt bold">R</text><text x="45" y="35" class="dt bold">S</text><text x="65" y="35" class="dt bold">T</text>
+              <rect x="20" y="80" width="60" height="40" fill="none" stroke="#1e293b" stroke-width="2" stroke-dasharray="4 4" />
+              <text x="85" y="105" class="dt bold">MC</text>
+              <path class="dw" d="M 30 80 V 120 M 50 80 V 120 M 70 80 V 120 M 30 120 V 160 M 50 120 V 160 M 70 120 V 160" />
+              <circle cx="30" cy="90" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="30" cy="110" r="3" fill="white" stroke="#1e293b" stroke-width="2"/>
+              <circle cx="50" cy="90" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="50" cy="110" r="3" fill="white" stroke="#1e293b" stroke-width="2"/>
+              <circle cx="70" cy="90" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="70" cy="110" r="3" fill="white" stroke="#1e293b" stroke-width="2"/>
+              <rect x="20" y="160" width="60" height="40" fill="none" stroke="#1e293b" stroke-width="2" stroke-dasharray="4 4" />
+              <text x="85" y="185" class="dt bold">THR</text>
+              <path class="dw" d="M 30 160 V 200 M 50 160 V 200 M 70 160 V 200 M 25 175 C 35 175, 35 185, 25 185 M 45 175 C 55 175, 55 185, 45 185 M 65 175 C 75 175, 75 185, 65 185 M 30 200 V 240 M 50 200 V 240 M 70 200 V 240" />
+              <circle cx="50" cy="270" r="30" class="dw" /><text x="40" y="275" class="dt bold" style="font-size: 18px;">IM</text>
+              <text x="180" y="20" class="dt bold" style="font-size: 18px;">Control</text>
+              <circle cx="30" cy="50" r="3" fill="#1e293b" /><circle cx="70" cy="60" r="3" fill="#1e293b" />
+              <path class="dw" d="M 30 50 H 180 M 70 60 H 130 V 320 H 180 M 180 50 H 540 M 180 320 H 540" />
+              <text x="165" y="55" class="dt bold">R</text><text x="165" y="325" class="dt bold">T</text>
+              <rect x="200" y="40" width="20" height="20" class="dw" /> <text x="202" y="35" class="dt">F1</text>
+              <rect x="200" y="310" width="20" height="20" class="dw" /> <text x="202" y="345" class="dt">F2</text>
+              <path class="dw" d="M 220 50 H 260 M 220 320 H 260 M 260 50 V 65" />
+              <circle cx="260" cy="50" r="3" fill="#1e293b" /><circle cx="260" cy="65" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="260" cy="95" r="3" fill="white" stroke="#1e293b" stroke-width="2"/>
+              <path class="dw" d="M 263 65 V 95 M 263 80 H 273" /><text x="278" y="85" class="dt bold">THR</text>
+              <path class="dw" d="M 260 95 V 110 M 260 65 H 510 M 520 65 V 95" />
+              <circle cx="510" cy="65" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="510" cy="95" r="3" fill="white" stroke="#1e293b" stroke-width="2"/>
+              <text x="525" y="85" class="dt bold">THR</text>
+              <path class="dw" d="M 510 95 V 270 M 510 300 V 320" />
+              <circle cx="510" cy="285" r="15" fill="none" stroke="#eab308" stroke-width="2" /><text x="500" y="290" class="dt bold" style="fill: #eab308;">YL</text>
+              <circle cx="510" cy="320" r="3" fill="#1e293b"/>
+              <circle cx="260" cy="110" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="260" cy="140" r="3" fill="white" stroke="#1e293b" stroke-width="2"/>
+              <path class="dw" d="M 263 110 V 140 M 263 125 H 273 M 260 140 V 155 M 260 155 H 330" /><text x="278" y="130" class="dt bold">PB3</text>
+              <circle cx="260" cy="155" r="3" fill="#1e293b" /><circle cx="260" cy="155" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="260" cy="185" r="3" fill="white" stroke="#1e293b" stroke-width="2"/>
+              <path class="dw" d="M 270 155 V 185 M 270 170 H 280 M 260 185 V 200 M 260 200 H 330" /><text x="285" y="175" class="dt bold">PB1</text><circle cx="260" cy="200" r="3" fill="#1e293b" />
+              <circle cx="330" cy="155" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="330" cy="185" r="3" fill="white" stroke="#1e293b" stroke-width="2"/>
+              <path class="dw" d="M 340 155 V 185 M 330 185 V 200 M 260 200 V 270" /><text x="345" y="175" class="dt bold">MC</text>
+              <circle cx="260" cy="285" r="15" class="dw" /><text x="249" y="290" class="dt bold">MC</text>
+              <path class="dw" d="M 260 300 V 320 M 330 155 H 420" /><circle cx="260" cy="320" r="3" fill="#1e293b"/>
+              <circle cx="420" cy="155" r="3" fill="#1e293b" /><circle cx="420" cy="155" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="420" cy="185" r="3" fill="white" stroke="#1e293b" stroke-width="2"/>
+              <path class="dw" d="M 423 155 V 185 M 423 170 H 433 M 420 185 V 270 M 420 300 V 320 M 330 200 H 370 M 370 200 V 270" /><text x="440" y="175" class="dt bold">MC</text>
+              <circle cx="420" cy="285" r="15" fill="none" stroke="#16a34a" stroke-width="2" /><text x="410" y="290" class="dt bold" style="fill: #16a34a;">GL</text>
+              <circle cx="420" cy="320" r="3" fill="#1e293b"/><circle cx="370" cy="200" r="3" fill="#1e293b"/>
+              <circle cx="370" cy="285" r="15" fill="none" stroke="#dc2626" stroke-width="2" /><text x="360" y="290" class="dt bold" style="fill: #dc2626;">RL</text>
+              <path class="dw" d="M 370 300 V 320" /><circle cx="370" cy="320" r="3" fill="#1e293b"/>
+            </svg>
+
+            <!-- 11. Motor Forward/Reverse -->
+            <svg id="diag_motor_fwd_rev" viewBox="0 0 700 350">
+              <text x="10" y="20" class="dt bold" style="font-size: 18px;">Main</text>
+              <path class="dw" d="M 30 40 V 80 M 50 40 V 80 M 70 40 V 80" />
+              <text x="25" y="35" class="dt bold">R</text><text x="45" y="35" class="dt bold">S</text><text x="65" y="35" class="dt bold">T</text>
+              <rect x="20" y="80" width="60" height="40" fill="none" stroke="#1e293b" stroke-width="2" stroke-dasharray="4 4" />
+              <text x="85" y="105" class="dt bold">MC(F)</text>
+              <path class="dw" d="M 30 80 V 120 M 50 80 V 120 M 70 80 V 120" />
+              <circle cx="30" cy="90" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="30" cy="110" r="3" fill="white" stroke="#1e293b" stroke-width="2"/>
+              <circle cx="50" cy="90" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="50" cy="110" r="3" fill="white" stroke="#1e293b" stroke-width="2"/>
+              <circle cx="70" cy="90" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="70" cy="110" r="3" fill="white" stroke="#1e293b" stroke-width="2"/>
+              <rect x="140" y="80" width="60" height="40" fill="none" stroke="#1e293b" stroke-width="2" stroke-dasharray="4 4" />
+              <text x="205" y="105" class="dt bold">MC(R)</text>
+              <path class="dw" stroke="#ef4444" d="M 30 60 H 150 V 80" />
+              <path class="dw" d="M 50 70 H 170 V 80" />
+              <path class="dw" stroke="#3b82f6" d="M 70 50 H 190 V 80" />
+              <circle cx="30" cy="60" r="3" fill="#1e293b"/><circle cx="50" cy="70" r="3" fill="#1e293b"/><circle cx="70" cy="50" r="3" fill="#1e293b"/>
+              <path class="dw" d="M 150 80 V 120 M 170 80 V 120 M 190 80 V 120" />
+              <circle cx="150" cy="90" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="150" cy="110" r="3" fill="white" stroke="#1e293b" stroke-width="2"/>
+              <circle cx="170" cy="90" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="170" cy="110" r="3" fill="white" stroke="#1e293b" stroke-width="2"/>
+              <circle cx="190" cy="90" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="190" cy="110" r="3" fill="white" stroke="#1e293b" stroke-width="2"/>
+              <path class="dw" stroke="#ef4444" d="M 150 120 V 130 H 70" />
+              <path class="dw" d="M 170 120 V 140 H 50" />
+              <path class="dw" stroke="#3b82f6" d="M 190 120 V 150 H 30" />
+              <circle cx="70" cy="130" r="3" fill="#1e293b"/><circle cx="50" cy="140" r="3" fill="#1e293b"/><circle cx="30" cy="150" r="3" fill="#1e293b"/>
+              <path class="dw" d="M 30 120 V 180 M 50 120 V 180 M 70 120 V 180" />
+              <rect x="20" y="180" width="60" height="40" fill="none" stroke="#1e293b" stroke-width="2" stroke-dasharray="4 4" />
+              <text x="85" y="205" class="dt bold">THR</text>
+              <path class="dw" d="M 30 180 V 220 M 50 180 V 220 M 70 180 V 220 M 30 220 V 250 M 50 220 V 250 M 70 220 V 250" />
+              <circle cx="50" cy="280" r="30" class="dw" /><text x="40" y="285" class="dt bold" style="font-size: 18px;">IM</text>
+              <text x="260" y="20" class="dt bold" style="font-size: 18px;">Control</text>
+              <path class="dw" d="M 280 40 H 680 M 280 320 H 680" />
+              <text x="265" y="45" class="dt bold">R</text><text x="265" y="325" class="dt bold">T</text>
+              <rect x="300" y="30" width="20" height="20" class="dw" /> <text x="302" y="25" class="dt">F1</text>
+              <rect x="300" y="310" width="20" height="20" class="dw" /> <text x="302" y="345" class="dt">F2</text>
+              <path class="dw" d="M 340 40 V 60" />
+              <circle cx="340" cy="60" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="340" cy="90" r="3" fill="white" stroke="#1e293b" stroke-width="2"/>
+              <path class="dw" d="M 343 60 V 90 M 343 75 H 353 M 340 90 V 105 M 340 105 H 520" /><text x="360" y="80" class="dt bold">STP</text>
+              <circle cx="340" cy="105" r="3" fill="#1e293b" /><circle cx="520" cy="105" r="3" fill="#1e293b" />
+              <path class="dw" d="M 340 105 V 120" />
+              <circle cx="340" cy="120" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="340" cy="150" r="3" fill="white" stroke="#1e293b" stroke-width="2"/>
+              <path class="dw" d="M 350 120 V 150 M 350 135 H 360" /><text x="365" y="140" class="dt bold">PB(F)</text>
+              <path class="dw" d="M 420 105 V 120" />
+              <circle cx="420" cy="120" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="420" cy="150" r="3" fill="white" stroke="#1e293b" stroke-width="2"/>
+              <path class="dw" d="M 430 120 V 150" /><text x="435" y="140" class="dt bold">MC(F)_a</text>
+              <path class="dw" d="M 340 150 V 165 M 420 150 V 165 H 340 M 340 165 V 180" /><circle cx="340" cy="165" r="3" fill="#1e293b" />
+              <circle cx="340" cy="180" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="340" cy="210" r="3" fill="white" stroke="#1e293b" stroke-width="2"/>
+              <path class="dw" d="M 343 180 V 210 M 340 210 V 240 M 340 240 H 420 M 340 280 V 320 M 420 240 V 250 M 420 280 V 320" />
+              <text x="350" y="200" class="dt bold">MC(R)_b</text><circle cx="340" cy="240" r="3" fill="#1e293b" />
+              <circle cx="340" cy="265" r="15" class="dw" /><text x="323" y="270" class="dt bold">MC(F)</text>
+              <circle cx="420" cy="265" r="15" class="dw" /><text x="412" y="270" class="dt bold">RL</text>
+              <circle cx="340" cy="320" r="3" fill="#1e293b" /><circle cx="420" cy="320" r="3" fill="#1e293b" />
+              <path class="dw" d="M 520 105 V 120" />
+              <circle cx="520" cy="120" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="520" cy="150" r="3" fill="white" stroke="#1e293b" stroke-width="2"/>
+              <path class="dw" d="M 530 120 V 150 M 530 135 H 540" /><text x="545" y="140" class="dt bold">PB(R)</text>
+              <path class="dw" d="M 600 105 V 120" />
+              <circle cx="600" cy="120" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="600" cy="150" r="3" fill="white" stroke="#1e293b" stroke-width="2"/>
+              <path class="dw" d="M 610 120 V 150 M 520 150 V 165 M 600 150 V 165 H 520 M 520 165 V 180" /><text x="615" y="140" class="dt bold">MC(R)_a</text>
+              <circle cx="520" cy="165" r="3" fill="#1e293b" />
+              <circle cx="520" cy="180" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="520" cy="210" r="3" fill="white" stroke="#1e293b" stroke-width="2"/>
+              <path class="dw" d="M 523 180 V 210 M 520 210 V 240 M 520 240 H 600 M 520 280 V 320 M 600 240 V 250 M 600 280 V 320" /><text x="530" y="200" class="dt bold">MC(F)_b</text>
+              <circle cx="520" cy="240" r="3" fill="#1e293b" />
+              <circle cx="520" cy="265" r="15" class="dw" /><text x="502" y="270" class="dt bold">MC(R)</text>
+              <circle cx="600" cy="265" r="15" class="dw" /><text x="591" y="270" class="dt bold">GL</text>
+              <circle cx="520" cy="320" r="3" fill="#1e293b" /><circle cx="600" cy="320" r="3" fill="#1e293b" />
+              <path d="M 340 165 Q 430 190 520 120" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="2 4" />
+              <path d="M 520 165 Q 430 190 340 120" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="2 4" />
+            </svg>
+
+            <!-- 12. Star-Delta Circuit -->
+            <svg id="diag_star_delta" viewBox="0 0 750 400">
+              <text x="10" y="20" class="dt bold" style="font-size: 18px;">Main</text>
+              <path class="dw" d="M 30 40 V 80 M 50 40 V 80 M 70 40 V 80 M 30 80 V 120 M 50 80 V 120 M 70 80 V 120 M 30 120 V 180 M 50 120 V 180 M 70 120 V 180 M 25 155 C 35 155, 35 165, 25 165 M 45 155 C 55 155, 55 165, 45 165 M 65 155 C 75 155, 75 165, 65 165 M 30 180 V 220 M 50 180 V 220 M 70 180 V 220 M 30 280 V 320 M 50 280 V 320 M 70 280 V 320 M 30 320 V 360 M 50 320 V 360 M 70 320 V 360 M 30 360 V 380 H 130 V 50 H 30 M 50 360 V 375 H 140 V 60 H 50 M 70 360 V 370 H 150 V 70 H 70 M 190 320 V 360 M 210 320 V 360 M 230 320 V 360 M 190 320 V 300 H 30 M 210 320 V 290 H 50 M 230 320 V 280 H 70 M 190 360 V 375 H 230 V 360" />
+              <text x="25" y="35" class="dt bold">R</text><text x="45" y="35" class="dt bold">S</text><text x="65" y="35" class="dt bold">T</text>
+              <rect x="20" y="80" width="60" height="40" fill="none" stroke="#1e293b" stroke-width="2" stroke-dasharray="4 4" /><text x="85" y="105" class="dt bold">MCM</text>
+              <circle cx="30" cy="90" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="30" cy="110" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="50" cy="90" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="50" cy="110" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="70" cy="90" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="70" cy="110" r="3" fill="white" stroke="#1e293b" stroke-width="2"/>
+              <rect x="20" y="140" width="60" height="40" fill="none" stroke="#1e293b" stroke-width="2" stroke-dasharray="4 4" /><text x="85" y="165" class="dt bold">THR</text>
+              <circle cx="50" cy="250" r="30" class="dw" /><text x="40" y="255" class="dt bold" style="font-size: 18px;">IM</text>
+              <rect x="20" y="320" width="60" height="40" fill="none" stroke="#1e293b" stroke-width="2" stroke-dasharray="4 4" /><text x="85" y="345" class="dt bold">MCD</text>
+              <circle cx="30" cy="330" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="30" cy="350" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="50" cy="330" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="50" cy="350" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="70" cy="330" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="70" cy="350" r="3" fill="white" stroke="#1e293b" stroke-width="2"/>
+              <circle cx="30" cy="50" r="3" fill="#1e293b"/><circle cx="50" cy="60" r="3" fill="#1e293b"/><circle cx="70" cy="70" r="3" fill="#1e293b"/>
+              <rect x="180" y="320" width="60" height="40" fill="none" stroke="#1e293b" stroke-width="2" stroke-dasharray="4 4" /><text x="245" y="345" class="dt bold">MCY</text>
+              <circle cx="190" cy="330" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="190" cy="350" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="210" cy="330" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="210" cy="350" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="230" cy="330" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="230" cy="350" r="3" fill="white" stroke="#1e293b" stroke-width="2"/>
+              <circle cx="30" cy="300" r="3" fill="#1e293b"/><circle cx="50" cy="290" r="3" fill="#1e293b"/><circle cx="70" cy="280" r="3" fill="#1e293b"/>
+
+              <text x="260" y="20" class="dt bold" style="font-size: 18px;">Control</text>
+              <path class="dw" d="M 280 40 H 730 M 280 380 H 730 M 330 40 V 60 M 333 60 V 90 M 333 75 H 343 M 330 90 V 110 M 330 60 H 700 M 710 60 V 90 M 700 90 V 330 M 700 360 V 380 M 333 110 V 140 M 333 125 H 343 M 330 140 V 160 M 330 160 H 400 M 340 160 V 190 M 340 175 H 350 M 410 160 V 190 M 330 190 V 210 M 400 190 V 210 H 330 M 330 210 H 630 M 330 210 V 250 M 330 280 V 380 M 400 210 V 250 M 400 280 V 380 M 470 210 V 240 M 473 240 V 270 M 473 255 H 483 M 470 270 V 290 M 473 290 V 320 M 470 320 V 335 M 470 365 V 380 M 550 210 V 240 M 560 240 V 270 M 560 255 H 570 M 550 270 V 290 M 553 290 V 320 M 550 320 V 335 M 550 365 V 380 M 630 210 V 330 M 630 360 V 380" />
+              <text x="265" y="45" class="dt bold">R</text><text x="265" y="385" class="dt bold">T</text>
+              <rect x="290" y="30" width="20" height="20" class="dw" /> <text x="292" y="25" class="dt">F1</text>
+              <rect x="290" y="370" width="20" height="20" class="dw" /> <text x="292" y="405" class="dt">F2</text>
+              <circle cx="330" cy="60" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="330" cy="90" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="350" y="80" class="dt bold">THR</text>
+              <circle cx="700" cy="60" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="700" cy="90" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="715" y="80" class="dt bold">THR_a</text>
+              <circle cx="700" cy="345" r="15" fill="none" stroke="#94a3b8" stroke-width="2" /><text x="690" y="350" class="dt bold" style="fill: #94a3b8;">WL</text><circle cx="700" cy="380" r="3" fill="#1e293b" />
+              <circle cx="330" cy="110" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="330" cy="140" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="350" y="130" class="dt bold">PB(OFF)</text>
+              <circle cx="330" cy="160" r="3" fill="#1e293b" />
+              <circle cx="330" cy="160" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="330" cy="190" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="355" y="180" class="dt bold">PB(ON)</text>
+              <circle cx="400" cy="160" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="400" cy="190" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="415" y="180" class="dt bold">MCM_a</text>
+              <circle cx="330" cy="210" r="3" fill="#1e293b" />
+              <circle cx="330" cy="265" r="15" class="dw" /><text x="313" y="270" class="dt bold">MCM</text><circle cx="330" cy="380" r="3" fill="#1e293b" />
+              <circle cx="400" cy="265" r="15" class="dw" /><text x="390" y="270" class="dt bold">T</text><circle cx="400" cy="380" r="3" fill="#1e293b" />
+              <circle cx="470" cy="240" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="470" cy="270" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="488" y="260" class="dt bold">T_b</text>
+              <circle cx="470" cy="290" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="470" cy="320" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="480" y="310" class="dt bold">MCD_b</text>
+              <circle cx="470" cy="350" r="15" class="dw" /><text x="453" y="355" class="dt bold">MCY</text><circle cx="470" cy="380" r="3" fill="#1e293b" />
+              <circle cx="550" cy="240" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="550" cy="270" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="575" y="260" class="dt bold">T_a</text>
+              <circle cx="550" cy="290" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="550" cy="320" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="560" y="310" class="dt bold">MCY_b</text>
+              <circle cx="550" cy="350" r="15" class="dw" /><text x="533" y="355" class="dt bold">MCD</text><circle cx="550" cy="380" r="3" fill="#1e293b" />
+              <circle cx="630" cy="210" r="3" fill="#1e293b" />
+              <circle cx="630" cy="345" r="15" fill="none" stroke="#dc2626" stroke-width="2" /><text x="620" y="350" class="dt bold" style="fill: #dc2626;">RL</text><circle cx="630" cy="380" r="3" fill="#1e293b" />
+            </svg>
+
+            <!-- 13. Timer Circuit (spaced cleanly) -->
+            <svg id="diag_timer_circuit" viewBox="0 0 490 250">
+              <path class="dw" d="M 30 30 H 60 M 90 30 H 440 M 30 220 H 440 M 60 30 V 25 M 90 30 V 25 M 60 25 H 90 M 75 25 V 15 H 65 M 115 30 V 45 M 125 45 V 75 M 125 60 H 135 M 115 75 V 165 M 115 195 V 220 M 195 30 V 45 M 205 45 V 75 M 195 75 V 95 H 115 M 295 30 V 45 M 298 45 V 75 M 295 75 V 165 M 295 195 V 220 M 395 30 V 45 M 405 45 V 75 M 405 60 H 415 M 395 75 V 165 M 395 195 V 220" />
+              <text x="8" y="36" class="dt bold">R</text><text x="8" y="226" class="dt bold">T</text>
+              <circle cx="30" cy="30" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="30" cy="220" r="3" fill="white" stroke="#1e293b" stroke-width="2"/>
+              <circle cx="60" cy="30" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="90" cy="30" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="63" y="12" class="dt bold" style="font-size: 13px;">PB2</text>
+              <circle cx="115" cy="30" r="3" fill="#1e293b"/><circle cx="115" cy="45" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="115" cy="75" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="140" y="65" class="dt bold" style="font-size: 13px;">PB1</text>
+              <circle cx="115" cy="95" r="3" fill="#1e293b"/><circle cx="115" cy="180" r="15" class="dw" /><text x="110" y="185" class="dt bold" style="font-size: 14px;">T</text><circle cx="115" cy="220" r="3" fill="#1e293b"/>
+              <circle cx="195" cy="30" r="3" fill="#1e293b"/><circle cx="195" cy="45" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="195" cy="75" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="210" y="64" class="dt bold" style="font-size: 12.5px;">T-a(순시)</text>
+              <circle cx="295" cy="30" r="3" fill="#1e293b"/><circle cx="295" cy="45" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="295" cy="75" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="305" y="64" class="dt bold" style="font-size: 12.5px;">T-b(한시)</text>
+              <circle cx="295" cy="180" r="15" fill="none" stroke="#dc2626" stroke-width="2" /><text x="285" y="185" class="dt bold" style="fill: #dc2626; font-size: 13px;">RL</text><circle cx="295" cy="220" r="3" fill="#1e293b"/>
+              <circle cx="395" cy="30" r="3" fill="#1e293b"/><circle cx="395" cy="45" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="395" cy="75" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="418" y="64" class="dt bold" style="font-size: 12.5px;">T-a(한시)</text>
+              <circle cx="395" cy="180" r="15" fill="none" stroke="#eab308" stroke-width="2" /><text x="385" y="185" class="dt bold" style="fill: #eab308; font-size: 13px;">YL</text><circle cx="395" cy="220" r="3" fill="#1e293b"/>
+            </svg>
+            <button type="button" class="expand-diag-btn" onclick="openDiagramModal()">🔍 Expand Schematic (시퀀스 도면 크게 보기)</button>
+          </div>
+        </details>
+
+        <details class="collapsible-panel" open>
+          <summary>Connections (배선 목록)</summary>
+          <div id="wire-container" class="wire-list-compact">
+            <div style="font-size: 0.75rem; color: #64748b; padding: 0.25rem;">No connections.</div>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <!-- Right Side / Board -->
+    <div class="board-container" id="scroll-container">
+      <div class="board" id="board">
+        <svg id="wire-layer">
+          <path id="temp-wire" class="wire-temp" d="" />
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Board Zoom Controls -->
+  <div class="zoom-bar" aria-label="Board zoom controls">
+    <button type="button" onclick="fitBoardToScreen()" title="Fit entire board to screen">Fit</button>
+    <button type="button" onclick="stepZoom(-0.15)" title="Zoom out">&minus;</button>
+    <span class="zoom-pct" id="zoom-pct-lbl" onclick="setZoom(1)" style="cursor:pointer;" title="Reset to 100%">100%</span>
+    <button type="button" onclick="stepZoom(0.15)" title="Zoom in">+</button>
+  </div>
+
+  <!-- Fullscreen Schematic Modal -->
+  <div class="diag-modal" id="diag-modal" onclick="if(event.target===this)closeDiagramModal()">
+    <div class="diag-modal-card">
+      <div class="diag-modal-head">
+        <h3 id="diag-modal-title">Schematic Diagram (시퀀스 회로도)</h3>
+        <button type="button" onclick="closeDiagramModal()">✕ Close</button>
+      </div>
+      <div class="diag-modal-body" id="diag-modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    // Created by Ray from Global U Class, AI Convergence Mechanical Engineering 2nd Year 1st Sem
+    const board = document.getElementById('board');
+    const wireLayer = document.getElementById('wire-layer');
+    let tempWire = document.getElementById('temp-wire');
+    const statusPanel = document.getElementById('status-panel');
+    const wireContainer = document.getElementById('wire-container');
+    const scrollContainer = document.getElementById('scroll-container');
+    const lessonSelect = document.getElementById('lesson-select');
+
+    let wires = [];
+    let selectedTerminal = null;
+    let isShortCircuit = false;
+    let mousePos = { x: 0, y: 0 };
+    let currentZoom = 1;
+    let initialZoom = 1;
+    let initialDistance = 0;
+    
+    const state = {
+      pb1: false, pb2: false, pb3: false,
+      x1: false, x2: false, rl: false, gl: false, yl: false, wl: false,
+      mc1: false, mc2: false, mc3: false, t1_coil: false, t1_delay_active: false, 
+      thrTripped: false, motorDirection: 'none', shortedNodes: new Set(), powerOn: false
+    };
+    let pendingLoadTimers = [];
+    window.timerTimeout = null;
+
+    const wireColors = ['#e11d48', '#2563eb', '#16a34a', '#d97706', '#4f46e5', '#db2777'];
+
+    const lessons = {
+      latch_basic: [
+        {a: 'pow_R', b: 'pb1_no_top'}, {a: 'pow_R', b: 'x1_no1_top'}, 
+        {a: 'pb1_no_bot', b: 'x1_no1_bot'}, {a: 'pb1_no_bot', b: 'x1_coil_top'}, {a: 'pow_T', b: 'x1_coil_bot'}
+      ],
+      latch_stop: [
+        {a: 'pow_R', b: 'pb1_no_top'}, {a: 'pow_R', b: 'x1_no1_top'}, 
+        {a: 'pb1_no_bot', b: 'x1_no1_bot'}, {a: 'x1_no1_bot', b: 'pb2_nc_top'}, 
+        {a: 'pb2_nc_bot', b: 'x1_coil_top'}, {a: 'pb2_nc_bot', b: 'lamp_rl_top'},
+        {a: 'pow_T', b: 'x1_coil_bot'}, {a: 'pow_T', b: 'lamp_rl_bot'} 
+      ],
+      mc_latch: [
+        {a: 'main_R', b: 'mc1_R_in'}, {a: 'main_S', b: 'mc1_S_in'}, {a: 'main_T', b: 'mc1_T_in'},
+        {a: 'mc1_U_out', b: 'thr1_U_in'}, {a: 'mc1_V_out', b: 'thr1_V_in'}, {a: 'mc1_W_out', b: 'thr1_W_in'},
+        {a: 'thr1_U_out', b: 'mot_U'}, {a: 'thr1_V_out', b: 'mot_V'}, {a: 'thr1_W_out', b: 'mot_W'},
+        {a: 'main_R', b: 'fuse_R_in'}, {a: 'main_T', b: 'fuse_T_in'},
+        {a: 'fuse_R_out', b: 'pb1_nc_top'}, {a: 'pb1_nc_bot', b: 'pb2_no_top'}, 
+        {a: 'pb1_nc_bot', b: 'mc1_no_top'}, {a: 'pb1_nc_bot', b: 'mc1_nc_top'}, 
+        {a: 'pb2_no_bot', b: 'mc1_no_bot'}, {a: 'pb2_no_bot', b: 'mc1_coil_top'},
+        {a: 'pb2_no_bot', b: 'lamp_rl_top'}, {a: 'mc1_nc_bot', b: 'lamp_gl_top'},
+        {a: 'mc1_coil_bot', b: 'fuse_T_out'}, {a: 'lamp_rl_bot', b: 'fuse_T_out'}, {a: 'lamp_gl_bot', b: 'fuse_T_out'}
+      ],
+      interlock: [
+        {a: 'pow_R', b: 'pb3_nc_top'}, {a: 'pb3_nc_bot', b: 'pb1_no_top'},
+        {a: 'pb1_no_top', b: 'x1_no1_top'}, {a: 'pb1_no_bot', b: 'x1_no1_bot'},
+        {a: 'pb1_no_bot', b: 'x2_nc1_top'}, {a: 'x2_nc1_bot', b: 'x1_coil_top'}, {a: 'x2_nc1_bot', b: 'lamp_rl_top'},
+        {a: 'pb3_nc_bot', b: 'pb2_no_top'}, {a: 'pb2_no_top', b: 'x2_no1_top'},
+        {a: 'pb2_no_bot', b: 'x2_no1_bot'}, {a: 'pb2_no_bot', b: 'x1_nc1_top'},
+        {a: 'x1_nc1_bot', b: 'x2_coil_top'}, {a: 'x1_nc1_bot', b: 'lamp_gl_top'},
+        {a: 'pow_T', b: 'x1_coil_bot'}, {a: 'x1_coil_bot', b: 'lamp_rl_bot'},
+        {a: 'lamp_rl_bot', b: 'x2_coil_bot'}, {a: 'x2_coil_bot', b: 'lamp_gl_bot'}
+      ],
+      a_contact: [ {a: 'pow_R', b: 'pb1_no_top'}, {a: 'pb1_no_bot', b: 'x1_coil_top'}, {a: 'x1_coil_bot', b: 'pow_T'}, {a: 'pow_R', b: 'x1_no1_top'}, {a: 'x1_no1_bot', b: 'lamp_rl_top'}, {a: 'lamp_rl_bot', b: 'pow_T'} ],
+      b_contact: [ {a: 'pow_R', b: 'pb1_nc_top'}, {a: 'pb1_nc_bot', b: 'x1_coil_top'}, {a: 'x1_coil_bot', b: 'pow_T'}, {a: 'pow_R', b: 'x1_nc1_top'}, {a: 'x1_nc1_bot', b: 'lamp_gl_top'}, {a: 'lamp_gl_bot', b: 'pow_T'} ],
+      c_contact: [ {a: 'pow_R', b: 'pb1_no_top'}, {a: 'pb1_no_bot', b: 'x1_coil_top'}, {a: 'x1_coil_bot', b: 'pow_T'}, {a: 'pow_R', b: 'x1_no1_top'}, {a: 'x1_no1_bot', b: 'lamp_rl_top'}, {a: 'lamp_rl_bot', b: 'pow_T'}, {a: 'pow_R', b: 'x1_nc1_top'}, {a: 'x1_nc1_bot', b: 'lamp_gl_top'}, {a: 'lamp_gl_bot', b: 'pow_T'} ],
+      and_circuit: [ {a: 'pow_R', b: 'pb3_nc_top'}, {a: 'pb3_nc_bot', b: 'pb1_no_top'}, {a: 'pb1_no_bot', b: 'x1_coil_top'}, {a: 'x1_coil_bot', b: 'pow_T'}, {a: 'pb3_nc_bot', b: 'x1_no1_top'}, {a: 'x1_no1_bot', b: 'x1_coil_top'}, {a: 'pb3_nc_bot', b: 'pb2_no_top'}, {a: 'pb2_no_bot', b: 'x2_coil_top'}, {a: 'x2_coil_bot', b: 'pow_T'}, {a: 'pb3_nc_bot', b: 'x2_no1_top'}, {a: 'x2_no1_bot', b: 'x2_coil_top'}, {a: 'pb3_nc_bot', b: 'x1_no2_top'}, {a: 'x1_no2_bot', b: 'x2_no2_top'}, {a: 'x2_no2_bot', b: 'lamp_rl_top'}, {a: 'lamp_rl_bot', b: 'pow_T'} ],
+      or_circuit: [ {a: 'pow_R', b: 'pb3_nc_top'}, {a: 'pb3_nc_bot', b: 'pb1_no_top'}, {a: 'pb1_no_bot', b: 'x1_coil_top'}, {a: 'x1_coil_bot', b: 'pow_T'}, {a: 'pb3_nc_bot', b: 'x1_no1_top'}, {a: 'x1_no1_bot', b: 'x1_coil_top'}, {a: 'pb3_nc_bot', b: 'pb2_no_top'}, {a: 'pb2_no_bot', b: 'x2_coil_top'}, {a: 'x2_coil_bot', b: 'pow_T'}, {a: 'pb3_nc_bot', b: 'x2_no1_top'}, {a: 'x2_no1_bot', b: 'x2_coil_top'}, {a: 'pb3_nc_bot', b: 'x1_no2_top'}, {a: 'x1_no2_bot', b: 'lamp_rl_top'}, {a: 'pb3_nc_bot', b: 'x2_no2_top'}, {a: 'x2_no2_bot', b: 'lamp_rl_top'}, {a: 'lamp_rl_bot', b: 'pow_T'} ],
+      motor_circuit: [
+        {a: 'main_R', b: 'mc1_R_in'}, {a: 'main_S', b: 'mc1_S_in'}, {a: 'main_T', b: 'mc1_T_in'},
+        {a: 'mc1_U_out', b: 'thr1_U_in'}, {a: 'mc1_V_out', b: 'thr1_V_in'}, {a: 'mc1_W_out', b: 'thr1_W_in'},
+        {a: 'thr1_U_out', b: 'mot_U'}, {a: 'thr1_V_out', b: 'mot_V'}, {a: 'thr1_W_out', b: 'mot_W'},
+        {a: 'main_R', b: 'fuse_R_in'}, {a: 'main_T', b: 'fuse_T_in'},
+        {a: 'fuse_R_out', b: 'thr1_95'}, {a: 'thr1_96', b: 'pb3_nc_top'},
+        {a: 'pb3_nc_bot', b: 'pb1_no_top'}, {a: 'pb1_no_bot', b: 'mc1_coil_top'}, {a: 'mc1_coil_bot', b: 'fuse_T_out'},
+        {a: 'pb3_nc_bot', b: 'mc1_no_top'}, {a: 'mc1_no_bot', b: 'mc1_coil_top'},
+        {a: 'mc1_no_bot', b: 'lamp_rl_top'}, {a: 'lamp_rl_bot', b: 'fuse_T_out'},
+        {a: 'pb3_nc_bot', b: 'mc1_nc_top'}, {a: 'mc1_nc_bot', b: 'lamp_gl_top'}, {a: 'lamp_gl_bot', b: 'fuse_T_out'},
+        {a: 'thr1_98', b: 'lamp_yl_top'}, {a: 'lamp_yl_bot', b: 'fuse_T_out'}
+      ],
+      motor_fwd_rev: [
+        {a: 'main_R', b: 'mc1_R_in'}, {a: 'main_S', b: 'mc1_S_in'}, {a: 'main_T', b: 'mc1_T_in'},
+        {a: 'mc1_R_in', b: 'mc2_R_in'}, {a: 'mc1_S_in', b: 'mc2_S_in'}, {a: 'mc1_T_in', b: 'mc2_T_in'},
+        {a: 'mc1_U_out', b: 'thr1_U_in'}, {a: 'mc1_V_out', b: 'thr1_V_in'}, {a: 'mc1_W_out', b: 'thr1_W_in'},
+        {a: 'mc2_U_out', b: 'mc1_W_out'}, {a: 'mc2_V_out', b: 'mc1_V_out'}, {a: 'mc2_W_out', b: 'mc1_U_out'},
+        {a: 'thr1_U_out', b: 'mot_U'}, {a: 'thr1_V_out', b: 'mot_V'}, {a: 'thr1_W_out', b: 'mot_W'},
+        {a: 'main_R', b: 'fuse_R_in'}, {a: 'main_T', b: 'fuse_T_in'},
+        {a: 'fuse_R_out', b: 'thr1_95'}, {a: 'thr1_96', b: 'pb3_nc_top'},
+        {a: 'pb3_nc_bot', b: 'pb1_no_top'}, {a: 'pb3_nc_bot', b: 'pb2_no_top'},
+        {a: 'pb1_no_top', b: 'mc1_no_top'}, {a: 'pb2_no_top', b: 'mc2_no_top'},
+        {a: 'pb1_no_bot', b: 'mc1_no_bot'}, {a: 'pb2_no_bot', b: 'mc2_no_bot'},
+        {a: 'pb1_no_bot', b: 'mc2_nc_top'}, {a: 'pb2_no_bot', b: 'mc1_nc_top'},
+        {a: 'mc2_nc_bot', b: 'mc1_coil_top'}, {a: 'mc1_nc_bot', b: 'mc2_coil_top'},
+        {a: 'mc1_no_bot', b: 'lamp_rl_top'}, {a: 'mc2_no_bot', b: 'lamp_gl_top'},
+        {a: 'mc1_coil_bot', b: 'fuse_T_out'}, {a: 'mc2_coil_bot', b: 'fuse_T_out'},
+        {a: 'lamp_rl_bot', b: 'fuse_T_out'}, {a: 'lamp_gl_bot', b: 'fuse_T_out'},
+        {a: 'thr1_98', b: 'lamp_yl_top'}, {a: 'lamp_yl_bot', b: 'fuse_T_out'}
+      ],
+      star_delta: [
+        {a: 'main_R', b: 'mc1_R_in'}, {a: 'main_S', b: 'mc1_S_in'}, {a: 'main_T', b: 'mc1_T_in'},
+        {a: 'main_R', b: 'mc2_R_in'}, {a: 'main_S', b: 'mc2_S_in'}, {a: 'main_T', b: 'mc2_T_in'},
+        {a: 'mc1_U_out', b: 'thr1_U_in'}, {a: 'mc1_V_out', b: 'thr1_V_in'}, {a: 'mc1_W_out', b: 'thr1_W_in'},
+        {a: 'thr1_U_out', b: 'mot_U'}, {a: 'thr1_V_out', b: 'mot_V'}, {a: 'thr1_W_out', b: 'mot_W'},
+        {a: 'mc2_U_out', b: 'mot_X'}, {a: 'mc2_V_out', b: 'mot_Y'}, {a: 'mc2_W_out', b: 'mot_Z'},
+        {a: 'mot_X', b: 'mc3_U_out'}, {a: 'mot_Y', b: 'mc3_V_out'}, {a: 'mot_Z', b: 'mc3_W_out'},
+        {a: 'mc3_R_in', b: 'mc3_S_in'}, {a: 'mc3_S_in', b: 'mc3_T_in'}, 
+        {a: 'main_R', b: 'fuse_R_in'}, {a: 'main_T', b: 'fuse_T_in'},
+        {a: 'fuse_R_out', b: 'thr1_95'}, {a: 'thr1_96', b: 'pb2_nc_top'},
+        {a: 'pb2_nc_bot', b: 'pb1_no_top'}, {a: 'pb2_nc_bot', b: 'mc1_no_top'},
+        {a: 'pb1_no_bot', b: 'mc1_no_bot'}, 
+        {a: 'pb1_no_bot', b: 'mc1_coil_top'}, {a: 'pb1_no_bot', b: 't1_coil_top'},
+        {a: 'pb1_no_bot', b: 't1_delay_nc_top'}, {a: 'pb1_no_bot', b: 't1_delay_no_top'},
+        {a: 't1_delay_nc_bot', b: 'mc2_nc_top'}, {a: 'mc2_nc_bot', b: 'mc3_coil_top'},
+        {a: 't1_delay_no_bot', b: 'mc3_nc_top'}, {a: 'mc3_nc_bot', b: 'mc2_coil_top'},
+        {a: 'mc1_coil_top', b: 'lamp_rl_top'}, {a: 'mc2_coil_top', b: 'lamp_gl_top'},
+        {a: 'mc3_coil_top', b: 'lamp_yl_top'}, {a: 'thr1_98', b: 'lamp_wl_top'},
+        {a: 'fuse_T_out', b: 'mc1_coil_bot'}, {a: 'fuse_T_out', b: 'mc2_coil_bot'},
+        {a: 'fuse_T_out', b: 'mc3_coil_bot'}, {a: 'fuse_T_out', b: 't1_coil_bot'},
+        {a: 'fuse_T_out', b: 'lamp_rl_bot'}, {a: 'fuse_T_out', b: 'lamp_gl_bot'},
+        {a: 'fuse_T_out', b: 'lamp_yl_bot'}, {a: 'fuse_T_out', b: 'lamp_wl_bot'}
+      ],
+      timer_circuit: [
+        {a: 'pow_R', b: 'pb2_nc_top'}, {a: 'pb2_nc_bot', b: 'pb1_no_top'},
+        {a: 'pb2_nc_bot', b: 't1_inst_no_top'}, {a: 'pb2_nc_bot', b: 't1_delay_nc_top'},
+        {a: 't1_delay_nc_top', b: 't1_delay_no_top'}, {a: 'pb1_no_bot', b: 't1_inst_no_bot'},
+        {a: 'pb1_no_bot', b: 't1_coil_top'}, {a: 't1_delay_nc_bot', b: 'lamp_rl_top'},
+        {a: 't1_delay_no_bot', b: 'lamp_yl_top'}, {a: 'pow_T', b: 't1_coil_bot'},
+        {a: 't1_coil_bot', b: 'lamp_rl_bot'}, {a: 'lamp_rl_bot', b: 'lamp_yl_bot'}
+      ]
+    };
+
+    lessonSelect.addEventListener('change', (e) => {
+      document.querySelectorAll('#diagram-container svg').forEach(svg => svg.classList.remove('active'));
+      const activeSvg = document.getElementById('diag_' + e.target.value);
+      if(activeSvg) activeSvg.classList.add('active');
+      clearWires();
+    });
+
+    function createModule(id, x, y, width, height, title, contentHTML) {
+      const mod = document.createElement('div');
+      mod.className = 'module module-screws';
+      mod.id = id;
+      mod.style.left = `${x}px`; mod.style.top = `${y}px`;
+      mod.style.width = `${width}px`; mod.style.height = `${height}px`;
+      mod.innerHTML = `<div class="module-title">${title}</div>${contentHTML}`;
+      board.appendChild(mod);
+    }
+
+    function buildHardware() {
+      // Row 1
+      createModule('power', 25, 20, 80, 130, 'Ctrl Pow <span class="kr-sub">제어전원</span>', `
+        <div class="grid-row" style="margin-top:10px;">
+          <div class="grid-col"><div class="terminal term-red" id="pow_R"></div><div class="symbol">R</div></div>
+          <div class="grid-col"><div class="terminal term-red" id="pow_T"></div><div class="symbol">T</div></div>
+        </div>
+      `);
+
+      const pbXPositions = [125, 215, 305];
+      pbXPositions.forEach((pbX, i) => {
+        const pbNum = i + 1;
+        createModule(`pb${pbNum}_mod`, pbX, 20, 80, 130, `PB${pbNum} <span class="kr-sub">버튼</span>`, `
+          <div class="grid-col">
+            <div class="pb-actuator" id="btn_pb${pbNum}" onmousedown="pressPB('pb${pbNum}', true)" onmouseup="pressPB('pb${pbNum}', false)" onmouseleave="pressPB('pb${pbNum}', false)" ontouchstart="pressPB('pb${pbNum}', true)" ontouchend="pressPB('pb${pbNum}', false)">PB${pbNum}</div>
+            <div class="grid-row" style="gap:8px;">
+              <div class="grid-col"><div class="terminal term-yellow" id="pb${pbNum}_no_top"></div><div class="symbol">NO(a)</div><div class="terminal term-yellow" id="pb${pbNum}_no_bot"></div></div>
+              <div class="grid-col"><div class="terminal term-blue" id="pb${pbNum}_nc_top"></div><div class="symbol">NC(b)</div><div class="terminal term-blue" id="pb${pbNum}_nc_bot"></div></div>
+            </div>
+          </div>`);
+      });
+
+      const lamps = [
+        { id: 'rl', color: 'red', name: 'RL', x: 405 },
+        { id: 'gl', color: 'green', name: 'GL', x: 485 },
+        { id: 'yl', color: 'yellow', name: 'YL', x: 565 },
+        { id: 'wl', color: 'white', name: 'WL', x: 645 }
+      ];
+      lamps.forEach(l => {
+        createModule(`lamp_${l.id}`, l.x, 20, 70, 130, `${l.name} <span class="kr-sub">표시등</span>`, `
+          <div class="lamp-dome lamp-${l.color}" id="dome_${l.id}"></div>
+          <div class="grid-col"><div class="terminal term-red" id="lamp_${l.id}_top"></div><div class="terminal term-red" id="lamp_${l.id}_bot"></div></div>
+        `);
+      });
+
+      createModule('timer1_mod', 735, 20, 110, 150, 'Timer (T) <span class="kr-sub">타이머</span>', `
+        <div class="timer-indicator" id="ind_t1"></div>
+        <div class="grid-row" style="gap:8px;">
+            <div class="grid-col"><div class="terminal term-red" id="t1_coil_top"></div><div class="symbol">A1</div><div class="terminal term-red" id="t1_coil_bot"></div></div>
+            <div class="grid-col"><div class="terminal term-yellow" id="t1_inst_no_top"></div><div class="symbol">Inst NO</div><div class="terminal term-yellow" id="t1_inst_no_bot"></div></div>
+        </div>
+        <div style="height: 10px;"></div>
+        <div class="grid-row" style="gap:8px;">
+            <div class="grid-col"><div class="terminal term-yellow" id="t1_delay_no_top"></div><div class="symbol">Del NO</div><div class="terminal term-yellow" id="t1_delay_no_bot"></div></div>
+            <div class="grid-col"><div class="terminal term-blue" id="t1_delay_nc_top"></div><div class="symbol">Del NC</div><div class="terminal term-blue" id="t1_delay_nc_bot"></div></div>
+        </div>
+      `);
+
+      createModule('fuse_mod', 865, 20, 110, 130, 'Fuse <span class="kr-sub">퓨즈</span>', `
+        <div class="grid-row" style="margin-top:15px; gap: 20px;">
+          <div class="grid-col"><div class="terminal term-red" id="fuse_R_in"></div><div class="symbol">F1</div><div class="terminal term-red" id="fuse_R_out"></div></div>
+          <div class="grid-col"><div class="terminal term-red" id="fuse_T_in"></div><div class="symbol">F2</div><div class="terminal term-red" id="fuse_T_out"></div></div>
+        </div>
+      `);
+
+      // Row 2
+      [1, 2].forEach((num, idx) => {
+        let relayHTML = `<div class="relay-indicator" id="ind_x${num}"></div><div class="grid-row" style="gap:8px;">`;
+        relayHTML += `<div class="grid-col"><div class="terminal term-red" id="x${num}_coil_top"></div><div class="symbol">R</div><div class="terminal term-red" id="x${num}_coil_bot"></div></div>`;
+        for(let i=1; i<=4; i++) relayHTML += `<div class="grid-col"><div class="terminal term-yellow" id="x${num}_no${i}_top"></div><div class="symbol">NO(a)</div><div class="terminal term-yellow" id="x${num}_no${i}_bot"></div></div>`;
+        for(let i=1; i<=4; i++) relayHTML += `<div class="grid-col"><div class="terminal term-blue" id="x${num}_nc${i}_top"></div><div class="symbol">NC(b)</div><div class="terminal term-blue" id="x${num}_nc${i}_bot"></div></div>`;
+        relayHTML += '</div>';
+        createModule(`relay${num}`, 25 + (idx * 380), 190, 350, 150, `Relay (X${num}) <span class="kr-sub">릴레이 · 보조계전기</span>`, relayHTML);
+      });
+
+      // Row 3
+      createModule('main_power', 25, 360, 90, 100, '3-Ph <span class="kr-sub">3상전원</span>', `
+        <div class="grid-row" style="margin-top:10px;">
+          <div class="grid-col"><div class="terminal term-black" id="main_R"></div><div class="symbol">R</div></div>
+          <div class="grid-col"><div class="terminal term-black" id="main_S"></div><div class="symbol">S</div></div>
+          <div class="grid-col"><div class="terminal term-black" id="main_T"></div><div class="symbol">T</div></div>
+        </div>
+      `);
+
+      const createMC = (id, name, x) => {
+          createModule(`${id}_mod`, x, 360, 225, 180, name, `
+            <div class="relay-indicator" id="ind_${id}"></div>
+            <div class="grid-row" style="gap: 15px;">
+                <div class="grid-col">
+                    <div class="grid-row" style="gap:4px;">
+                        <div class="grid-col"><div class="terminal term-black" id="${id}_R_in"></div><div class="symbol">R</div></div>
+                        <div class="grid-col"><div class="terminal term-black" id="${id}_S_in"></div><div class="symbol">S</div></div>
+                        <div class="grid-col"><div class="terminal term-black" id="${id}_T_in"></div><div class="symbol">T</div></div>
+                    </div>
+                    <div style="height: 10px;"></div>
+                    <div class="grid-row" style="gap:4px;">
+                        <div class="grid-col"><div class="symbol">U</div><div class="terminal term-black" id="${id}_U_out"></div></div>
+                        <div class="grid-col"><div class="symbol">V</div><div class="terminal term-black" id="${id}_V_out"></div></div>
+                        <div class="grid-col"><div class="symbol">W</div><div class="terminal term-black" id="${id}_W_out"></div></div>
+                    </div>
+                </div>
+                <div class="grid-col">
+                    <div class="grid-row" style="gap:4px;">
+                        <div class="grid-col"><div class="terminal term-red" id="${id}_coil_top"></div><div class="symbol">A1</div></div>
+                        <div class="grid-col"><div class="terminal term-yellow" id="${id}_no_top"></div><div class="symbol">a</div></div>
+                        <div class="grid-col"><div class="terminal term-blue" id="${id}_nc_top"></div><div class="symbol">b</div></div>
+                    </div>
+                    <div style="height: 10px;"></div>
+                    <div class="grid-row" style="gap:4px;">
+                        <div class="grid-col"><div class="symbol">A2</div><div class="terminal term-red" id="${id}_coil_bot"></div></div>
+                        <div class="grid-col"><div class="symbol">a</div><div class="terminal term-yellow" id="${id}_no_bot"></div></div>
+                        <div class="grid-col"><div class="symbol">b</div><div class="terminal term-blue" id="${id}_nc_bot"></div></div>
+                    </div>
+                </div>
+            </div>
+          `);
+      };
+
+      createMC('mc1', 'MC1 (MCM) <span class="kr-sub">전자접촉기</span>', 125);
+      createMC('mc2', 'MC2 (MCD) <span class="kr-sub">전자접촉기</span>', 360);
+      createMC('mc3', 'MC3 (MCY) <span class="kr-sub">전자접촉기</span>', 595);
+
+      createModule('thr1_mod', 835, 360, 220, 180, 'THR <span class="kr-sub">열동형 과부하계전기</span>', `
+        <button id="thr_trip_btn" class="thr-trip-btn" onclick="toggleTHRTrip()">NORMAL (Click to Trip)</button>
+        <div class="grid-row" style="gap: 15px;">
+            <div class="grid-col">
+                <div class="grid-row" style="gap:4px;">
+                    <div class="grid-col"><div class="terminal term-black" id="thr1_U_in"></div><div class="symbol">U</div></div>
+                    <div class="grid-col"><div class="terminal term-black" id="thr1_V_in"></div><div class="symbol">V</div></div>
+                    <div class="grid-col"><div class="terminal term-black" id="thr1_W_in"></div><div class="symbol">W</div></div>
+                </div>
+                <div style="height: 10px;"></div>
+                <div class="grid-row" style="gap:4px;">
+                    <div class="grid-col"><div class="symbol">U'</div><div class="terminal term-black" id="thr1_U_out"></div></div>
+                    <div class="grid-col"><div class="symbol">V'</div><div class="terminal term-black" id="thr1_V_out"></div></div>
+                    <div class="grid-col"><div class="symbol">W'</div><div class="terminal term-black" id="thr1_W_out"></div></div>
+                </div>
+            </div>
+            <div class="grid-col">
+                <div class="grid-row" style="gap:4px;">
+                    <div class="grid-col"><div class="terminal term-blue" id="thr1_95"></div><div class="symbol">COM(95)</div></div>
+                </div>
+                <div style="height: 10px;"></div>
+                <div class="grid-row" style="gap:4px;">
+                    <div class="grid-col"><div class="symbol">NC(96)</div><div class="terminal term-blue" id="thr1_96"></div></div>
+                    <div class="grid-col"><div class="symbol">NO(98)</div><div class="terminal term-yellow" id="thr1_98"></div></div>
+                </div>
+            </div>
+        </div>
+      `);
+
+      createModule('motor_mod', 1070, 360, 170, 180, 'Motor (IM) <span class="kr-sub">3상 유도전동기</span>', `
+        <div class="grid-row" style="gap:4px; margin-top:5px;">
+            <div class="grid-col"><div class="terminal term-black" id="mot_U"></div><div class="symbol">U</div></div>
+            <div class="grid-col"><div class="terminal term-black" id="mot_V"></div><div class="symbol">V</div></div>
+            <div class="grid-col"><div class="terminal term-black" id="mot_W"></div><div class="symbol">W</div></div>
+        </div>
+        <div class="motor-casing">
+            <svg class="motor-blade" id="motor_blade" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="10" fill="#334155" />
+                <path d="M 50 50 Q 80 20 90 50 Z" fill="#64748b" />
+                <path d="M 50 50 Q 20 80 50 90 Z" fill="#64748b" />
+                <path d="M 50 50 Q 20 20 10 50 Z" fill="#64748b" />
+                <path d="M 50 50 Q 80 80 50 10 Z" fill="#64748b" />
+            </svg>
+        </div>
+        <div class="grid-row" style="gap:4px; margin-top:5px;">
+            <div class="grid-col"><div class="symbol">X</div><div class="terminal term-black" id="mot_X"></div></div>
+            <div class="grid-col"><div class="symbol">Y</div><div class="terminal term-black" id="mot_Y"></div></div>
+            <div class="grid-col"><div class="symbol">Z</div><div class="terminal term-black" id="mot_Z"></div></div>
+        </div>
+      `);
+
+      document.querySelectorAll('.terminal').forEach(term => {
+        term.addEventListener('click', (e) => handleTerminalClick(e, term));
+      });
+    }
+
+    // --- ZOOM LOGIC ---
+    scrollContainer.addEventListener('wheel', (e) => {
+        if (e.ctrlKey) {
+            e.preventDefault();
+            const zoomAmount = e.deltaY > 0 ? 0.9 : 1.1;
+            setZoom(currentZoom * zoomAmount);
+        }
+    }, { passive: false });
+
+    // Touch logic
+    scrollContainer.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 2) {
+        e.preventDefault();
+        initialDistance = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+        initialZoom = currentZoom;
+      }
+    }, { passive: false });
+
+    scrollContainer.addEventListener('touchmove', (e) => {
+      if (e.touches.length === 2 && initialDistance > 0) {
+        e.preventDefault();
+        const currentDistance = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+        const scaleChange = currentDistance / initialDistance;
+        setZoom(initialZoom * scaleChange);
+      }
+    }, { passive: false });
+
+    scrollContainer.addEventListener('touchend', (e) => { if (e.touches.length < 2) initialDistance = 0; });
+    
+    // --- INTERACTION & DRAWING ---
+
+    function setZoom(z) {
+      currentZoom = Math.min(Math.max(0.35, z), 2.5);
+      board.style.transform = `scale(${currentZoom})`;
+      board.style.marginBottom = `${680 * (currentZoom - 1)}px`;
+      board.style.marginRight = `${1350 * (currentZoom - 1)}px`;
+      const lbl = document.getElementById('zoom-pct-lbl');
+      if (lbl) lbl.textContent = Math.round(currentZoom * 100) + '%';
+      renderWires();
+    }
+
+    function stepZoom(delta) {
+      setZoom(Math.round((currentZoom + delta) * 20) / 20);
+    }
+
+    function fitBoardToScreen() {
+      const availW = Math.max(280, scrollContainer.clientWidth - 24);
+      const availH = Math.max(240, scrollContainer.clientHeight - 24);
+      const scale = Math.min(availW / 1360, availH / 690, 1);
+      setZoom(scale);
+      scrollContainer.scrollTop = 0;
+      scrollContainer.scrollLeft = 0;
+    }
+
+    function syncBreakerUI() {
+      const btn = document.getElementById('power-breaker-btn');
+      const lbl = document.getElementById('power-breaker-lbl');
+      if (!btn || !lbl) return;
+      btn.classList.toggle('on', state.powerOn);
+      btn.classList.toggle('off', !state.powerOn);
+      lbl.textContent = state.powerOn ? '⚡ Power: ON (통전 테스트)' : '⚡ Power: OFF (안전 배선)';
+    }
+
+    function togglePowerBreaker(forceState) {
+      if (selectedTerminal) {
+        selectedTerminal.classList.remove('selected');
+        selectedTerminal = null;
+        if (tempWire) tempWire.setAttribute('d', '');
+      }
+      state.powerOn = typeof forceState === 'boolean' ? forceState : !state.powerOn;
+      if (!state.powerOn) {
+        clearTimeout(window.timerTimeout);
+        state.t1_coil = false;
+        state.t1_delay_active = false;
+      }
+      syncBreakerUI();
+      evaluateCircuit();
+    }
+
+    function ensureSafeWiringPowerOff() {
+      if (state.powerOn) {
+        state.powerOn = false;
+        clearTimeout(window.timerTimeout);
+        state.t1_coil = false;
+        state.t1_delay_active = false;
+        syncBreakerUI();
+        evaluateCircuit();
+        return true;
+      }
+      return false;
+    }
+
+    function openDiagramModal() {
+      const activeSvg = document.querySelector('#diagram-container svg.active');
+      if (!activeSvg) return;
+      const modal = document.getElementById('diag-modal');
+      const body = document.getElementById('diag-modal-body');
+      const title = document.getElementById('diag-modal-title');
+      const selText = lessonSelect.options[lessonSelect.selectedIndex].text;
+      title.textContent = selText + ' — Schematic (시퀀스 회로도)';
+      body.innerHTML = '';
+      const clone = activeSvg.cloneNode(true);
+      clone.removeAttribute('id');
+      body.appendChild(clone);
+      modal.classList.add('open');
+    }
+
+    function closeDiagramModal() {
+      document.getElementById('diag-modal').classList.remove('open');
+    }
+
+    function toggleTHRTrip() {
+        state.thrTripped = !state.thrTripped;
+        const btn = document.getElementById('thr_trip_btn');
+        if(state.thrTripped) {
+            btn.classList.add('tripped'); btn.innerText = "TRIPPED! (Click to Reset)";
+        } else {
+            btn.classList.remove('tripped'); btn.innerText = "NORMAL (Click to Trip)";
+        }
+        evaluateCircuit();
+    }
+
+    function handleTerminalClick(e, term) {
+      document.querySelectorAll('.hint-flash').forEach(el => el.classList.remove('hint-flash'));
+      if (!selectedTerminal) {
+        selectedTerminal = term;
+        term.classList.add('selected');
+        updateStatus("Select a second terminal to connect the wire. (두 번째 단자를 선택하세요.)");
+      } else {
+        if (selectedTerminal !== term) { addWire(selectedTerminal.id, term.id); }
+        selectedTerminal.classList.remove('selected');
+        selectedTerminal = null;
+        if (tempWire) tempWire.setAttribute('d', '');
+      }
+    }
+
+    function handleMove(e) {
+      if (!selectedTerminal) return;
+      let clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      let clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      const rect = board.getBoundingClientRect();
+      mousePos = { x: (clientX - rect.left) / currentZoom, y: (clientY - rect.top) / currentZoom };
+      const termRect = selectedTerminal.getBoundingClientRect();
+      const startX = (termRect.left - rect.left) / currentZoom + (selectedTerminal.offsetWidth / 2);
+      const startY = (termRect.top - rect.top) / currentZoom + (selectedTerminal.offsetHeight / 2);
+      if (tempWire) tempWire.setAttribute('d', `M ${startX} ${startY} L ${startX} ${(startY + mousePos.y)/2} L ${mousePos.x} ${(startY + mousePos.y)/2} L ${mousePos.x} ${mousePos.y}`);
+    }
+
+    board.addEventListener('mousemove', handleMove);
+    board.addEventListener('touchmove', (e) => {
+        if (!selectedTerminal) return;
+        if (e.touches && e.touches.length > 1) return;
+        e.preventDefault(); 
+        handleMove(e);
+    }, { passive: false });
+
+    function addWire(idA, idB, silentSafety = false) {
+      const autoCut = !silentSafety && ensureSafeWiringPowerOff();
+      if (wires.some(w => (w.a === idA && w.b === idB) || (w.a === idB && w.b === idA))) {
+        updateStatus("Wire already exists between these terminals. (이미 연결되어 있습니다.)", true); return;
+      }
+      const color = wireColors[wires.length % wireColors.length];
+      wires.push({ a: idA, b: idB, id: `w_${Date.now()}_${Math.random().toString(36).slice(2,6)}`, color: color, highlighted: false });
+      renderWires(); evaluateCircuit();
+      if (autoCut) {
+        updateStatus("⚡ Safety Interlock: Switched Power OFF automatically before wiring (활선 작업 방지 — 전원 자동 차단 후 배선됨).");
+      }
+    }
+
+    function removeWire(id) { const autoCut = ensureSafeWiringPowerOff(); wires = wires.filter(w => w.id !== id); renderWires(); evaluateCircuit(); if (autoCut) updateStatus('⚡ Safety Interlock: Power switched OFF before removing wire (전원 차단 후 전선 제거됨).'); }
+    function clearWires() {
+      pendingLoadTimers.forEach(t => clearTimeout(t));
+      pendingLoadTimers = [];
+      clearTimeout(window.timerTimeout);
+      state.powerOn = false;
+      state.t1_coil = false;
+      state.t1_delay_active = false;
+      syncBreakerUI();
+      wires = [];
+      document.querySelectorAll('.hint-flash').forEach(el => el.classList.remove('hint-flash'));
+      renderWires(); evaluateCircuit();
+      updateStatus("🔧 Power OFF · Board cleared. Wire your circuit safely, then flip ⚡ Power ON to test! (배선 초기화 완료)");
+    }
+    function undoWire() { if (wires.length > 0) { wires.pop(); renderWires(); evaluateCircuit(); updateStatus("Last wire removed. (마지막 전선 삭제.)"); } }
+
+    function generatePCBPath(idA, x1, y1, idB, x2, y2, index = 0) {
+      const getDir = (id) => id.includes('_bot') || id.includes('_out') ? 'down' : 'up';
+      const dirA = getDir(idA);
+      const dirB = getDir(idB);
+
+      let baseYA, baseYB;
+      if (y1 < 170) baseYA = dirA === 'up' ? 10 : 165;
+      else if (y1 < 350) baseYA = dirA === 'up' ? 165 : 345;
+      else baseYA = dirA === 'up' ? 345 : 565;
+
+      if (y2 < 170) baseYB = dirB === 'up' ? 10 : 165;
+      else if (y2 < 350) baseYB = dirB === 'up' ? 165 : 345;
+      else baseYB = dirB === 'up' ? 345 : 565;
+
+      const getCorridor = (y, dir) => {
+          if (dir === 'up') return y < 170 ? 0 : (y < 350 ? 1 : 2);
+          return y < 170 ? 1 : (y < 350 ? 2 : 3);
+      };
+
+      const offsetY = ((index % 6) - 2.5) * 4; 
+      const cyA = baseYA + offsetY;
+      const cyB = baseYB + offsetY;
+
+      if (getCorridor(y1, dirA) === getCorridor(y2, dirB)) {
+          return `M ${x1} ${y1} L ${x1} ${cyA} L ${x2} ${cyA} L ${x2} ${y2}`;
+      }
+
+      // Safe Vertical Trunks in panel gaps
+      const safeXTrunks = [10, 115, 230, 320, 395, 475, 555, 635, 725, 845, 1085, 1330];
+      let bestX = safeXTrunks[0];
+      let minCost = Infinity;
+      const tX = (x1+x2)/2;
+      
+      for (let sx of safeXTrunks) {
+          let cost = Math.abs(tX - sx);
+          if (sx >= Math.min(x1, x2) && sx <= Math.max(x1, x2)) cost -= 1000;
+          if (cost < minCost) { minCost = cost; bestX = sx; }
+      }
+      
+      const trunkX = bestX + ((index % 6) - 2.5) * 4;
+      return `M ${x1} ${y1} L ${x1} ${cyA} L ${trunkX} ${cyA} L ${trunkX} ${cyB} L ${x2} ${cyB} L ${x2} ${y2}`;
+    }
+
+    function renderWires() {
+      wireLayer.innerHTML = '<path id="temp-wire" class="wire-temp" d="" />';
+      tempWire = document.getElementById('temp-wire');
+      const rect = board.getBoundingClientRect();
+      
+      wires.forEach((w, i) => {
+        const tA = document.getElementById(w.a); const tB = document.getElementById(w.b);
+        if(!tA || !tB) return;
+        const rA = tA.getBoundingClientRect(); const rB = tB.getBoundingClientRect();
+        
+        const x1 = (rA.left - rect.left) / currentZoom + (tA.offsetWidth / 2);
+        const y1 = (rA.top - rect.top) / currentZoom + (tA.offsetHeight / 2);
+        const x2 = (rB.left - rect.left) / currentZoom + (tB.offsetWidth / 2);
+        const y2 = (rB.top - rect.top) / currentZoom + (tB.offsetHeight / 2);
+
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('id', w.id);
+        path.setAttribute('class', 'wire-path' + (w.highlighted ? ' wire-highlighted' : ''));
+        path.setAttribute('d', generatePCBPath(w.a, x1, y1, w.b, x2, y2, i));
+        path.setAttribute('stroke', w.color);
+        
+        path.onclick = (e) => {
+            e.stopPropagation();
+            w.highlighted = !w.highlighted;
+            if (w.highlighted) path.classList.add('wire-highlighted');
+            else path.classList.remove('wire-highlighted');
+        };
+
+        wireLayer.appendChild(path);
+      });
+      const wireCount = document.getElementById('wire-count');
+      if (wireCount) wireCount.innerText = wires.length;
+
+      if (wires.length === 0) {
+        wireContainer.innerHTML = `<div style="font-size: 0.75rem; color: #64748b; padding: 0.25rem;">No connections (연결 없음).</div>`;
+      } else {
+        wireContainer.innerHTML = wires.map(w => `
+          <div class="wire-item">
+            <span style="border-left: 4px solid ${w.color}; padding-left: 6px;">
+              ${w.a.toUpperCase().replace(/_/g, ' ')} ↔ ${w.b.toUpperCase().replace(/_/g, ' ')}
+            </span>
+            <button onclick="removeWire('${w.id}')">Remove</button>
+          </div>
+        `).join('');
+      }
+    }
+
+    // --- LOGIC ENGINE ---
+    function pressPB(id, isPressed) {
+      state[id] = isPressed; const btn = document.getElementById(`btn_${id}`);
+      if(isPressed) btn.classList.add('pressed'); else btn.classList.remove('pressed');
+      if (isPressed && !state.powerOn) {
+        const bBtn = document.getElementById('power-breaker-btn');
+        if (bBtn) { bBtn.classList.remove('breaker-nudge'); void bBtn.offsetWidth; bBtn.classList.add('breaker-nudge'); }
+        statusPanel.className = 'status-bar warning';
+        statusPanel.innerHTML = "🤖 MAIA Tip: Main Power is OFF (주전원 차단 상태)! Click <b>⚡ Power: OFF</b> in the top bar to energize and test.";
+        return;
+      }
+      evaluateCircuit();
+    }
+
+    function evaluateCircuit() {
+      let changed = true; let iterations = 0; let graph = {};
+      
+      const addEdge = (u, v) => {
+        if(!u || !v) return;
+        if(!graph[u]) graph[u] = []; if(!graph[v]) graph[v] = [];
+        graph[u].push(v); graph[v].push(u);
+      };
+
+      const getConnected = (startNode) => {
+        let visited = new Set();
+        if(!graph[startNode]) return visited;
+        let queue = [startNode]; visited.add(startNode);
+        while(queue.length > 0) {
+          let node = queue.shift();
+          graph[node].forEach(neighbor => { if(!visited.has(neighbor)) { visited.add(neighbor); queue.push(neighbor); } });
+        }
+        return visited;
+      };
+
+      while(changed && iterations < 15) {
+        changed = false; iterations++; graph = {};
+        wires.forEach(w => addEdge(w.a, w.b));
+
+        // Push Buttons
+        [1, 2, 3].forEach(i => {
+          let pb = `pb${i}`;
+          if (state[pb]) addEdge(`${pb}_no_top`, `${pb}_no_bot`); 
+          else addEdge(`${pb}_nc_top`, `${pb}_nc_bot`);
+        });
+
+        // Relays X1, X2
+        [1, 2].forEach(i => {
+          let x = `x${i}`;
+          if (state[x]) { for(let j=1; j<=4; j++) addEdge(`${x}_no${j}_top`, `${x}_no${j}_bot`); } 
+          else { for(let j=1; j<=4; j++) addEdge(`${x}_nc${j}_top`, `${x}_nc${j}_bot`); }
+        });
+
+        // Timer T1 Logic
+        if (state.t1_coil) addEdge('t1_inst_no_top', 't1_inst_no_bot');
+        if (state.t1_delay_active) addEdge('t1_delay_no_top', 't1_delay_no_bot');
+        else addEdge('t1_delay_nc_top', 't1_delay_nc_bot');
+
+        // MCs logic
+        ['mc1', 'mc2', 'mc3'].forEach(mc => {
+            const mcMod = document.getElementById(`${mc}_mod`);
+            if(!mcMod) return;
+            if (state[mc]) {
+                addEdge(`${mc}_R_in`, `${mc}_U_out`); addEdge(`${mc}_S_in`, `${mc}_V_out`); addEdge(`${mc}_T_in`, `${mc}_W_out`);
+                addEdge(`${mc}_no_top`, `${mc}_no_bot`);
+            } else { addEdge(`${mc}_nc_top`, `${mc}_nc_bot`); }
+        });
+
+        addEdge('thr1_U_in', 'thr1_U_out'); addEdge('thr1_V_in', 'thr1_V_out'); addEdge('thr1_W_in', 'thr1_W_out');
+        if (state.thrTripped) { addEdge('thr1_95', 'thr1_98'); } else { addEdge('thr1_95', 'thr1_96'); }
+        addEdge('fuse_R_in', 'fuse_R_out'); addEdge('fuse_T_in', 'fuse_T_out');
+
+        let rNet = state.powerOn ? getConnected('pow_R') : new Set();
+        let tNet = state.powerOn ? getConnected('pow_T') : new Set();
+        let mRNet = state.powerOn ? getConnected('main_R') : new Set();
+        let mTNet = state.powerOn ? getConnected('main_T') : new Set();
+        let mSNet = state.powerOn ? getConnected('main_S') : new Set();
+
+        if(mRNet.has('pow_R') || rNet.has('main_R')) { const merged = new Set([...rNet, ...mRNet]); rNet = merged; mRNet = merged; }
+        if(mTNet.has('pow_T') || tNet.has('main_T')) { const merged = new Set([...tNet, ...mTNet]); tNet = merged; mTNet = merged; }
+
+        // Strict short circuit check
+        isShortCircuit = 
+            rNet.has('pow_T') || rNet.has('main_S') || rNet.has('main_T') ||
+            tNet.has('pow_R') || tNet.has('main_R') || tNet.has('main_S') ||
+            mRNet.has('pow_T') || mRNet.has('main_S') || mRNet.has('main_T') ||
+            mSNet.has('pow_R') || mSNet.has('pow_T') || mSNet.has('main_R') || mSNet.has('main_T') ||
+            mTNet.has('pow_R') || mTNet.has('main_R') || mTNet.has('main_S');
+            
+        if (isShortCircuit) { 
+            state.shortedNodes = new Set([...rNet, ...tNet, ...mRNet, ...mSNet, ...mTNet]);
+            rNet = new Set(); tNet = new Set(); mRNet = new Set(); mSNet = new Set(); mTNet = new Set(); 
+        } else { state.shortedNodes = new Set(); }
+
+        // Process Coils
+        [1, 2].forEach(i => {
+          let x = `x${i}`; let top = `${x}_coil_top`; let bot = `${x}_coil_bot`;
+          let isEnergized = (rNet.has(top) || rNet.has(bot) || mRNet.has(top) || mRNet.has(bot)) && (tNet.has(top) || tNet.has(bot) || mTNet.has(top) || mTNet.has(bot));
+          if (state[x] !== isEnergized) { state[x] = isEnergized; changed = true; }
+        });
+
+        // Timer Coil processing
+        let t1Top = 't1_coil_top'; let t1Bot = 't1_coil_bot';
+        let t1Energized = (rNet.has(t1Top) || rNet.has(t1Bot) || mRNet.has(t1Top) || mRNet.has(t1Bot)) && (tNet.has(t1Top) || tNet.has(t1Bot) || mTNet.has(t1Top) || mTNet.has(t1Bot));
+        if (state.t1_coil !== t1Energized) {
+            state.t1_coil = t1Energized; changed = true;
+            if (t1Energized) {
+                clearTimeout(window.timerTimeout);
+                window.timerTimeout = setTimeout(() => { state.t1_delay_active = true; evaluateCircuit(); }, 3000);
+            } else {
+                clearTimeout(window.timerTimeout); state.t1_delay_active = false;
+            }
+        }
+
+        ['mc1', 'mc2', 'mc3'].forEach(mc => {
+            const mcMod = document.getElementById(`${mc}_mod`);
+            if(!mcMod) return;
+            let top = `${mc}_coil_top`; let bot = `${mc}_coil_bot`;
+            let isEnergized = (rNet.has(top) || rNet.has(bot) || mRNet.has(top) || mRNet.has(bot)) && (tNet.has(top) || tNet.has(bot) || mTNet.has(top) || mTNet.has(bot));
+            if (state[mc] !== isEnergized) { state[mc] = isEnergized; changed = true; }
+        });
+
+        ['lamp_rl', 'lamp_gl', 'lamp_yl', 'lamp_wl'].forEach(l => {
+          let top = `${l}_top`; let bot = `${l}_bot`;
+          let stateKey = l.split('_')[1];
+          state[stateKey] = (rNet.has(top) || rNet.has(bot) || mRNet.has(top) || mRNet.has(bot)) && (tNet.has(top) || tNet.has(bot) || mTNet.has(top) || mTNet.has(bot));
+        });
+
+        // Motor Phase Rotation Logic
+        let u_power = mRNet.has('mot_U') || mSNet.has('mot_U') || mTNet.has('mot_U');
+        let v_power = mRNet.has('mot_V') || mSNet.has('mot_V') || mTNet.has('mot_V');
+        let w_power = mRNet.has('mot_W') || mSNet.has('mot_W') || mTNet.has('mot_W');
+        
+        let hasPrimary = u_power && v_power && w_power;
+        
+        if (hasPrimary) {
+            if (mRNet.has('mot_U') && mSNet.has('mot_V') && mTNet.has('mot_W')) state.motorDirection = 'cw';
+            else if (mTNet.has('mot_U') && mSNet.has('mot_V') && mRNet.has('mot_W')) state.motorDirection = 'ccw';
+            else state.motorDirection = 'cw'; // default to cw
+            state.motorOn = true;
+        } else {
+            state.motorDirection = 'none';
+            state.motorOn = false;
+        }
+      }
+
+      // UI Visual Updates
+      if (isShortCircuit) {
+        statusPanel.className = 'status-bar short'; statusPanel.innerHTML = "⚠️ SHORT CIRCUIT! Phase lines crossed — flip ⚡ Power OFF immediately! (단락 경고! 상간 합선 발생)";
+      } else if (!state.powerOn) {
+        statusPanel.className = 'status-bar safe-off';
+        statusPanel.innerHTML = wires.length === 0
+          ? "🔧 Safe Wiring Mode (전원 OFF): Click two terminals to connect wires, then flip ⚡ Power ON to test."
+          : `🔧 Safe Wiring Mode (전원 OFF · ${wires.length} wire${wires.length === 1 ? '' : 's'}): Continue wiring or flip <b>⚡ Power ON</b> to test!`;
+      } else {
+        if(state.thrTripped) { statusPanel.className = 'status-bar warning'; statusPanel.innerHTML = "⚠️ THR TRIPPED! Thermal Overload Relay actuated — click THR to reset. (열동계전기 과부하 트립!)"; } 
+        else { statusPanel.className = 'status-bar live-on'; statusPanel.innerHTML = "⚡ LIVE POWER ON (통전 중): Press PB1 / PB2 / PB3 or trip THR to test your sequence!"; }
+      }
+
+      [1, 2].forEach(i => { const ind = document.getElementById(`ind_x${i}`); if(ind) { if(state[`x${i}`]) ind.classList.add('on'); else ind.classList.remove('on'); } });
+      ['mc1', 'mc2', 'mc3'].forEach(mc => { const ind = document.getElementById(`ind_${mc}`); if(ind) { if(state[mc]) ind.classList.add('on'); else ind.classList.remove('on'); } });
+      ['rl', 'gl', 'yl', 'wl'].forEach(l => { const dome = document.getElementById(`dome_${l}`); if(dome) { if(state[l]) dome.classList.add('on'); else dome.classList.remove('on'); } });
+      
+      const tInd = document.getElementById('ind_t1');
+      if(tInd) {
+          tInd.className = "timer-indicator";
+          if (state.t1_delay_active) tInd.classList.add('delayed');
+          else if (state.t1_coil) tInd.classList.add('on');
+      }
+
+      const motorBlade = document.getElementById('motor_blade');
+      if(motorBlade) {
+          motorBlade.className.baseVal = "motor-blade" + (state.motorDirection === 'cw' ? " spinning-cw" : (state.motorDirection === 'ccw' ? " spinning-ccw" : ""));
+      }
+
+      const paths = document.querySelectorAll('.wire-path');
+      wires.forEach((w, index) => {
+          if (paths[index]) {
+              if (isShortCircuit && state.shortedNodes.has(w.a) && state.shortedNodes.has(w.b)) paths[index].classList.add('wire-shorted');
+              else paths[index].classList.remove('wire-shorted');
+          }
+      });
+    }
+
+    function showHint() {
+      let targetWires = lessons[document.getElementById('lesson-select').value];
+      if(!targetWires) targetWires = [];
+      if(targetWires.length === 0) return;
+      document.querySelectorAll('.hint-flash').forEach(el => el.classList.remove('hint-flash'));
+      for (let expected of targetWires) {
+        const exists = wires.some(w => (w.a === expected.a && w.b === expected.b) || (w.a === expected.b && w.b === expected.a));
+        if (!exists) {
+          document.getElementById(expected.a).classList.add('hint-flash');
+          document.getElementById(expected.b).classList.add('hint-flash');
+          updateStatus(`💡 Hint: Connect the flashing terminals. (힌트: 깜빡이는 단자를 연결하세요.)`);
+          return;
+        }
+      }
+      updateStatus("All connections match! (모든 연결 완료!)", false);
+    }
+
+    function loadLessonTarget() {
+      clearWires();
+      let targetWires = lessons[document.getElementById('lesson-select').value] || [];
+      if (targetWires.length === 0) return;
+      targetWires.forEach((w, i) => {
+        const tid = setTimeout(() => {
+          addWire(w.a, w.b, true);
+          if (i === targetWires.length - 1) {
+            updateStatus("✅ Target circuit wired! Flip ⚡ Power: OFF -> ON in the top bar to energize and test. (정답 배선 완료 — 전원을 켜고 테스트하세요!)");
+          }
+        }, i * 25);
+        pendingLoadTimers.push(tid);
+      });
+    }
+
+    function updateStatus(msg, isError = false) {
+      if(isShortCircuit) return; 
+      statusPanel.className = `status-bar ${isError ? 'error' : ''}`;
+      statusPanel.innerHTML = msg;
+    }
+
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const btn = document.getElementById('sidebar-toggle-btn');
+      sidebar.classList.toggle('collapsed');
+      
+      if (sidebar.classList.contains('collapsed')) { btn.innerText = 'Show Sidebar (사이드바 보이기)'; } 
+      else { btn.innerText = 'Hide Sidebar (사이드바 숨기기)'; }
+      setTimeout(renderWires, 300);
+    }
+
+    window.addEventListener('resize', renderWires);
+
+    document.getElementById('diag_latch_basic').classList.add('active');
+    buildHardware();
+    syncBreakerUI();
+    if (window.innerWidth < 1150) {
+      if (window.innerWidth < 768) {
+        document.getElementById('sidebar').classList.add('collapsed');
+        document.getElementById('sidebar-toggle-btn').innerText = 'Show Sidebar (도면 보기)';
+      }
+      setTimeout(fitBoardToScreen, 60);
+    } else {
+      renderWires();
+      evaluateCircuit();
+    }
+  </script>
+</body>
+</html>

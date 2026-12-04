@@ -1,5 +1,5 @@
 // Offline-First Service Worker for Y1 Masters Study Hub
-const CACHE_NAME = "y1-masters-20261202105938";
+const CACHE_NAME = "y1-masters-20261204010845";
 const CACHE_PREFIX = "y1-masters-";
 const PRECACHE_URLS = [
   "./",
@@ -28,6 +28,8 @@ const PRECACHE_URLS = [
   "./data/Mechatronics/Mechatronics_Glossary.json",
   "./engines/machine-shop-main.html",
   "./data/Machine_Shop/Manufacturing_Finals.json",
+  "./engines/sequence-control-main.html",
+  "./data/Sequence_Control/Sequence_Circuits_Meta.json",
   "./data/maia_inbox.json"
 ];
 

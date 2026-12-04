@@ -1,0 +1,20 @@
+{
+  "module": "MAIA Sequence Control Lab",
+  "version": "phase-1",
+  "circuitsCount": 13,
+  "circuits": [
+    { "id": "latch_basic", "name": "1. Basic Latch (자기유지 기본)" },
+    { "id": "latch_stop", "name": "2. Latch w/ Stop (정지 우선 자기유지)" },
+    { "id": "mc_latch", "name": "3. MC Latch (전자접촉기 자기유지)" },
+    { "id": "interlock", "name": "4. Interlock (인터록 회로)" },
+    { "id": "a_contact", "name": "5. a-contact (a접점 · 상시개방 NO)" },
+    { "id": "b_contact", "name": "6. b-contact (b접점 · 상시폐쇄 NC)" },
+    { "id": "c_contact", "name": "7. c-contact (c접점 · 전환접점)" },
+    { "id": "and_circuit", "name": "8. Series AND (직렬 AND 회로)" },
+    { "id": "or_circuit", "name": "9. Parallel OR (병렬 OR 회로)" },
+    { "id": "motor_circuit", "name": "10. Motor Control (전동기 기동·정지)" },
+    { "id": "motor_fwd_rev", "name": "11. Motor FWD/REV (정역 운전 회로)" },
+    { "id": "star_delta", "name": "12. Y-Δ Starting (Y-Δ 기동 회로)" },
+    { "id": "timer_circuit", "name": "13. Timer Circuit (타이머 순시·한시)" }
+  ]
+}
