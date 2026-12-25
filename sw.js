@@ -1,5 +1,5 @@
 // Offline-First Service Worker for Y1 Masters Study Hub
-const CACHE_NAME = "y1-masters-20261224220848";
+const CACHE_NAME = "y1-masters-20261225081653";
 const CACHE_PREFIX = "y1-masters-";
 const PRECACHE_URLS = [
   "./",
@@ -31,6 +31,13 @@ const PRECACHE_URLS = [
   "./engines/sequence-control-main.html",
   "./data/Sequence_Control/Sequence_Circuits_Meta.json",
   "./data/Sequence_Control/Sequence_Study_Decks.json",
+  "./engines/sequence-emu-3d/favicon.png",
+  "./engines/sequence-emu-3d/index.html",
+  "./engines/sequence-emu-3d/assets/Scene--96zBC8K.js",
+  "./engines/sequence-emu-3d/assets/index-CBYoGAET.css",
+  "./engines/sequence-emu-3d/assets/index-Cy_Gd_st.js",
+  "./engines/sequence-emu-3d/assets/yeungjin-university-CJQViZqC.png",
+  "./engines/sequence-emu-3d/assets/yju-global-engineering-BC_QlrVI.png",
   "./data/maia_inbox.json"
 ];
 
