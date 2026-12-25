@@ -31,6 +31,18 @@
   ],
   "shortcuts": [
     {
+      "name": "Sequence Control",
+      "short_name": "Sequence Ctr",
+      "url": "./index.html#sequence-control-main",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
       "name": "Organisational Thinking",
       "short_name": "Org. Thinkin",
       "url": "./index.html#org-thinking-main",
@@ -58,18 +70,6 @@
       "name": "AutoCAD Y1",
       "short_name": "AutoCAD Y1",
       "url": "./index.html#autocad-y1-main",
-      "icons": [
-        {
-          "src": "./icons/icon-192.png",
-          "sizes": "192x192",
-          "type": "image/png"
-        }
-      ]
-    },
-    {
-      "name": "TOPIK 2nd Sem",
-      "short_name": "TOPIK 2nd Se",
-      "url": "./index.html#topik-2nd-sem-main",
       "icons": [
         {
           "src": "./icons/icon-192.png",
