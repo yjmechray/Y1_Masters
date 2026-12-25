@@ -297,10 +297,59 @@
       border: 3px solid rgba(56, 189, 248, 0.25); border-top-color: #38bdf8;
       animation: spinCW 0.85s linear infinite;
     }
+    /* Collapsible Top Bar for Mobile & Focus Mode */
+    .title-area { flex: 1 1 auto; min-width: 0; }
+    .title-top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; }
+    .hdr-toggle-btn {
+      padding: 0.3rem 0.62rem; font-size: 0.74rem; font-weight: 800;
+      border-radius: 999px; border: 1px solid #cbd5e1; background: #f8fafc; color: #334155;
+      display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; flex-shrink: 0;
+      box-shadow: none;
+    }
+    .hdr-toggle-btn:hover { background: #e2e8f0; color: #0f172a; transform: none; }
+    .hdr-mini-bar {
+      display: none; width: 100%; align-items: center; justify-content: space-between; gap: 6px;
+    }
+    .hdr-mini-group { display: inline-flex; align-items: center; gap: 5px; flex-wrap: nowrap; }
+    .hdr-mini-btn {
+      padding: 0.28rem 0.62rem; font-size: 0.74rem; font-weight: 800; border-radius: 8px;
+      border: 1px solid #cbd5e1; background: #ffffff; color: #1e293b; box-shadow: none;
+      display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; text-decoration: none;
+    }
+    .hdr-mini-btn:hover { background: #f1f5f9; transform: none; }
+    .hdr-mini-btn.mini-3d { background: #e0f2fe; border-color: #7dd3fc; color: #0369a1; }
+    .hdr-mini-btn.mini-2d { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+    .hdr-mini-btn.mini-pwr-on { background: #dcfce7; border-color: #16a34a; color: #166534; }
+    .hdr-mini-btn.mini-pwr-off { background: #f8fafc; border-color: #94a3b8; color: #334155; }
+    .hdr-mini-btn.mini-chk { background: #ecfdf5; border-color: #6ee7b7; color: #047857; }
+    .hdr-mini-btn.mini-expand { background: #0f172a; border-color: #0f172a; color: #f8fafc; }
+    .hdr-mini-btn.mini-expand:hover { background: #1e293b; color: #ffffff; }
+
+    header.hdr-collapsed {
+      padding: 0.34rem 0.65rem;
+      gap: 0;
+      min-height: 40px;
+    }
+    header.hdr-collapsed .title-area,
+    header.hdr-collapsed .mode-tabs,
+    header.hdr-collapsed .controls,
+    header.hdr-collapsed .lab3d-controls {
+      display: none !important;
+    }
+    header.hdr-collapsed .hdr-mini-bar {
+      display: flex;
+    }
+    body.hdr-is-collapsed .status-bar {
+      padding: 0.22rem 0.6rem;
+      font-size: 0.74rem;
+    }
     @media (max-width: 640px) {
       .mode-tabs { width: 100%; }
       .mode-tab { flex: 1 1 calc(50% - 4px); text-align: center; padding: 0.36rem 0.45rem; font-size: 0.74rem; }
       .lab3d-controls { width: 100%; justify-content: flex-end; }
+      .title-area { width: 100%; }
+      .title-area h1 { font-size: 1rem; }
+      .title-area p { font-size: 0.74rem; }
     }
 
     .study-panel { flex: 1; overflow-y: auto; background: radial-gradient(circle at 15% 0%, rgba(5,150,105,0.07), transparent 40%), radial-gradient(circle at 85% 10%, rgba(79,70,229,0.08), transparent 42%), #f8fafc; padding: 18px 14px 36px; }
@@ -357,9 +406,24 @@
 </head>
 <body>
 
-  <header>
+  <header id="seq-header">
+    <div class="hdr-mini-bar" id="hdr-mini-bar">
+      <div class="hdr-mini-group">
+        <button type="button" class="hdr-mini-btn mini-3d" id="mini-switch-btn" onclick="toggleQuick2D3D()" title="Quick switch between 2D Board and 3D Panel">🧊 3D</button>
+        <button type="button" class="hdr-mini-btn mini-pwr-off" id="mini-power-btn" onclick="togglePowerBreaker()" title="Toggle Main Power Breaker">⚡ OFF</button>
+        <button type="button" class="hdr-mini-btn seq-hidden" id="mini-reload3d-btn" onclick="reload3DPanel()" title="Reload 3D Panel">↻</button>
+        <a class="hdr-mini-btn mini-3d seq-hidden" id="mini-full3d-link" href="./sequence-emu-3d/index.html" target="_blank" rel="noopener noreferrer" title="Open 3D Panel fullscreen">⛶</a>
+      </div>
+      <div class="hdr-mini-group">
+        <button type="button" class="hdr-mini-btn mini-chk" id="mini-check-btn" onclick="runCheckMyCircuit()" title="Check my circuit with MAIA">✓ Check</button>
+        <button type="button" class="hdr-mini-btn mini-expand" id="hdr-expand-btn" onclick="setHeaderCollapsed(false, { syncParent: true })" title="Expand top bar and controls">▼ Menu</button>
+      </div>
+    </div>
     <div class="title-area">
-      <h1>Sequence Control Lab <span class="maia-pill">🤖 MAIA · 시퀀스 제어</span> <span class="mastery-pill" id="mastery-pill">⭐ 0/13 Mastered</span></h1>
+      <div class="title-top-row">
+        <h1>Sequence Control Lab <span class="maia-pill">🤖 MAIA · 시퀀스 제어</span> <span class="mastery-pill" id="mastery-pill">⭐ 0/13 Mastered</span></h1>
+        <button type="button" class="hdr-toggle-btn" id="hdr-collapse-btn" onclick="setHeaderCollapsed(true, { syncParent: true })" title="Collapse top bar to focus on the panel">▲ Hide Bar</button>
+      </div>
       <p id="hdr-sub-caption">Wire safely with Power OFF (배선 모드), then flip Power ON (전원 투입) to test!</p>
     </div>
     <div class="mode-tabs" role="tablist" aria-label="Sequence Control learning modes">
@@ -1249,6 +1313,7 @@
       btn.classList.toggle('on', state.powerOn);
       btn.classList.toggle('off', !state.powerOn);
       lbl.textContent = state.powerOn ? '⚡ Power: ON (통전 테스트)' : '⚡ Power: OFF (안전 배선)';
+      if (typeof updateMiniBarUI === 'function') updateMiniBarUI();
     }
 
 
@@ -2246,6 +2311,8 @@
     function ensure3DPanelLoaded(forceReload = false) {
       const fullLink = document.getElementById('lab3d-full-link');
       if (fullLink) fullLink.href = resolve3DUrl(false);
+      const miniFullLink = document.getElementById('mini-full3d-link');
+      if (miniFullLink) miniFullLink.href = resolve3DUrl(false);
 
       const changedIdleLesson = seed3DLessonIfIdle(lessonSelect.value);
       const loader = document.getElementById('lab3d-loader');
@@ -2309,6 +2376,64 @@
     let sqAnswered = false;
     let sqCorrectOptIdx = 0;
 
+    let isHeaderCollapsed = false;
+
+    function updateMiniBarUI() {
+      const isLab = seqActiveMode === 'lab';
+      const isLab3d = seqActiveMode === 'lab3d';
+      const swBtn = document.getElementById('mini-switch-btn');
+      const pwrBtn = document.getElementById('mini-power-btn');
+      const chkBtn = document.getElementById('mini-check-btn');
+      const rel3dBtn = document.getElementById('mini-reload3d-btn');
+      const full3dLink = document.getElementById('mini-full3d-link');
+
+      if (swBtn) {
+        if (isLab3d) {
+          swBtn.textContent = '🔧 2D';
+          swBtn.className = 'hdr-mini-btn mini-2d';
+          swBtn.title = 'Switch back to 2D Wiring Board';
+        } else {
+          swBtn.textContent = '🧊 3D';
+          swBtn.className = 'hdr-mini-btn mini-3d';
+          swBtn.title = 'Switch to 3D Training Panel';
+        }
+      }
+      if (pwrBtn) {
+        pwrBtn.classList.toggle('seq-hidden', !isLab);
+        pwrBtn.textContent = state.powerOn ? '⚡ ON' : '⚡ OFF';
+        pwrBtn.classList.toggle('mini-pwr-on', state.powerOn);
+        pwrBtn.classList.toggle('mini-pwr-off', !state.powerOn);
+      }
+      if (chkBtn) chkBtn.classList.toggle('seq-hidden', !isLab);
+      if (rel3dBtn) rel3dBtn.classList.toggle('seq-hidden', !isLab3d);
+      if (full3dLink) full3dLink.classList.toggle('seq-hidden', !isLab3d);
+    }
+
+    function toggleQuick2D3D() {
+      switchSeqMode(seqActiveMode === 'lab3d' ? 'lab' : 'lab3d');
+    }
+
+    function setHeaderCollapsed(collapsed, opts) {
+      isHeaderCollapsed = Boolean(collapsed);
+      const hdr = document.getElementById('seq-header');
+      if (hdr) hdr.classList.toggle('hdr-collapsed', isHeaderCollapsed);
+      document.body.classList.toggle('hdr-is-collapsed', isHeaderCollapsed);
+      updateMiniBarUI();
+
+      if (opts && opts.syncParent && window.parent && window.parent !== window) {
+        try {
+          window.parent.postMessage({ type: 'MAIA_HUB_TOPBAR', collapsed: isHeaderCollapsed }, '*');
+        } catch (_) {}
+      }
+
+      if (seqActiveMode === 'lab') {
+        setTimeout(() => {
+          if (window.innerWidth < 1150) fitBoardToScreen();
+          else renderWires();
+        }, 60);
+      }
+    }
+
     function switchSeqMode(mode) {
       seqActiveMode = mode;
       syncMasteryWith3D();
@@ -2337,6 +2462,15 @@
         else if (mode === 'fc') cap.textContent = 'Master 8/14-pin relay & timer pinouts, MC/THR terminals, and sequence symbols (단자·기호 마스터)!';
         else cap.textContent = 'Diagnose real wiring faults & ace sequence logic exam questions (실기 고장진단 · 필기 대비)!';
       }
+
+      if (window.innerWidth <= 768) {
+        if (mode === 'lab3d') {
+          setHeaderCollapsed(true, { syncParent: true });
+        } else if (isStudy) {
+          setHeaderCollapsed(false, { syncParent: false });
+        }
+      }
+      updateMiniBarUI();
 
       if (mode === 'lab') {
         setTimeout(renderWires, 30);
