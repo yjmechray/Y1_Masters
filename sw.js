@@ -1,5 +1,5 @@
 // Offline-First Service Worker for Y1 Masters Study Hub
-const CACHE_NAME = "y1-masters-20261225081653";
+const CACHE_NAME = "y1-masters-20261225091418";
 const CACHE_PREFIX = "y1-masters-";
 const PRECACHE_URLS = [
   "./",
@@ -42,21 +42,37 @@ const PRECACHE_URLS = [
 ];
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_URLS)).then(() => self.skipWaiting())
-  );
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    await Promise.all(
+      PRECACHE_URLS.map(async (u) => {
+        const resp = await fetch(new Request(u, { cache: "no-cache" }));
+        if (!resp || !resp.ok) throw new Error("Precache failed: " + u);
+        await cache.put(u, resp);
+      })
+    );
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys
-          .filter((k) => k.startsWith(CACHE_PREFIX) && k !== CACHE_NAME)
-          .map((k) => caches.delete(k))
-      )
-    ).then(() => self.clients.claim())
-  );
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    const stale = keys.filter((k) => k.startsWith(CACHE_PREFIX) && k !== CACHE_NAME);
+    await Promise.all(stale.map((k) => caches.delete(k)));
+    await self.clients.claim();
+    if (stale.length > 0) {
+      const winClients = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+      for (const client of winClients) {
+        try {
+          client.postMessage({ type: "SW_UPGRADED", cacheName: CACHE_NAME });
+          if (typeof client.navigate === "function") {
+            await client.navigate(client.url);
+          }
+        } catch (_) {}
+      }
+    }
+  })());
 });
 
 self.addEventListener("fetch", (event) => {
@@ -69,8 +85,36 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Same-origin assets: cache-first with clean query-string fallback
   if (url.origin === self.location.origin) {
+    const isHtmlDoc =
+      req.mode === "navigate" ||
+      url.pathname.endsWith(".html") ||
+      url.pathname.endsWith("/");
+
+    // HTML shells & engines: Network-First (bypassing stale HTTP cache) with instant offline Cache fallback
+    if (isHtmlDoc) {
+      event.respondWith(
+        fetch(new Request(req, { cache: "no-cache" }))
+          .then((resp) => {
+            if (resp && resp.ok) {
+              const copy = resp.clone();
+              const cleanUrl = url.origin + url.pathname;
+              caches.open(CACHE_NAME).then((c) => c.put(cleanUrl, copy));
+            }
+            return resp;
+          })
+          .catch(() =>
+            caches.match(req, { ignoreSearch: true }).then((cached) => {
+              if (cached) return cached;
+              if (req.mode === "navigate") return caches.match("./index.html");
+              return new Response("Offline", { status: 503, statusText: "Offline" });
+            })
+          )
+      );
+      return;
+    }
+
+    // Static bundles, icons, and datasets: instant Cache-First with clean query-string fallback
     event.respondWith(
       caches.match(req, { ignoreSearch: true }).then((cached) => {
         if (cached) return cached;
@@ -80,12 +124,7 @@ self.addEventListener("fetch", (event) => {
             caches.open(CACHE_NAME).then((c) => c.put(req, copy));
           }
           return resp;
-        }).catch(() => {
-          if (req.mode === "navigate") {
-            return caches.match("./index.html");
-          }
-          return new Response("Offline", { status: 503, statusText: "Offline" });
-        });
+        }).catch(() => new Response("Offline", { status: 503, statusText: "Offline" }));
       })
     );
   }
