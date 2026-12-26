@@ -1,5 +1,5 @@
 // Offline-First Service Worker for Y1 Masters Study Hub
-const CACHE_NAME = "y1-masters-20261225132542";
+const CACHE_NAME = "y1-masters-20261226103957";
 const CACHE_PREFIX = "y1-masters-";
 const PRECACHE_URLS = [
   "./",
@@ -25,6 +25,8 @@ const PRECACHE_URLS = [
   "./data/AutoCAD/AutoCAD_Finals.json",
   "./engines/topik-2nd-sem-main.html",
   "./data/topikclass-data-set/vocabs_data.json",
+  "./engines/kiip-oral-main.html",
+  "./data/KIIP/KIIP_Oral_Flashcards.json",
   "./engines/mechatronics-main.html",
   "./data/Mechatronics/Mechatronics_Midterms.json",
   "./data/Mechatronics/Mechatronics_Finals.json",

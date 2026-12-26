@@ -1,0 +1,1267 @@
+<!-- Created by YJU_Mech_RAY for the Greater Glory and Honor to GOD!!! -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style id="offline-mobile-fix">
+  html, body { max-width: 100% !important; overflow-x: clip; -webkit-overflow-scrolling: touch; }
+  body { min-height: 100%; padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
+  #app-root { min-height: 0 !important; height: 100vh !important; height: 100dvh !important; }
+</style>
+<script>(function(){
+  const LOCAL_MAP = {"urls": {"https://raw.githubusercontent.com/yjmechray/Y1_Masters/refs/heads/main/data/KIIP/KIIP_Oral_Flashcards.json": "KIIP/KIIP_Oral_Flashcards.json", "https://raw.githubusercontent.com/yjmechray/Y1_Masters/main/data/KIIP/KIIP_Oral_Flashcards.json": "KIIP/KIIP_Oral_Flashcards.json"}, "files": {"kiip_oral_flashcards.json": "KIIP/KIIP_Oral_Flashcards.json"}};
+  const origFetch = window.fetch.bind(window);
+  window.fetch = function(input, init) {
+    try {
+      const raw = typeof input === 'string' ? input : (input && input.url ? input.url : String(input));
+      const clean = raw.split('?')[0].split('#')[0];
+      if (window.parent && window.parent !== window && typeof window.parent.__OFFLINE_HUB_RESOLVE_FETCH__ === 'function') {
+        const synced = window.parent.__OFFLINE_HUB_RESOLVE_FETCH__(clean);
+        if (synced !== null) {
+          return Promise.resolve(new Response(synced, { status: 200, statusText: 'OK', headers: { 'Content-Type': 'application/json; charset=utf-8' } }));
+        }
+      }
+      let key = LOCAL_MAP.urls[clean] || LOCAL_MAP.files[clean.split('/').pop().toLowerCase()];
+      if (key) return origFetch('../data/' + key);
+    } catch (e) {}
+    return origFetch(input, init);
+  };
+})();</script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>MAIA KIIP Study — Oral Exam Flashcards (사회통합프로그램 구술 연습)</title>
+  <meta name="description" content="Build confidence for your KIIP oral exam with 48 bilingual Korean-English Q&A flashcards, Korean voice playback, and vocabulary & grammar notes.">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      border-width: 0;
+      border-style: solid;
+      border-color: var(--border);
+    }
+    html {
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+    }
+    h1, h2, h3, h4, p { margin: 0; }
+    button, select {
+      font-family: inherit;
+      font-size: 100%;
+      color: inherit;
+      margin: 0;
+      padding: 0;
+      background-color: transparent;
+    }
+    button { cursor: pointer; }
+    button, a, select { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, select:focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
+    button:disabled, select:disabled { cursor: default; opacity: 0.45; }
+
+    :root {
+      --font-sans: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      --background: #f9fafc;
+      --foreground: #1e2438;
+      --card: #ffffff;
+      --card-foreground: #1e2438;
+      --primary: #3b4fd8;
+      --primary-foreground: #ffffff;
+      --muted: #f1f3f8;
+      --muted-foreground: #687086;
+      --secondary: #eceffd;
+      --secondary-foreground: #3b4fd8;
+      --accent: #eceffd;
+      --accent-foreground: #3b4fd8;
+      --border: #e4e7ef;
+      --input: #e4e7ef;
+      --ring: #3b4fd8;
+      --question-surface: #f4f6fe;
+      --answer: #2d7a64;
+      --answer-surface: #f1faf6;
+    }
+
+    @supports (color: oklch(1 0 0)) {
+      :root {
+        --background: oklch(0.985 0.003 260);
+        --foreground: oklch(0.27 0.037 264);
+        --card: oklch(1 0 0);
+        --card-foreground: oklch(0.27 0.037 264);
+        --primary: oklch(0.43 0.165 267);
+        --primary-foreground: oklch(1 0 0);
+        --muted: oklch(0.956 0.006 264);
+        --muted-foreground: oklch(0.55 0.022 264);
+        --secondary: oklch(0.945 0.022 270);
+        --secondary-foreground: var(--primary);
+        --accent: oklch(0.948 0.025 270);
+        --accent-foreground: var(--primary);
+        --border: oklch(0.925 0.009 264);
+        --input: var(--border);
+        --ring: var(--primary);
+        --question-surface: oklch(0.97 0.016 269);
+        --answer: oklch(0.49 0.074 170);
+        --answer-surface: oklch(0.973 0.011 167);
+      }
+    }
+
+    .dark {
+      color-scheme: dark;
+      --background: #121624;
+      --foreground: #eceff7;
+      --card: #1a2033;
+      --card-foreground: #eceff7;
+      --primary: #8ea2ff;
+      --primary-foreground: #141b33;
+      --muted: #252c42;
+      --muted-foreground: #9ba3ba;
+      --secondary: #263056;
+      --secondary-foreground: #8ea2ff;
+      --accent: #263056;
+      --accent-foreground: #8ea2ff;
+      --border: #2e364f;
+      --input: #2e364f;
+      --ring: #8ea2ff;
+      --question-surface: #1e2644;
+      --answer: #7ad3b8;
+      --answer-surface: #192b28;
+    }
+
+    @supports (color: oklch(1 0 0)) {
+      .dark {
+        --background: oklch(0.19 0.024 266);
+        --foreground: oklch(0.94 0.011 264);
+        --card: oklch(0.235 0.025 266);
+        --card-foreground: var(--foreground);
+        --primary: oklch(0.73 0.13 269);
+        --primary-foreground: oklch(0.2 0.045 266);
+        --muted: oklch(0.29 0.03 266);
+        --muted-foreground: oklch(0.72 0.022 264);
+        --secondary: oklch(0.31 0.059 269);
+        --secondary-foreground: var(--primary);
+        --accent: var(--secondary);
+        --accent-foreground: var(--primary);
+        --border: oklch(0.34 0.026 264);
+        --input: var(--border);
+        --question-surface: oklch(0.26 0.042 269);
+        --answer: oklch(0.76 0.08 168);
+        --answer-surface: oklch(0.255 0.024 168);
+      }
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--background);
+      color: var(--foreground);
+      -webkit-font-smoothing: antialiased;
+    }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+    .rotate-180 { transform: rotate(180deg); }
+    .chev-icon { transition: transform 0.2s ease; }
+
+    .study-app { min-height: 100vh; color: var(--foreground); background: var(--background); }
+    .study-sidebar {
+      position: fixed; inset: 0 auto 0 0; z-index: 50; width: 268px;
+      display: flex; flex-direction: column; background: var(--card);
+      border-right: 1px solid var(--border); padding: 22px 16px 18px;
+      overflow-y: auto; transform: translateX(-100%); visibility: hidden;
+      transition: transform 0.22s ease, visibility 0.22s;
+      box-shadow: 12px 0 40px rgba(15, 23, 42, 0.14);
+    }
+    .study-sidebar.is-open { transform: translateX(0); visibility: visible; }
+    .sidebar-scrim {
+      display: none; position: fixed; inset: 0; z-index: 45;
+      background: rgba(15, 23, 42, 0.34); backdrop-filter: blur(3px);
+    }
+    .sidebar-scrim.is-open { display: block; }
+    .sidebar-close { margin-left: auto; flex-shrink: 0; border: 0; }
+    .main-shell { margin-left: 0; min-width: 0; }
+
+    .brand { display: flex; align-items: center; gap: 10px; padding: 0 2px; }
+    .brand > div { min-width: 0; }
+    .brand-mark {
+      display: grid; place-items: center; width: 39px; height: 42px;
+      border-radius: 12px; color: var(--primary-foreground); background: var(--primary);
+      font-size: 21px; font-weight: 700; box-shadow: 0 4px 10px rgba(59, 79, 216, 0.2);
+      flex-shrink: 0;
+    }
+    .brand strong { font-size: 16px; letter-spacing: -0.6px; display: block; }
+    .brand strong span { color: var(--primary); font-weight: 600; margin-left: 4px; }
+    .brand p { font-size: 10px; color: var(--muted-foreground); margin-top: 2px; }
+
+    .sidebar-course {
+      display: flex; align-items: center; gap: 10px; margin: 22px 4px 20px;
+      padding: 12px 11px; background: var(--background); border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .course-icon { color: var(--primary); display: grid; place-items: center; flex-shrink: 0; }
+    .sidebar-course strong { font-size: 11.5px; font-weight: 700; display: block; }
+    .sidebar-course p { font-size: 10px; color: var(--muted-foreground); margin-top: 2px; }
+
+    .sidebar-label, .topic-heading {
+      font-size: 9.5px; font-weight: 700; letter-spacing: 1.2px; color: var(--muted-foreground);
+    }
+    .sidebar-label { padding-left: 11px; margin-bottom: 10px; }
+    .sidebar-all {
+      width: 100%; display: flex; align-items: center; gap: 10px;
+      padding: 11px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 600;
+    }
+    .selected { background: var(--secondary); color: var(--primary); font-weight: 700; }
+    .sidebar-count {
+      margin-left: auto; font-size: 10.5px; background: var(--card);
+      padding: 2px 7px; border-radius: 5px; border: 1px solid var(--border);
+    }
+    .topic-heading { display: flex; justify-content: space-between; padding: 20px 11px 10px; }
+    .topic-heading span:last-child { letter-spacing: 0; }
+    .topic-button {
+      width: 100%; display: grid; grid-template-columns: 22px minmax(0, 1fr) auto;
+      text-align: left; align-items: center; gap: 7px; border-radius: 8px;
+      padding: 10px 10px; margin: 2px 0; font-size: 12px; line-height: 1.4;
+      transition: background 0.15s;
+    }
+    .topic-button:not(.selected):hover, .sidebar-all:not(.selected):hover { background: var(--muted); }
+    .topic-number { color: var(--muted-foreground); font-size: 10px; font-weight: 700; }
+    .topic-total { color: var(--muted-foreground); font-size: 10.5px; text-align: right; font-weight: 600; }
+
+    .sidebar-bottom { margin-top: auto; padding-top: 22px; }
+    .encouragement {
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px 13px; background: var(--background);
+    }
+    .encouragement svg { color: var(--primary); margin-bottom: 8px; display: block; }
+    .encouragement strong { display: block; font-size: 11.5px; font-weight: 700; }
+    .encouragement p { color: var(--muted-foreground); font-size: 10.5px; line-height: 1.65; margin-top: 5px; }
+    .sidebar-footer {
+      display: flex; align-items: center; gap: 6px; justify-content: center;
+      color: var(--muted-foreground); font-size: 10px; margin-top: 16px;
+    }
+
+    .topbar {
+      height: 56px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 28px; background: var(--card); position: sticky; top: 0; z-index: 20;
+    }
+    .breadcrumbs { display: flex; align-items: center; gap: 11px; font-size: 12px; color: var(--muted-foreground); }
+    .breadcrumbs strong { color: var(--foreground); font-size: 15px; font-weight: 700; letter-spacing: -0.4px; }
+    .breadcrumbs strong span { color: var(--primary); font-weight: 600; }
+    .breadcrumb-divider { display: inline-flex; align-items: center; }
+    .topbar-actions { display: flex; align-items: center; gap: 14px; }
+    .exam-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      color: var(--muted-foreground); font-size: 11.5px; font-weight: 600;
+      padding: 5px 10px; border-radius: 999px; background: var(--muted);
+    }
+    .exam-pill > span { width: 6px; height: 6px; border-radius: 50%; background: var(--answer); }
+    .icon-button {
+      width: 36px; height: 36px; display: grid; place-items: center;
+      border: 1px solid var(--border); border-radius: 8px; color: var(--muted-foreground);
+      background: var(--card);
+    }
+    .icon-button:hover { background: var(--muted); color: var(--foreground); }
+    .topics-pill-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 11px; border: 1px solid var(--border); border-radius: 8px;
+      font-size: 12px; font-weight: 700; color: var(--foreground); background: var(--card);
+    }
+    .topics-pill-btn:hover { background: var(--muted); }
+
+    .study-main { max-width: 880px; margin: 0 auto; padding: 26px 28px 34px; }
+    .intro { margin-bottom: 18px; }
+    .eyebrow {
+      display: flex; align-items: center; gap: 7px; color: var(--primary);
+      font-size: 10px; letter-spacing: 1.4px; font-weight: 700; margin-bottom: 7px;
+    }
+    .eyebrow > span { width: 6px; height: 6px; background: var(--primary); border-radius: 50%; }
+    h1 { font-size: clamp(22px, 2.6vw, 28px); font-weight: 700; letter-spacing: -0.9px; line-height: 1.28; }
+    .intro > p { font-size: 13px; color: var(--muted-foreground); margin-top: 6px; }
+
+    .progress-panel {
+      padding: 14px 16px; background: var(--card);
+      border: 1px solid var(--border); border-radius: 14px;
+    }
+    .progress-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .progress-title { display: flex; gap: 10px; align-items: center; }
+    .progress-icon {
+      display: grid; place-items: center; width: 34px; height: 34px;
+      background: var(--secondary); border-radius: 9px; color: var(--primary); flex-shrink: 0;
+    }
+    .progress-title strong { font-size: 13px; font-weight: 700; display: block; }
+    .progress-title p { font-size: 11px; color: var(--muted-foreground); margin-top: 1px; }
+    .progress-numbers { text-align: right; }
+    .progress-numbers strong { font-size: 16px; font-weight: 700; }
+    .progress-numbers strong span { font-size: 14px; color: var(--muted-foreground); font-weight: 500; }
+    .progress-track { height: 6px; background: var(--muted); border-radius: 999px; overflow: hidden; margin-top: 11px; }
+    .progress-track > div { height: 100%; background: var(--primary); transition: width 0.25s ease; border-radius: inherit; }
+    .progress-caption {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 8px; font-size: 11px; color: var(--muted-foreground);
+    }
+    .progress-caption strong { font-weight: 700; color: var(--primary); }
+
+    .study-toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; margin: 18px 0 15px; flex-wrap: wrap;
+    }
+    .status-tabs { display: flex; padding: 4px; background: var(--muted); border-radius: 9px; gap: 3px; }
+    .status-tabs button {
+      border-radius: 6px; padding: 8px 13px; font-size: 11.5px;
+      color: var(--muted-foreground); font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .status-tabs .active {
+      background: var(--card); color: var(--primary); font-weight: 700;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+    .status-tabs button > span {
+      font-size: 10px; color: var(--muted-foreground);
+      background: var(--muted); padding: 1px 6px; border-radius: 999px;
+    }
+    .shuffle-button {
+      display: inline-flex; gap: 7px; align-items: center; font-size: 11.5px; font-weight: 600;
+      color: var(--muted-foreground); border: 1px solid var(--border);
+      background: var(--card); padding: 8px 13px; border-radius: 8px;
+    }
+    .shuffle-button:hover { background: var(--muted); color: var(--foreground); }
+    .shuffle-button.active { color: var(--primary); background: var(--secondary); border-color: var(--primary); font-weight: 700; }
+
+    .deck-heading {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; font-size: 12px; margin-bottom: 12px;
+    }
+    .topic-chip-btn {
+      display: inline-flex; align-items: center; gap: 7px; font-weight: 700;
+      padding: 5px 10px; border-radius: 999px; background: var(--card);
+      border: 1px solid var(--border); font-size: 12px; color: var(--foreground);
+      max-width: 100%;
+    }
+    .topic-chip-btn:hover { background: var(--secondary); color: var(--primary); }
+    .topic-chip-btn span.topic-name-txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .topic-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--primary); flex-shrink: 0; }
+    .jump-control { display: flex; align-items: center; gap: 7px; color: var(--muted-foreground); font-size: 11.5px; flex-shrink: 0; }
+    .question-select {
+      min-width: 72px; height: 32px; font-size: 12px; font-weight: 700;
+      border-radius: 7px; border: 1px solid var(--border);
+      color: var(--foreground); background: var(--card); padding: 4px 8px; cursor: pointer;
+    }
+
+    .flashcard {
+      position: relative; overflow: hidden; border: 1px solid var(--border);
+      border-radius: 20px; background: var(--card);
+      box-shadow: 0 8px 28px -10px rgba(15, 23, 42, 0.1);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .flashcard.question {
+      border-color: rgba(59, 79, 216, 0.22);
+      background: linear-gradient(135deg, var(--card), var(--question-surface));
+    }
+    .flashcard.answer {
+      border-color: rgba(45, 122, 100, 0.24);
+    }
+    .card-topline {
+      padding: 20px 24px 0; display: flex; align-items: center;
+      justify-content: space-between; position: relative; z-index: 1; gap: 10px;
+    }
+    .card-label { display: flex; align-items: center; gap: 9px; }
+    .card-symbol {
+      display: grid; place-items: center; width: 28px; height: 28px;
+      border-radius: 8px; font-size: 13px; font-weight: 800;
+      color: var(--primary); background: var(--secondary); flex-shrink: 0;
+    }
+    .answer .card-symbol { color: var(--answer); background: var(--answer-surface); }
+    .card-label strong { font-size: 10px; letter-spacing: 1.2px; color: var(--primary); font-weight: 800; }
+    .answer .card-label strong { color: var(--answer); }
+    .korean-label { font-size: 11px; color: var(--muted-foreground); padding-left: 9px; border-left: 1px solid var(--border); font-weight: 600; }
+
+    .listen-button {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: var(--muted-foreground); font-size: 11.5px; font-weight: 700;
+      padding: 6px 11px; border: 1px solid var(--border); border-radius: 7px;
+      background: var(--card); transition: all 0.15s ease;
+    }
+    .listen-button:hover, .listen-button.speaking { color: var(--primary); background: var(--secondary); border-color: var(--primary); }
+    .answer .listen-button:hover, .answer .listen-button.speaking { color: var(--answer); background: var(--answer-surface); border-color: var(--answer); }
+
+    .card-flip-area { display: block; text-align: left; width: 100%; padding: 0 24px; position: relative; z-index: 1; }
+    .card-text { min-height: 120px; display: flex; flex-direction: column; justify-content: center; padding: 20px 0 22px; gap: 16px; }
+    .card-text p { display: flex; align-items: baseline; gap: 12px; font-size: 20px; line-height: 1.75; font-weight: 600; letter-spacing: -0.4px; word-break: keep-all; }
+    .answer .card-text { min-height: 150px; padding: 20px 0 24px; gap: 15px; }
+    .answer .card-text p { font-size: 16.5px; line-height: 1.82; letter-spacing: -0.2px; font-weight: 500; }
+    .answer-number {
+      flex-shrink: 0; font-size: 11px; display: grid; place-items: center;
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--answer-surface); color: var(--answer); font-weight: 800;
+      border: 1px solid rgba(45, 122, 100, 0.22);
+    }
+    .card-bottomline {
+      border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 0; color: var(--muted-foreground); font-size: 10px; font-weight: 700; letter-spacing: 0.6px;
+    }
+    .card-bottomline > span:last-child {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: var(--primary); letter-spacing: 0; font-size: 11px; font-weight: 700;
+    }
+    .answer .card-bottomline > span:last-child { color: var(--answer); }
+    .card-watermark {
+      position: absolute; right: 24px; top: 44px; font-size: 68px; font-weight: 800;
+      letter-spacing: -4px; opacity: 0.045; color: var(--primary); pointer-events: none;
+    }
+
+    .translated { background: var(--question-surface); }
+    .translated.answer { background: var(--answer-surface); }
+    .translated .card-text { animation: card-reveal 0.22s ease-out; }
+    .translated .card-text p { font-size: 17.5px; letter-spacing: -0.1px; word-break: normal; }
+    .translated.answer .card-text p { font-size: 15px; line-height: 1.72; }
+
+    .cards-connector { display: flex; gap: 12px; align-items: center; justify-content: center; height: 28px; }
+    .cards-connector > span:not(.connector-label) { width: 26px; height: 1px; background: var(--border); }
+    .connector-label { font-size: 10.5px; color: var(--muted-foreground); font-weight: 600; }
+
+    .study-navigation { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 20px 0 14px; }
+    .previous-button, .next-button, .flip-both {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 8px; font-size: 12.5px; border-radius: 9px; padding: 11px 16px; font-weight: 700;
+    }
+    .previous-button { border: 1px solid var(--border); background: var(--card); }
+    .previous-button:hover { background: var(--muted); }
+    .next-button { background: var(--primary); color: var(--primary-foreground); box-shadow: 0 3px 8px rgba(59, 79, 216, 0.2); }
+    .next-button:hover { opacity: 0.92; }
+    .flip-both { color: var(--muted-foreground); font-size: 12px; border: 1px solid transparent; }
+    .flip-both:hover { color: var(--foreground); background: var(--muted); }
+
+    .master-button {
+      display: flex; width: 100%; justify-content: center; align-items: center; gap: 8px;
+      color: var(--answer); border: 1px solid rgba(45, 122, 100, 0.32);
+      padding: 13px; border-radius: 10px; background: var(--answer-surface);
+      font-size: 12.5px; font-weight: 700; transition: all 0.15s ease;
+    }
+    .master-button:hover, .master-button.is-mastered {
+      background: var(--answer); color: #ffffff; border-color: var(--answer);
+    }
+    .dark .master-button.is-mastered, .dark .master-button:hover {
+      color: #0e1f1c;
+    }
+
+    .notes-section { margin-top: 18px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .notes-toggle {
+      display: flex; align-items: center; justify-content: space-between;
+      width: 100%; padding: 15px 18px; color: var(--muted-foreground);
+    }
+    .notes-toggle:hover { background: var(--muted); }
+    .notes-title { display: flex; align-items: center; gap: 10px; font-size: 12.5px; }
+    .notes-title > strong { color: var(--foreground); font-weight: 700; }
+    .notes-title > span { font-size: 11.5px; color: var(--muted-foreground); padding-left: 4px; }
+    .notes-content {
+      border-top: 1px solid var(--border); padding: 18px 20px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 22px;
+    }
+    .notes-content.hidden { display: none; }
+    .notes-content h3 { font-size: 10.5px; letter-spacing: 1px; color: var(--primary); font-weight: 800; margin-bottom: 8px; }
+    .notes-content p { font-size: 13px; line-height: 1.8; color: var(--foreground); }
+
+    .study-tip {
+      display: flex; gap: 9px; align-items: center; justify-content: center;
+      color: var(--muted-foreground); font-size: 11.5px; margin-top: 22px; text-align: center;
+    }
+    .study-tip svg { color: var(--primary); flex-shrink: 0; }
+    .study-tip strong { font-weight: 700; color: var(--foreground); }
+
+    .study-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 22px; margin-top: 24px; border-top: 1px solid var(--border);
+      font-size: 11.5px; color: var(--muted-foreground);
+    }
+    .study-footer > span > span { margin-left: 7px; opacity: 0.8; }
+    .study-footer > div { display: flex; align-items: center; gap: 8px; font-size: 11px; }
+    kbd {
+      font: inherit; font-size: 10.5px; font-weight: 700;
+      border: 1px solid var(--border); border-radius: 4px;
+      padding: 2px 6px; margin: 0 3px; background: var(--card);
+    }
+    .maia-attribution {
+      margin: 14px 0 0; text-align: center; color: var(--muted-foreground);
+      font-size: 11.5px; line-height: 1.7;
+    }
+
+    .empty-state {
+      text-align: center; padding: 54px 20px;
+      border: 1px dashed var(--border); border-radius: 14px; background: var(--card);
+    }
+    .empty-state > svg { margin: 0 auto 14px; color: var(--primary); display: block; }
+    .empty-state h2 { font-size: 19px; font-weight: 700; }
+    .empty-state p { font-size: 13px; color: var(--muted-foreground); margin: 8px 0 20px; }
+
+    .audio-notice {
+      position: fixed; bottom: 20px; right: 20px; left: 20px; z-index: 60;
+      display: none; gap: 14px; align-items: center; justify-content: space-between;
+      max-width: 420px; margin-left: auto;
+      border: 1px solid var(--border); background: var(--card);
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.18);
+      padding: 13px 16px; border-radius: 10px; font-size: 12.5px;
+    }
+    .audio-notice.show { display: flex; }
+
+    @keyframes card-reveal {
+      from { opacity: 0.35; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 820px) {
+      .topbar { height: 52px; padding: 0 14px; }
+      .exam-pill, .breadcrumb-divider, .breadcrumb-page { display: none; }
+      .study-main { padding: 18px 16px 28px; }
+      .study-footer > div { display: none; }
+      .study-footer { justify-content: center; }
+    }
+
+    @media (max-width: 600px) {
+      .eyebrow, .intro > p, .progress-title p { display: none; }
+      .intro { margin-bottom: 12px; }
+      h1 { font-size: 21px; }
+      .study-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+      .status-tabs { justify-content: space-between; }
+      .status-tabs button { min-height: 38px; padding: 6px 9px; font-size: 11px; }
+      .shuffle-button { min-height: 40px; padding: 7px 10px; font-size: 11px; }
+      .deck-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+      .card-topline { padding: 16px 16px 0; }
+      .card-flip-area { padding: 0 16px; }
+      .korean-label { display: none; }
+      .card-text { min-height: 104px; padding: 18px 0; }
+      .card-text p { font-size: 18px; line-height: 1.75; overflow-wrap: anywhere; }
+      .answer .card-text { min-height: 136px; padding: 18px 0; gap: 13px; }
+      .answer .card-text p { font-size: 15.5px; }
+      .cards-connector { height: 22px; }
+      .connector-label { font-size: 10px; }
+      .study-navigation { gap: 6px; margin: 16px 0 12px; }
+      .previous-button, .next-button, .flip-both { min-height: 42px; padding: 9px 11px; font-size: 11.5px; gap: 5px; }
+      .notes-title > span { display: none; }
+      .notes-content { grid-template-columns: 1fr; gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="study-app" class="study-app">
+    <button id="sidebar-scrim" class="sidebar-scrim" type="button" aria-label="Dismiss topic menu"></button>
+
+    <aside id="study-topics" class="study-sidebar" aria-label="Topic sidebar">
+      <div class="brand">
+        <span class="brand-mark">한</span>
+        <div>
+          <strong>MAIA KIIP<span>study</span></strong>
+          <p>사회통합프로그램 · Oral Exam Prep</p>
+        </div>
+        <button id="sidebar-close-btn" class="sidebar-close icon-button" type="button" aria-label="Close topic menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="sidebar-course">
+        <span class="course-icon">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>
+        </span>
+        <div>
+          <strong>KIIP Oral Practice</strong>
+          <p>Korea Immigration &amp; Integration</p>
+        </div>
+      </div>
+
+      <p class="sidebar-label">YOUR STUDY SPACE</p>
+      <button id="topic-all-btn" class="sidebar-all selected" type="button">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>
+        <span>All flashcards</span>
+        <span id="sidebar-total-count" class="sidebar-count">48</span>
+      </button>
+
+      <div class="topic-heading">
+        <span>TOPICS (주제별)</span>
+        <span id="sidebar-topic-count">10</span>
+      </div>
+      <nav id="topic-nav" aria-label="Study topics"></nav>
+
+      <div class="sidebar-bottom">
+        <div class="encouragement">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/></svg>
+          <strong>Small steps, real progress.</strong>
+          <p>Every card brings you closer to a confident Korean conversation, Master!</p>
+        </div>
+        <span class="sidebar-footer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
+          <span>Offline-ready for Global U반 Masters</span>
+        </span>
+      </div>
+    </aside>
+
+    <div class="main-shell">
+      <header class="topbar">
+        <div class="breadcrumbs">
+          <button id="sidebar-toggle-btn" class="topics-pill-btn" type="button" aria-label="Open topic menu" aria-expanded="false" aria-controls="study-topics">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+            <span>Topics (10)</span>
+          </button>
+          <strong>MAIA KIIP <span>study</span></strong>
+          <span class="breadcrumb-divider">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </span>
+          <span class="breadcrumb-page">Oral Flashcards (구술 카드)</span>
+        </div>
+        <div class="topbar-actions">
+          <span class="exam-pill"><span></span> KIIP Oral Exam Prep · 사회통합프로그램</span>
+          <button id="theme-toggle-btn" class="icon-button" type="button" aria-label="Toggle dark mode" title="Switch light / dark theme">
+            <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <svg id="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="study-main">
+        <div class="intro">
+          <div class="eyebrow"><span></span> LEARN. PRACTICE. FEEL READY.</div>
+          <h1>Your daily dose of Korean confidence.</h1>
+          <p>Prepare for your KIIP oral interview (구술 시험), one bilingual conversation at a time.</p>
+        </div>
+
+        <section class="progress-panel" aria-label="Study progress">
+          <div class="progress-heading">
+            <div class="progress-title">
+              <span class="progress-icon">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg>
+              </span>
+              <div>
+                <strong>Your study progress (학습 진도)</strong>
+                <p>Saved automatically on this device — even offline.</p>
+              </div>
+            </div>
+            <div class="progress-numbers">
+              <strong><span id="prog-mastered-num" style="color:var(--foreground);font-weight:700;">0</span><span id="prog-total-num"> / 48</span></strong>
+            </div>
+          </div>
+          <div class="progress-track"><div id="prog-bar-fill" style="width:0%"></div></div>
+          <div class="progress-caption">
+            <span id="prog-left-txt">48 cards left to explore</span>
+            <strong id="prog-pct-txt">0% complete</strong>
+          </div>
+        </section>
+
+        <section class="study-toolbar" aria-label="Flashcard controls">
+          <div class="status-tabs" role="tablist">
+            <button type="button" class="active" data-status="all">All cards</button>
+            <button type="button" data-status="review">Needs review</button>
+            <button type="button" data-status="mastered">Mastered <span id="tab-mastered-cnt">0</span></button>
+          </div>
+          <button id="shuffle-btn" class="shuffle-button" type="button" aria-pressed="false">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/></svg>
+            <span id="shuffle-lbl">Shuffle</span>
+          </button>
+        </section>
+
+        <div class="deck-heading">
+          <button id="active-topic-btn" class="topic-chip-btn" type="button" title="Tap to choose a topic">
+            <span class="topic-dot"></span>
+            <span id="active-topic-txt" class="topic-name-txt">Adaptation &amp; Immigration</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="jump-control">
+            <span>Question</span>
+            <select id="question-select" class="question-select" aria-label="Jump to question"></select>
+            <span id="deck-len-txt">of 48</span>
+          </div>
+        </div>
+
+        <div id="deck-stage-wrap">
+          <div id="cards-stage" class="cards-stage">
+            <!-- QUESTION CARD -->
+            <article id="card-question" class="flashcard question">
+              <div class="card-topline">
+                <div class="card-label">
+                  <span class="card-symbol">Q</span>
+                  <strong>QUESTION</strong>
+                  <span class="korean-label">질문</span>
+                </div>
+                <button id="speak-q-btn" class="listen-button" type="button" aria-label="Listen to Korean question">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg>
+                  <span>Listen</span>
+                </button>
+              </div>
+              <button id="flip-q-btn" class="card-flip-area" type="button" aria-label="Flip question card">
+                <div id="q-text-box" class="card-text" lang="ko"></div>
+                <div class="card-bottomline">
+                  <span id="q-lang-lbl">한국어 · KOREAN</span>
+                  <span>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                    <span id="q-flip-hint">Tap to see English</span>
+                  </span>
+                </div>
+              </button>
+              <span id="q-watermark" class="card-watermark" aria-hidden="true">01</span>
+            </article>
+
+            <div class="cards-connector">
+              <span></span>
+              <span class="connector-label">a conversation starts here</span>
+              <span></span>
+            </div>
+
+            <!-- SAMPLE ANSWER CARD -->
+            <article id="card-answer" class="flashcard answer">
+              <div class="card-topline">
+                <div class="card-label">
+                  <span class="card-symbol">A</span>
+                  <strong>SAMPLE ANSWER</strong>
+                  <span class="korean-label">모범 답변</span>
+                </div>
+                <button id="speak-a-btn" class="listen-button" type="button" aria-label="Listen to Korean answer">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg>
+                  <span>Listen</span>
+                </button>
+              </div>
+              <button id="flip-a-btn" class="card-flip-area" type="button" aria-label="Flip sample answer card">
+                <div id="a-text-box" class="card-text" lang="ko"></div>
+                <div class="card-bottomline">
+                  <span id="a-lang-lbl">한국어 · KOREAN</span>
+                  <span>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                    <span id="a-flip-hint">Tap to see English</span>
+                  </span>
+                </div>
+              </button>
+              <span id="a-watermark" class="card-watermark" aria-hidden="true">01</span>
+            </article>
+          </div>
+
+          <div class="study-navigation">
+            <button id="prev-btn" class="previous-button" type="button">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+              <span>Previous</span>
+            </button>
+            <button id="flip-both-btn" class="flip-both" type="button">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+              <span>Flip both cards</span>
+            </button>
+            <button id="next-btn" class="next-button" type="button">
+              <span>Next card</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+
+          <button id="master-btn" class="master-button" type="button"></button>
+
+          <section id="notes-section" class="notes-section">
+            <button id="notes-toggle-btn" class="notes-toggle" type="button" aria-expanded="false">
+              <span class="notes-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
+                <strong>A closer look</strong>
+                <span>Vocabulary &amp; grammar (핵심 어휘 · 문법)</span>
+              </span>
+              <svg id="notes-chev" class="chev-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div id="notes-content" class="notes-content hidden">
+              <div>
+                <h3>KEY VOCABULARY (핵심 어휘)</h3>
+                <p id="notes-vocab"></p>
+              </div>
+              <div>
+                <h3>GRAMMAR PATTERNS (문법 표현)</h3>
+                <p id="notes-grammar"></p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <section id="empty-state" class="empty-state" style="display:none;">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg>
+          <h2 id="empty-title">Your first win is waiting.</h2>
+          <p id="empty-sub">Mark a card as mastered and you will find it here.</p>
+          <button id="empty-reset-btn" class="next-button" type="button">Show all cards</button>
+        </section>
+
+        <div class="study-tip">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+          <p><strong>MAIA Oral Tip:</strong> Try speaking your Korean answer out loud twice before flipping to English!</p>
+        </div>
+
+        <footer class="study-footer">
+          <span>천천히, 꾸준히. <span>Slowly, steadily.</span></span>
+          <div>
+            <span><kbd>&larr;</kbd><kbd>&rarr;</kbd> navigate &middot; <kbd>Q</kbd> question &middot; <kbd>A</kbd> answer &middot; <kbd>Space</kbd> flip both</span>
+          </div>
+        </footer>
+        <p class="maia-attribution">YJU &middot; Global Engineering Masters Powered By MAIA</p>
+      </main>
+    </div>
+
+    <div id="audio-notice" role="status" class="audio-notice">
+      <span id="audio-notice-txt"></span>
+      <button id="audio-notice-close" class="icon-button" type="button" aria-label="Dismiss audio message" style="width:28px;height:28px;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <script id="kiip-default-data" type="application/json">{"title": "MAIA KIIP Study — Midterm Oral Practice (사회통합프로그램 구술 연습)", "subtitle": "Build confidence for your KIIP oral exam with 48 bilingual Q&A flashcards, Korean voice playback, and vocabulary/grammar notes.", "version": "1.0.0", "source": "yjmechray/KIIP-study-aid", "topics": ["Adaptation & Immigration", "Family & Birthrate", "Tech, AI & Heating", "Culture & Heritage", "Global & Health", "Smartphones & Safety", "Language & Proverbs", "Education & Elections", "Environment & Law", "Challenges & Citizenship"], "flashcards": [{"id": 1, "topic": "Adaptation & Immigration", "qKo": "한국 생활 적응 초기에는 어땠어요? 지금은 어때요?", "qEn": "How was it in the early stages of adapting to life in Korea? How is it now?", "aKo": ["한국에 처음 왔을 때는 한국 문화에 적응하느라 힘들었는데 지금은 한국문화가 익숙해졌어요.", "한국에 처음 왔을 때는 한국어를 잘 몰라서 힘들었는데 지금은 의사소통에 문제가 없어요."], "aEn": ["When I first came to Korea, I had a hard time trying to adapt to Korean culture, but now I've gotten used to Korean culture.", "When I first came to Korea, it was hard because I didn't know Korean well, but now I have no problem communicating."], "vocab": "적응 (adaptation), 초기 (early stage), 익숙해지다 (become used to), 의사소통 (communication)", "grammar": "-느라 (because of doing), -(으)ㄴ/는데 (contrast), -아/어지다 (become)"}, {"id": 2, "topic": "Adaptation & Immigration", "qKo": "한국 생활에 어떻게 적응했어요?", "qEn": "How did you adapt to life in Korea?", "aKo": ["사회통합 수업을 들으면서 한국어와 한국문화에 대해 배우면서 한국생활에 적응하게 되었어요."], "aEn": ["While taking KIIP classes and learning about the Korean language and culture, I came to adapt to life in Korea."], "vocab": "사회통합 수업 (KIIP class), 한국문화 (Korean culture), 적응하다 (adapt)", "grammar": "-(으)면서 (while doing), -에 대해 (about), -게 되다 (come to / end up)"}, {"id": 3, "topic": "Adaptation & Immigration", "qKo": "한국 내 이민자를 위한 프로그램으로 무엇이 있어요?", "qEn": "What programs are there for immigrants in Korea?", "aKo": ["사회통합프로그램, 조기적응프로그램, 다문화가족 방문교육 서비스입니다."], "aEn": ["They are the Korea Immigration & Integration Program (KIIP), the Early Adaptation Program, and the Multicultural Family Visiting Education Service."], "vocab": "한국 내 (within Korea), 이민자 (immigrant), 조기적응 (early adaptation), 방문교육 (visiting education)", "grammar": "N + -을/를 위한 (for [N]), N + -(으)로 (as / in the category of)"}, {"id": 4, "topic": "Family & Birthrate", "qKo": "여러분의 가족은 어떻게 이루어져 있나요? 그 가족의 특징은 무엇인가요?", "qEn": "How is your family structured? What are the characteristics of that family type?", "aKo": ["핵가족: 우리 가족은 핵가족입니다. 부부가 같이 집안 일을 하고 중요한 일을 결정할 때도 부부가 함께 결정합니다.", "대가족: 우리 가족은 대가족입니다. 여러 세대가 함께 살아서 가족 간의 유대가 깊습니다. 중요한 일은 어른들이 결정합니다."], "aEn": ["Nuclear family: My family is a nuclear family. The husband and wife do household chores together, and when making important decisions, the couple decides together.", "Extended family: My family is an extended family. Because multiple generations live together, family bonds are deep. Elders decide important matters."], "vocab": "핵가족 (nuclear family), 대가족 (extended family), 부부 (couple), 세대 (generation), 유대가 깊다 (deep bond)", "grammar": "이루어져 있다 (be composed of), -(으)ㄹ 때도 (even when), -아/어서 (because)"}, {"id": 5, "topic": "Family & Birthrate", "qKo": "대가족과 핵가족의 특징을 말해 보세요.", "qEn": "Please explain the characteristics of extended families and nuclear families.", "aKo": ["대가족은 부모님을 모시고 삽니다. (여러 세대가 함께 살다 / 가족 간의 유대가 깊다 / 중요한 일은 어른들이 결정하다)", "핵가족은 분가해서 삽니다. (가사를 분담하다 / 각자의 생활을 존중받다 / 중요한 일은 가족이 함께 결정하다)"], "aEn": ["Extended families live with and care for their parents. (Multiple generations live together / Deep family bonds / Elders make important decisions)", "Nuclear families live separately from their parents. (Share housework / Each person's private life is respected / Family decides important matters together)"], "vocab": "모시고 살다 (live with elders), 분가하다 (live separately), 가사를 분담하다 (share housework), 존중받다 (be respected)", "grammar": "-아/어 보세요 (try doing / please tell), -아/어서 (sequence)"}, {"id": 6, "topic": "Family & Birthrate", "qKo": "한국 정부가 아이를 많이 낳도록 하는 정책은 뭐예요?", "qEn": "What is the Korean government's policy to encourage having more children?", "aKo": ["출산 장려 정책입니다."], "aEn": ["It is the childbirth encouragement (pro-natalist) policy."], "vocab": "정부 (government), 아이를 낳다 (give birth), 출산 (childbirth), 장려 (encouragement), 정책 (policy)", "grammar": "V + -도록 하다 (make / cause / encourage to [V])"}, {"id": 7, "topic": "Family & Birthrate", "qKo": "저출산 현상이 지속되면 어떤 문제가 발생합니까?", "qEn": "What problems occur if the low birthrate phenomenon continues?", "aKo": ["경제 활동 인구가 감소하고 노인 부양 부담이 커집니다."], "aEn": ["The economically active population decreases, and the burden of supporting the elderly increases."], "vocab": "저출산 현상 (low birthrate phenomenon), 지속되다 (continue), 경제 활동 인구 (economically active population), 감소하다 (decrease), 노인 부양 부담 (elderly support burden)", "grammar": "-(으)면 (if), -고 (and), -아/어지다 (grow/become)"}, {"id": 8, "topic": "Family & Birthrate", "qKo": "한국의 출산 장려 정책으로는 어떤 것들이 있습니까?", "qEn": "What are some examples of Korea's childbirth encouragement policies?", "aKo": ["출산 휴가, 출산 축하금, 다자녀 혜택, 육아 휴직, 양육 수당입니다.", "짧은 답: 출산 휴가, 출산 축하금입니다."], "aEn": ["They are maternity leave, childbirth congratulatory grants, multi-child benefits, parental leave, and childcare allowance.", "Short answer: Maternity leave and childbirth congratulatory grants."], "vocab": "출산 휴가 (maternity leave), 축하금 (congratulatory grant), 다자녀 혜택 (multi-child benefits), 육아 휴직 (parental leave), 양육 수당 (childcare allowance)", "grammar": "N + -(으)로는 (as for [N])"}, {"id": 9, "topic": "Tech, AI & Heating", "qKo": "최신 기능을 가진 가전 제품에는 어떤 것들이 있어요? 그것의 장점은 뭐예요?", "qEn": "What home appliances have the latest features? What are their advantages?", "aKo": ["로봇 청소기입니다. 청소기를 직접 돌리지 않아도 로봇 청소기가 알아서 구석구석 청소를 합니다.", "사물 인터넷입니다. 집 안에 있는 모든 전자 제품을 스마트폰으로 작동할 수 있습니다. 예를 들어 밖에서도 냉장고 안에 무엇이 있는지 확인하고 필요한 물건을 사 올 수 있습니다."], "aEn": ["A robot vacuum cleaner. Even without running the vacuum yourself, the robot vacuum automatically cleans every corner on its own.", "Internet of Things (IoT). You can operate all home electronics with a smartphone. For example, even from outside, you can check what is inside the refrigerator and buy needed items."], "vocab": "최신 기능 (latest features), 가전 제품 (home appliances), 알아서 (on its own), 구석구석 (every corner), 사물 인터넷 (IoT), 작동하다 (operate)", "grammar": "-지 않아도 (even without), -(으)ㄴ/는지 (what/whether), -(으)ㄹ 수 있다 (can)"}, {"id": 10, "topic": "Tech, AI & Heating", "qKo": "인공 지능(AI)으로 무엇을 할 수 있어요? 어떻게 활용돼요?", "qEn": "What can you do with Artificial Intelligence (AI)? How is it utilized?", "aKo": ["자율 주행을 할 수 있습니다. 운전 중에도 휴식을 취할 수 있습니다.", "의료 로봇이 환자를 돌볼 수 있습니다."], "aEn": ["Autonomous driving is possible. You can take a rest even while driving.", "Medical robots can take care of patients."], "vocab": "인공 지능 (AI), 활용되다 (be utilized), 자율 주행 (autonomous driving), 휴식을 취하다 (take a rest), 의료 로봇 (medical robot), 환자를 돌보다 (care for patients)", "grammar": "N + 중에도 (even during [N]), -(으)ㄹ 수 있다 (can)"}, {"id": 11, "topic": "Tech, AI & Heating", "qKo": "온돌은 무엇이에요?", "qEn": "What is Ondol?", "aKo": ["온돌은 한국의 전통적인 난방 방식입니다. 아궁이, 구들, 굴뚝으로 이루어져 있습니다."], "aEn": ["Ondol is Korea's traditional heating system. It consists of a firebox (agungi), underfloor heating stones (gudeul), and a chimney (gulttuk)."], "vocab": "온돌 (Ondol), 전통적인 난방 방식 (traditional heating method), 아궁이 (firebox), 구들 (heating stones), 굴뚝 (chimney)", "grammar": "N + -(으)로 이루어져 있다 (be made up of / consist of)"}, {"id": 12, "topic": "Tech, AI & Heating", "qKo": "온돌과 현대 한국인의 난방 방식의 공통점과 차이점은 무엇입니까?", "qEn": "What are the similarities and differences between Ondol and modern Korean heating methods?", "aKo": ["공통점은 방바닥을 데웁니다.", "차이점은 온돌은 아궁이에 불을 때고 보일러는 뜨거운 물이 방바닥을 데웁니다."], "aEn": ["The similarity is that both heat up the room floor.", "The difference is that Ondol lights a fire in the firebox, whereas a boiler uses hot water to heat the floor."], "vocab": "공통점 (similarity), 차이점 (difference), 방바닥을 데우다 (heat the room floor), 불을 때다 (light a fire), 보일러 (boiler)", "grammar": "A은/는 ...고 B은/는 ... (contrasting two subjects with -고)"}, {"id": 13, "topic": "Culture & Heritage", "qKo": "한국의 장례식장 예절에 대해 이야기해 보세요.", "qEn": "Please talk about funeral hall etiquette in Korea.", "aKo": ["검은 색 옷을 입고 유족에게 위로하는 의미로 조의금을 준비합니다.", "빈소에 들어가면 분향을 하거나 헌화를 하고, 고인의 사진 앞에서 절을 하거나 기도를 한 뒤 유족들에게 인사를 합니다."], "aEn": ["You wear black clothes and prepare condolence money as a gesture of comforting the bereaved family.", "Upon entering the altar room, you burn incense or lay a flower, bow or pray in front of the deceased's portrait, and then offer condolences to the family."], "vocab": "장례식장 (funeral hall), 예절 (etiquette), 조의금 (condolence money), 유족 (bereaved family), 빈소 (altar room), 분향/헌화 (incense/flower), 고인 (the deceased)", "grammar": "N + -(으)로 (with the meaning of), V + -거나 (or)"}, {"id": 14, "topic": "Culture & Heritage", "qKo": "한국에서는 성년의 날은 언제이며 무엇을 하나요?", "qEn": "When is Coming-of-Age Day in Korea, and what do people do?", "aKo": ["성년의 날은 매년 5월 셋째 월요일입니다.", "요즘에는 친구들끼리 선물을 주고받으며 축하합니다."], "aEn": ["Coming-of-Age Day is the third Monday of May every year.", "These days, friends celebrate by exchanging gifts with each other."], "vocab": "성년의 날 (Coming-of-Age Day), 매년 (every year), 셋째 월요일 (third Monday), 주고받다 (exchange)", "grammar": "N + -(이)며 (formal 'and'), N + 끼리 (among themselves), V + -(으)며 (while doing)"}, {"id": 15, "topic": "Culture & Heritage", "qKo": "한국인에게 특별한 생일날은 언제인가요?", "qEn": "When are the special birthdays for Koreans?", "aKo": ["돌잔치, 환갑잔치입니다."], "aEn": ["The first birthday celebration (Doljanchi) and the 60th birthday celebration (Hwangapjanchi)."], "vocab": "특별한 생일날 (special birthday), 돌잔치 (1st birthday party), 환갑잔치 (60th birthday party)", "grammar": "N + -에게 (to/for [person]), N + -인가요? (polite question)"}, {"id": 16, "topic": "Culture & Heritage", "qKo": "한국의 문화 유산을 볼 수 있는 여행 장소는 어디가 있을까요?", "qEn": "What travel destinations can you visit to see Korea's cultural heritage?", "aKo": ["서울에 있는 창덕궁입니다. 경주에 있는 불국사입니다.", "참고 — 지역: 서울, 경주, 제주도 / 문화유산: 조선 왕릉, 창덕궁, 종묘, 수원 화성, 불국사, 성산 일출봉, 백록담"], "aEn": ["Changdeokgung Palace in Seoul, and Bulguksa Temple in Gyeongju.", "Reference — Regions: Seoul, Gyeongju, Jeju Island / Heritage: Royal Tombs of Joseon, Changdeokgung, Jongmyo, Suwon Hwaseong, Bulguksa, Seongsan Ilchulbong, Baengnokdam"], "vocab": "문화 유산 (cultural heritage), 여행 장소 (travel destination), 창덕궁 (Changdeokgung), 불국사 (Bulguksa)", "grammar": "V + -(으)ㄹ 수 있는 N (N where you can [V]), -(으)ㄹ까요? (polite wondering)"}, {"id": 17, "topic": "Culture & Heritage", "qKo": "한국의 문화유산은 어떤 것들이 있는지 소개해 보세요.", "qEn": "Please introduce some of Korea's cultural heritage sites.", "aKo": ["서울에 있는 창덕궁은 조선 시대 왕의 궁궐입니다.", "백록담(산 정상에 있는 호수) / 불국사(신라 시대의 사찰=절) / 종묘(왕의 제사 모신 곳)", "조선왕릉(조선 시대 왕의 무덤) / 성산일출봉(바다 위의 큰 화산섬) / 수원화성(조선 시대의 성곽)"], "aEn": ["Changdeokgung in Seoul is a royal palace from the Joseon Dynasty.", "Baengnokdam (crater lake at mountain summit) / Bulguksa (Silla Buddhist temple) / Jongmyo (royal ancestral shrine)", "Joseon Royal Tombs (kings' tombs) / Seongsan Ilchulbong (large volcanic island over the sea) / Suwon Hwaseong (Joseon fortress)"], "vocab": "궁궐 (palace), 호수 (lake), 사찰/절 (temple), 제사 (ancestral rites), 무덤 (tomb), 화산섬 (volcanic island), 성곽 (fortress)", "grammar": "-(으)ㄴ/는지 (indirect question), -아/어 보세요 (please try)"}, {"id": 18, "topic": "Culture & Heritage", "qKo": "한국 민요 중 가장 유명한 노래는 무엇인가요?", "qEn": "What is the most famous Korean folk song?", "aKo": ["아리랑입니다."], "aEn": ["It is Arirang."], "vocab": "민요 (folk song), 가장 (the most), 유명한 (famous)", "grammar": "N + 중(에) (among [N])"}, {"id": 19, "topic": "Global & Health", "qKo": "국제 사회는 어떤 모습이에요?", "qEn": "What does the international society look like?", "aKo": ["다문화 사회가 되어 갑니다.", "기타 표현: 국제 협력 단체가 늘어나다 / 국제 교류가 활발해지다 / 국제 분쟁을 해결하다"], "aEn": ["It is gradually becoming a multicultural society.", "Other points: International cooperation organizations are increasing / International exchanges are becoming active / Resolving international conflicts"], "vocab": "국제 사회 (international society), 다문화 사회 (multicultural society), 국제 협력 단체 (cooperation org), 교류 (exchange), 활발해지다 (become active), 분쟁 (conflict)", "grammar": "V + -아/어 가다 (gradually becoming / progressing toward)"}, {"id": 20, "topic": "Global & Health", "qKo": "국제화 시대에 우리가 할 수 있는 일은 어떤 것이 있어요?", "qEn": "What are some things we can do in the era of globalization?", "aKo": ["해외 지사에서 근무할 수 있습니다. 외국어 공부를 합니다.", "기타 표현: 해외 봉사 단체에 지원하다 / 세계 시민 의식을 가지다"], "aEn": ["We can work at an overseas branch office. We study foreign languages.", "Other points: Apply to overseas volunteer organizations / Have a sense of global citizenship"], "vocab": "국제화 시대 (era of globalization), 해외 지사 (overseas branch), 근무하다 (work), 해외 봉사 단체 (overseas volunteer group), 세계 시민 의식 (global citizenship)", "grammar": "V + -(으)ㄹ 수 있다 (can / be able to)"}, {"id": 21, "topic": "Global & Health", "qKo": "국제 사회에서 여러 국가들이 모여 힘을 모아서 만든 단체를 뭐라고 해요?", "qEn": "What do you call an organization created by multiple countries coming together and joining forces in the international community?", "aKo": ["국제기구입니다."], "aEn": ["It is an international organization (e.g., UN, WHO)."], "vocab": "국가 (nation/country), 모이다 (gather), 힘을 모으다 (join forces), 단체 (organization), 국제기구 (international organization)", "grammar": "N + -(이)라고 하다 (to be called [N])"}, {"id": 22, "topic": "Global & Health", "qKo": "잘못된 생활 습관 때문에 현대인들이 많이 걸리는 병에는 무엇이 있나요?", "qEn": "What diseases do modern people commonly get due to bad lifestyle habits?", "aKo": ["암, 고혈압, 당뇨병입니다."], "aEn": ["Cancer, high blood pressure (hypertension), and diabetes."], "vocab": "잘못된 생활 습관 (bad lifestyle habits), 현대인 (modern people), 병에 걸리다 (get a disease), 암 (cancer), 고혈압 (high blood pressure), 당뇨병 (diabetes)", "grammar": "N + 때문에 (because of [N])"}, {"id": 23, "topic": "Global & Health", "qKo": "잘못된 생활 습관 때문에 생기는 병을 예방하려면 어떻게 해야 하나요?", "qEn": "What should you do to prevent diseases caused by bad lifestyle habits?", "aKo": ["균형 잡힌 식사와 규칙적인 운동을 합니다.", "그림 키워드: 충분한 수면을 취하다 / 금연하다 / 소금 섭취를 줄이다"], "aEn": ["Eat a balanced diet and do regular exercise.", "Other habits: Get enough sleep / Quit smoking / Reduce salt intake"], "vocab": "예방하다 (prevent), 균형 잡힌 식사 (balanced diet), 규칙적인 운동 (regular exercise), 충분한 수면 (enough sleep), 금연하다 (quit smoking), 소금 섭취 (salt intake)", "grammar": "V + -(으)려면 (if you want/intend to [V]), -아/어야 하다 (must/should)"}, {"id": 24, "topic": "Global & Health", "qKo": "한국에서 높은 병원비 때문에 심한 경제적 부담을 갖게 되는 것을 방지하기 위하여 실시하는 제도는 무엇인가요?", "qEn": "What system is implemented in Korea to prevent people from suffering a heavy financial burden due to high hospital bills?", "aKo": ["국민 건강 보험 제도입니다."], "aEn": ["It is the National Health Insurance System."], "vocab": "병원비 (hospital bills), 심한 경제적 부담 (heavy financial burden), 방지하다 (prevent), 실시하다 (implement), 국민 건강 보험 제도 (National Health Insurance System)", "grammar": "V + -게 되다 (end up), V + -기 위하여 (in order to [V])"}, {"id": 25, "topic": "Smartphones & Safety", "qKo": "인터넷과 스마트폰의 편리한 점과 문제점은 무엇이라고 생각하나요?", "qEn": "What do you think are the convenient aspects and problems of the internet and smartphones?", "aKo": ["장점: 언제 어디서나 사람들과 소통할 수 있고, 필요한 정보를 쉽게 찾고, 여가 시간을 혼자 즐겁게 보낼 수 있습니다.", "단점: 스마트폰 중독에 빠질 수 있고, 개인정보가 유출될 수 있으며, 오래 사용하면 건강에 해롭습니다."], "aEn": ["Pros: You can communicate with people anytime/anywhere, easily find needed information, and enjoy leisure time alone.", "Cons: You can fall into smartphone addiction, personal information can be leaked, and long use is harmful to your health."], "vocab": "소통하다 (communicate), 여가 시간 (leisure time), 중독에 빠지다 (fall into addiction), 개인정보 유출 (data leak), 건강에 해롭다 (harmful to health)", "grammar": "언제 어디서나 (anytime anywhere), -(이)라고 생각하다 (think that), -(으)ㄹ 수 있다 (can/might)"}, {"id": 26, "topic": "Smartphones & Safety", "qKo": "스마트폰 중독을 예방하려면 어떻게 해야 하나요?", "qEn": "What should you do to prevent smartphone addiction?", "aKo": ["스마트폰 이용 시간을 정해서 그 시간에만 이용합니다.", "가족들과 함께 있을 때는 스마트폰을 사용하지 않고 가족들과 얼굴을 보며 대화를 합니다.", "식사하거나 화장실에 갈 때 스마트폰을 이용하지 않습니다."], "aEn": ["Set specific smartphone usage hours and use it only during those times.", "When with family, do not use your smartphone and instead talk face-to-face with your family.", "Do not use a smartphone while eating or going to the restroom."], "vocab": "이용 시간을 정하다 (set usage hours), 얼굴을 보다 (look face-to-face), 대화하다 (have a conversation)", "grammar": "V + -지 않고 (without doing... instead), V + -(으)며 (while doing), V + -거나 (or)"}, {"id": 27, "topic": "Smartphones & Safety", "qKo": "편리한 스마트폰 애플리케이션에는 뭐가 있나요?", "qEn": "What are some convenient smartphone applications?", "aKo": ["카카오톡, 유튜브, 넷플릭스가 있습니다."], "aEn": ["There are KakaoTalk, YouTube, and Netflix."], "vocab": "편리한 (convenient), 애플리케이션 (application / app)", "grammar": "N + -에는 뭐가 있나요? (What is there among [N]?)"}, {"id": 28, "topic": "Smartphones & Safety", "qKo": "한국에서는 어떤 사고가 많이 발생하나요? 사고를 예방하려면 어떻게 해야 하나요?", "qEn": "What kinds of accidents occur frequently in Korea? What should we do to prevent them?", "aKo": ["교통 사고입니다.", "교통법규를 잘 지킵니다. 과속을 하거나 추월 또는 끼어들기를 하지 않습니다. 운전 중에 휴대전화를 하지 않습니다."], "aEn": ["Traffic accidents.", "Obey traffic laws well. Do not speed, overtake recklessly, or cut in. Do not use a mobile phone while driving."], "vocab": "교통 사고 (traffic accident), 교통법규를 지키다 (obey traffic laws), 과속 (speeding), 추월 (overtaking), 끼어들기 (cutting in)", "grammar": "V + -거나 (or), N + 중에 (while/during), -지 않다 (do not)"}, {"id": 29, "topic": "Language & Proverbs", "qKo": "한국어로 말할 때 어떤 어려움이 있어요?", "qEn": "What difficulties do you have when speaking in Korean?", "aKo": ["높임말이 헷갈리고 발음이 부정확합니다.", "기타 표현: 맞춤법이 틀리다 / 띄어쓰기를 잘못하다 / 억양이 부자연스럽다 / 속담 활용이 어렵다 / 단어가 잘 안 떠오르다 / 모국어를 섞어 쓰다 / 사투리를 쓰다 / 동문서답하다 / 의도한 대로 말이 잘 안 나오다"], "aEn": ["Honorifics are confusing and my pronunciation is inaccurate.", "Other difficulties: Make spelling mistakes / Wrong spacing / Unnatural intonation / Hard to use proverbs / Words don't come to mind / Mix in native language / Use dialect / Give off-topic answers / Words don't come out as intended"], "vocab": "높임말 (honorifics), 헷갈리다 (confusing), 맞춤법 (spelling), 띄어쓰기 (spacing), 억양 (intonation), 떠오르다 (come to mind), 동문서답하다 (answer irrelevantly)", "grammar": "V + -(으)ㄹ 때 (when), V + -(으)ㄴ 대로 (just as [V])"}, {"id": 30, "topic": "Language & Proverbs", "qKo": "신조어의 긍정적인 면과 부정적인 면을 말해 보세요.", "qEn": "Please discuss the positive and negative aspects of newly coined words (slang/neologisms).", "aKo": ["장점(긍정적): 쉽게 공감할 수 있습니다. (재치가 있다 / 새로운 현상을 표현할 수 있다 / 젊은 세대와 소통이 잘된다)", "단점(부정적): 의미가 확실하지 않습니다. (언어가 파괴된다 / 혼란을 일으킨다 / 세대 간의 소통 단절을 유발한다)"], "aEn": ["Positive: People can easily relate/empathize. (Witty / Expresses new phenomena / Good communication with younger generations)", "Negative: The meaning is unclear. (Destroys language / Causes confusion / Triggers generational communication breakdown)"], "vocab": "신조어 (neologism), 긍정적/부정적 (positive/negative), 재치 (wit), 공감하다 (empathize), 파괴되다 (be destroyed), 혼란 (confusion), 소통 단절 (communication disconnect), 유발하다 (trigger)", "grammar": "V + -(으)ㄹ 수 있다 (can), N + 간의 (between [N])"}, {"id": 31, "topic": "Language & Proverbs", "qKo": "말과 관련된 속담에는 어떤 것이 있나요?", "qEn": "What are some proverbs related to speech/words?", "aKo": ["발 없는 말이 천리 간다", "호랑이도 제 말 하면 온다", "낮말은 새가 듣고 밤말은 쥐가 듣는다", "가는 말이 고와야 오는 말이 곱다"], "aEn": ["Words without feet travel 1,000 ri → Rumors spread fast.", "Even a tiger comes if you talk about it → Speak of the devil.", "Birds hear daytime words, mice hear nighttime words → Walls have ears.", "Only if outgoing words are nice will incoming words be nice → Speak kindly to be spoken to kindly."], "vocab": "속담 (proverb), 천리 (1,000 ri / long distance), 낮말/밤말 (daytime/nighttime words), 곱다 (kind/pretty)", "grammar": "A/V + -아/어야 (only if / only when)"}, {"id": 32, "topic": "Education & Elections", "qKo": "한국의 교육 과정과 교육 제도에 대해 말해 보세요.", "qEn": "Please explain Korea's curriculum and education system.", "aKo": ["초등학교 6년, 중학교 3년, 고등학교 3년, 대학교 4년입니다. 중학교까지 의무교육입니다.", "한국의 학제: 유치원 → 초등학교 6년 → 중학교 3년 → 고등학교 3년 → 전문대학 2년·3년 / 대학교 4년"], "aEn": ["6 years of elementary school, 3 years of middle school, 3 years of high school, and 4 years of university. Education is compulsory up to middle school.", "School System: Kindergarten → Elementary (6 yrs) → Middle (3 yrs) → High (3 yrs) → Junior College (2–3 yrs) / University (4 yrs)"], "vocab": "교육 과정 (curriculum), 교육 제도 (education system), 학제 (school system), 의무교육 (compulsory education), 전문대학 (junior college)", "grammar": "N + -까지 (up to [N]), -에 대해 (about)"}, {"id": 33, "topic": "Education & Elections", "qKo": "한국에서는 어떤 평생 교육 프로그램이 인기가 많나요?", "qEn": "What lifelong education programs are popular in Korea?", "aKo": ["보육, 외국어, 레크레이션, 사회복지, 피부미용입니다.", "관련 분야: 자기계발, 직무능력향상, 자격취득, 인문교양, 건강·취미, 자녀교육 (온라인 강의/학습)"], "aEn": ["Childcare, foreign languages, recreation, social welfare, and skincare/beauty.", "Related fields: Self-development, job skill improvement, obtaining certifications, humanities, health & hobbies, children's education (online lectures/learning)"], "vocab": "평생 교육 (lifelong education), 보육 (childcare), 사회복지 (social welfare), 피부미용 (skincare), 자기계발 (self-development), 자격취득 (getting certifications)", "grammar": "인기가 많다 (be popular)"}, {"id": 34, "topic": "Education & Elections", "qKo": "민주주의를 유지하고 발전시키는 가장 중요한 요소 중의 하나이며 자신의 의사를 대신할 사람을 뽑는 행위는 무엇인가요?", "qEn": "What is the act of choosing someone to represent one's own will, which is one of the most important elements for maintaining and developing democracy?", "aKo": ["선거입니다."], "aEn": ["It is an election."], "vocab": "민주주의 (democracy), 유지하다 (maintain), 발전시키다 (develop), 요소 (element), 의사 (will/opinion), 대신하다 (represent/replace), 뽑다 (choose/elect), 선거 (election)", "grammar": "N + 중의 하나 (one of [N]), -(이)며 (formal 'and')"}, {"id": 35, "topic": "Education & Elections", "qKo": "선거의 4대 원칙은 무엇인가요?", "qEn": "What are the 4 major principles of elections?", "aKo": ["보통 선거, 평등 선거, 비밀 선거, 직접 선거입니다."], "aEn": ["Universal suffrage, equal suffrage, secret ballot, and direct election."], "vocab": "4대 원칙 (4 major principles), 보통 (universal), 평등 (equal), 비밀 (secret), 직접 (direct)", "grammar": "N + 의 (of / possessive)"}, {"id": 36, "topic": "Education & Elections", "qKo": "선거 포스터에는 어떤 내용이 있나요?", "qEn": "What information is on an election poster?", "aKo": ["선거 날짜, 사전 투표일, 선거를 관리하는 기관(중앙선거관리위원회)입니다."], "aEn": ["The election date, early voting date, and the organization managing the election (National Election Commission)."], "vocab": "선거 포스터 (election poster), 선거 날짜 (election date), 사전 투표일 (early voting day), 관리하는 기관 (managing agency), 중앙선거관리위원회 (National Election Commission)", "grammar": "V + -는 N (present noun modifier: 관리하는 기관)"}, {"id": 37, "topic": "Education & Elections", "qKo": "한국에는 어떤 선거들이 있어요?", "qEn": "What kinds of elections are there in Korea?", "aKo": ["대선, 총선, 지방 선거입니다.", "대선: 대통령 / 총선: 국회 의원", "지방 선거: 교육감, 광역 단체장(시장·도지사), 기초 단체장(시장·구청장·군수), 광역·지역구·비례 대표 의원"], "aEn": ["Presidential election, general election, and local elections.", "Presidential election: President / General election: National Assembly members", "Local elections: Education Superintendent, metropolitan heads (mayor/governor), basic local heads (mayor/district head/county magistrate), and councilors (local & proportional)"], "vocab": "대선 (presidential election), 총선 (general election), 지방 선거 (local elections), 국회 의원 (lawmaker), 교육감 (superintendent), 비례 대표 (proportional rep)", "grammar": "N + -들 (plural marker)"}, {"id": 38, "topic": "Environment & Law", "qKo": "어떤 환경 문제들이 있어요?", "qEn": "What environmental problems are there?", "aKo": ["수질오염, 대기오염, 토양오염이 있습니다."], "aEn": ["There are water pollution, air pollution, and soil pollution."], "vocab": "환경 문제 (environmental problems), 수질오염 (water pollution), 대기오염 (air pollution), 토양오염 (soil pollution)", "grammar": "어떤 N들이 있어요? (What kinds of [N] are there?)"}, {"id": 39, "topic": "Environment & Law", "qKo": "일상생활에서 실천할 수 있는 환경 보호 방법은 어떤 것이 있어요?", "qEn": "What environmental protection methods can you practice in daily life?", "aKo": ["장바구니를 사용합니다. 물병을 사용합니다. 쓰레기를 분리해서 버립니다.", "참고: 분리 → 배출 → 수거 (재활용품, 음식물 쓰레기, 일반 쓰레기) / 친환경 가방 재활용"], "aEn": ["Use a reusable shopping bag. Use a reusable water bottle. Separate trash and dispose of it.", "Reference: Sorting → Disposal → Collection (recyclables, food waste, general waste) / Reusing eco-friendly bags"], "vocab": "일상생활 (daily life), 실천하다 (put into practice), 장바구니 (reusable bag), 분리해서 버리다 (sort and throw away), 재활용품 (recyclables), 친환경 (eco-friendly)", "grammar": "V + -(으)ㄹ 수 있는 (that can be [V]-ed), V + -아/어서 (sequence)"}, {"id": 40, "topic": "Environment & Law", "qKo": "나이가 들거나 더 이상 소득이 없을 때 생활할 수 있도록 하는 사회보장 제도는 무엇인가요?", "qEn": "What is the social security system that enables people to make a living when they get older or no longer have an income?", "aKo": ["국민연금입니다.", "참고: 나이가 들거나 소득이 없어지면 매달 연금을 받아 안정적인 노후 생활을 누릴 수 있어요."], "aEn": ["It is the National Pension.", "Note: When you get older or lose your income, you receive a monthly pension and can enjoy a stable life in old age."], "vocab": "나이가 들다 (get older), 소득 (income), 사회보장 제도 (social security system), 국민연금 (National Pension), 안정적인 노후 생활 (stable retirement life), 누리다 (enjoy)", "grammar": "V + -거나 (or), V + -도록 하다 (enable to), V + -아/어 (formal sequence: 받아)"}, {"id": 41, "topic": "Environment & Law", "qKo": "경범죄에는 어떤 것들이 있나요?", "qEn": "What are some examples of minor offenses (misdemeanors)?", "aKo": ["쓰레기 투기, 음주 소란, 인근 소란, 무단 침입입니다."], "aEn": ["Illegal dumping (littering), drunken disturbance, neighborhood disturbance (noise), and trespassing."], "vocab": "경범죄 (minor offense), 쓰레기 투기 (littering), 음주 소란 (drunken disturbance), 인근 소란 (neighborhood noise), 무단 침입 (trespassing)", "grammar": "N + -에는 어떤 것들이 있나요? (What examples are there of [N]?)"}, {"id": 42, "topic": "Environment & Law", "qKo": "법과 관련된 정보는 어디에서 찾을 수 있나요?", "qEn": "Where can you find information related to the law?", "aKo": ["찾기 쉬운 생활 법령 정보입니다."], "aEn": ["Easy-to-Find Practical Law Information (Korea Ministry of Government Legislation website)."], "vocab": "법 (law), 관련된 (related to), 생활 법령 정보 (practical legal information)", "grammar": "N + -와/과 관련된 (related to [N]), -(으)ㄹ 수 있다 (can)"}, {"id": 43, "topic": "Environment & Law", "qKo": "법과 질서를 지키지 않으면 어떤 문제가 생기나요?", "qEn": "What problems occur if you do not obey laws and order?", "aKo": ["다른 사람에게 피해를 줍니다.", "불이익(=처벌 / 범칙금)을 받게 됩니다."], "aEn": ["You cause harm or inconvenience to others.", "You end up facing disadvantages (= punishment / fines)."], "vocab": "법과 질서 (law and order), 지키다 (obey), 피해를 주다 (cause harm), 불이익 (disadvantage), 처벌 (punishment), 범칙금 (fine)", "grammar": "V + -지 않으면 (if you do not [V]), V + -게 되다 (end up [V]-ing)"}, {"id": 44, "topic": "Challenges & Citizenship", "qKo": "한국에 살면서 어떤 어려움이 있었나요?", "qEn": "What difficulties have you experienced while living in Korea?", "aKo": ["문화 차이와 의사 소통 문제가 있었어요.", "의사소통: 대화가 잘 통하지 않아서 답답했어요. / 한국어를 못 알아들어서 어려움이 있었어요.", "경제·갈등·문화: 무슨 일을 해야 할지 몰라 막막했어요. / 돈 단위가 익숙하지 않아 물건을 살 때마다 힘들었어요. / 외국인이라서 차별 대우를 당했어요. / 문화 충격을 경험했어요."], "aEn": ["There were cultural differences and communication problems.", "Communication: I felt frustrated because communication didn't go smoothly. / I couldn't understand Korean.", "Finance, Conflict & Culture: I felt lost not knowing what work to do. / Currency units were unfamiliar every time I shopped. / I suffered discrimination as a foreigner. / I experienced culture shock."], "vocab": "답답하다 (frustrated), 못 알아듣다 (not understand spoken words), 막막하다 (feel lost), 돈 단위 (currency unit), 갈등을 겪다 (face conflict), 차별 대우 (discrimination), 문화 충격 (culture shock)", "grammar": "-(으)ㄹ지 모르다 (not know what to), -(으)ㄹ 때마다 (whenever), N + -(이)라서 (because it is [N])"}, {"id": 45, "topic": "Challenges & Citizenship", "qKo": "어려움을 극복하기 위해 어떤 노력을 했나요?", "qEn": "What efforts did you make to overcome those difficulties?", "aKo": ["의사 소통 문제를 해결하기 위해 모르는 말은 그때그때 바로 물어봤어요.", "기타 노력: 내가 들은 게 맞는지 바로 확인하다 / 고민을 솔직하게 털어놓다 / 합리적으로 소비하다 / 상대방의 입장을 이해하려고 노력하다 / 적극적으로 소통하면서 해결 방안을 찾다"], "aEn": ["To solve communication problems, I asked right away on the spot whenever there was a word I didn't know.", "Other efforts: Immediately verify what I heard / Open up honestly about worries / Spend rationally / Try to understand the other person's perspective / Actively communicate to find solutions"], "vocab": "극복하다 (overcome), 그때그때 (on the spot each time), 털어놓다 (confide/open up), 합리적으로 소비하다 (spend rationally), 상대방의 입장 (other's perspective), 해결 방안 (solution)", "grammar": "-기 위해 (in order to), -(으)려고 노력하다 (make an effort to), -아/어 보다 (try doing)"}, {"id": 46, "topic": "Challenges & Citizenship", "qKo": "한국에 살면서 힘들었던 부분과 어려움을 극복하기 위해 어떤 노력을 했는지 말해 보세요.", "qEn": "Please talk about the hard parts of living in Korea and what efforts you made to overcome those difficulties.", "aKo": ["한국어를 못 알아들어서 의사소통에 어려움이 있었어요. 그래서 모르는 말은 그때그때 물어봤어요.", "추가 예시: 대화가 잘 통하지 않아서 답답했어요. → 내가 들은 게 맞는지 바로 확인했어요."], "aEn": ["I had difficulty communicating because I couldn't understand Korean. So I asked about words I didn't know right away each time.", "Extra example: I felt frustrated because communication didn't go smoothly. → I immediately confirmed whether what I heard was correct."], "vocab": "힘들었던 부분 (hard parts), 못 알아듣다 (not understand speech), 그때그때 물어보다 (ask right away each time)", "grammar": "-아/어서 (because), -기 위해 (in order to), -(으)ㄴ/는지 (indirect question)"}, {"id": 47, "topic": "Challenges & Citizenship", "qKo": "이민자들에게 필요한 한국어와 한국 문화에 대한 교육을 제공하는 프로그램은 무엇인가요?", "qEn": "What is the program that provides education on Korean language and culture needed by immigrants?", "aKo": ["사회통합프로그램입니다."], "aEn": ["It is the Korea Immigration & Integration Program (KIIP)."], "vocab": "이민자 (immigrant), 필요한 (needed), 교육 (education), 제공하다 (provide), 사회통합프로그램 (KIIP)", "grammar": "N + -에 대한 (about/regarding [N]), V + -는 (present modifier)"}, {"id": 48, "topic": "Challenges & Citizenship", "qKo": "한국 국적을 취득하려면 어떻게 해야 하나요?", "qEn": "What do you need to do to acquire Korean nationality (citizenship)?", "aKo": ["서류를 준비해서 주소지 출입국 외국인청을 방문하여 신청합니다."], "aEn": ["Prepare the required documents, visit the Immigration Office having jurisdiction over your residential address, and apply."], "vocab": "국적 (nationality), 취득하다 (acquire), 서류 (documents), 주소지 출입국 외국인청 (local Immigration Office), 방문하다 (visit), 신청하다 (apply)", "grammar": "V + -(으)려면 (if you want to), -아/어서 & -하여 (sequential actions)"}]}</script>
+  <script>
+  (function() {
+    const STORAGE_MASTERED = "maia_kiip_mastered_v1";
+    const STORAGE_THEME = "maia_kiip_dark_v1";
+    const DATASET_URL = "https://raw.githubusercontent.com/yjmechray/y2-study-hub/refs/heads/main/data/KIIP/KIIP_Oral_Flashcards.json";
+
+    let rawPayload = { topics: [], flashcards: [] };
+    try {
+      rawPayload = JSON.parse(document.getElementById("kiip-default-data").textContent);
+    } catch (_) {}
+
+    let flashcards = Array.isArray(rawPayload.flashcards) ? rawPayload.flashcards : [];
+    let topics = Array.isArray(rawPayload.topics) && rawPayload.topics.length
+      ? rawPayload.topics
+      : Array.from(new Set(flashcards.map((c) => c.topic)));
+
+    function loadSavedArray(key) {
+      try {
+        const v = JSON.parse(localStorage.getItem(key) || "[]");
+        return Array.isArray(v) ? v.filter((n) => typeof n === "number") : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    let mastered = loadSavedArray(STORAGE_MASTERED);
+    let dark = false;
+    try { dark = localStorage.getItem(STORAGE_THEME) === "1"; } catch (_) {}
+
+    let activeTopic = "all";
+    let activeStatus = "all"; // 'all' | 'review' | 'mastered'
+    let currentCardId = flashcards[0] ? flashcards[0].id : 1;
+    let qFlipped = false;
+    let aFlipped = false;
+    let notesOpen = false;
+    let sidebarOpen = false;
+    let shuffleOrder = [];
+
+    const appEl = document.getElementById("study-app");
+    const sidebarEl = document.getElementById("study-topics");
+    const scrimEl = document.getElementById("sidebar-scrim");
+    const sidebarToggleBtn = document.getElementById("sidebar-toggle-btn");
+    const topicAllBtn = document.getElementById("topic-all-btn");
+    const topicNavEl = document.getElementById("topic-nav");
+    const sidebarTotalCount = document.getElementById("sidebar-total-count");
+    const sidebarTopicCount = document.getElementById("sidebar-topic-count");
+    const themeBtn = document.getElementById("theme-toggle-btn");
+    const iconMoon = document.getElementById("icon-moon");
+    const iconSun = document.getElementById("icon-sun");
+
+    const progMasteredNum = document.getElementById("prog-mastered-num");
+    const progTotalNum = document.getElementById("prog-total-num");
+    const progBarFill = document.getElementById("prog-bar-fill");
+    const progLeftTxt = document.getElementById("prog-left-txt");
+    const progPctTxt = document.getElementById("prog-pct-txt");
+    const tabMasteredCnt = document.getElementById("tab-mastered-cnt");
+    const shuffleBtn = document.getElementById("shuffle-btn");
+    const shuffleLbl = document.getElementById("shuffle-lbl");
+
+    const activeTopicTxt = document.getElementById("active-topic-txt");
+    const questionSelect = document.getElementById("question-select");
+    const deckLenTxt = document.getElementById("deck-len-txt");
+    const deckStageWrap = document.getElementById("deck-stage-wrap");
+    const emptyStateEl = document.getElementById("empty-state");
+    const emptyTitleEl = document.getElementById("empty-title");
+    const emptySubEl = document.getElementById("empty-sub");
+
+    const cardQEl = document.getElementById("card-question");
+    const cardAEl = document.getElementById("card-answer");
+    const qTextBox = document.getElementById("q-text-box");
+    const aTextBox = document.getElementById("a-text-box");
+    const qLangLbl = document.getElementById("q-lang-lbl");
+    const aLangLbl = document.getElementById("a-lang-lbl");
+    const qFlipHint = document.getElementById("q-flip-hint");
+    const aFlipHint = document.getElementById("a-flip-hint");
+    const qWatermark = document.getElementById("q-watermark");
+    const aWatermark = document.getElementById("a-watermark");
+    const masterBtn = document.getElementById("master-btn");
+
+    const notesToggleBtn = document.getElementById("notes-toggle-btn");
+    const notesContent = document.getElementById("notes-content");
+    const notesChev = document.getElementById("notes-chev");
+    const notesVocab = document.getElementById("notes-vocab");
+    const notesGrammar = document.getElementById("notes-grammar");
+
+    const audioNotice = document.getElementById("audio-notice");
+    const audioNoticeTxt = document.getElementById("audio-notice-txt");
+
+    function showNotice(msg) {
+      audioNoticeTxt.textContent = msg;
+      audioNotice.classList.add("show");
+    }
+
+    function applyTheme() {
+      appEl.classList.toggle("dark", dark);
+      document.documentElement.classList.toggle("dark", dark);
+      iconMoon.style.display = dark ? "none" : "block";
+      iconSun.style.display = dark ? "block" : "none";
+      try { localStorage.setItem(STORAGE_THEME, dark ? "1" : "0"); } catch (_) {}
+    }
+
+    function setSidebar(open) {
+      sidebarOpen = Boolean(open);
+      sidebarEl.classList.toggle("is-open", sidebarOpen);
+      scrimEl.classList.toggle("is-open", sidebarOpen);
+      sidebarToggleBtn.setAttribute("aria-expanded", String(sidebarOpen));
+    }
+
+    function getFilteredDeck() {
+      const base = flashcards.filter((card) =>
+        (activeTopic === "all" || card.topic === activeTopic) &&
+        (activeStatus === "all" || (activeStatus === "mastered" ? mastered.includes(card.id) : !mastered.includes(card.id)))
+      );
+      if (!shuffleOrder.length) return base;
+      return base.slice().sort((a, b) => shuffleOrder.indexOf(a.id) - shuffleOrder.indexOf(b.id));
+    }
+
+    function resetFlips() {
+      qFlipped = false;
+      aFlipped = false;
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch (_) {}
+      }
+      document.getElementById("speak-q-btn").classList.remove("speaking");
+      document.getElementById("speak-a-btn").classList.remove("speaking");
+    }
+
+    function renderSidebar() {
+      sidebarTotalCount.textContent = String(flashcards.length);
+      sidebarTopicCount.textContent = String(topics.length);
+      topicAllBtn.classList.toggle("selected", activeTopic === "all");
+
+      topicNavEl.innerHTML = "";
+      topics.forEach((t, idx) => {
+        const count = flashcards.filter((c) => c.topic === t).length;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "topic-button" + (activeTopic === t ? " selected" : "");
+        const numSpan = document.createElement("span");
+        numSpan.className = "topic-number";
+        numSpan.textContent = String(idx + 1).padStart(2, "0");
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = t;
+        const cntSpan = document.createElement("span");
+        cntSpan.className = "topic-total";
+        cntSpan.textContent = String(count);
+        btn.append(numSpan, nameSpan, cntSpan);
+        btn.addEventListener("click", () => {
+          activeTopic = t;
+          resetFlips();
+          setSidebar(false);
+          const nextDeck = getFilteredDeck();
+          if (nextDeck[0]) currentCardId = nextDeck[0].id;
+          render();
+        });
+        topicNavEl.appendChild(btn);
+      });
+    }
+
+    function renderParagraphLines(container, lines, numbered) {
+      container.innerHTML = "";
+      (lines || []).forEach((line, idx) => {
+        const p = document.createElement("p");
+        if (numbered && lines.length > 1) {
+          const badge = document.createElement("span");
+          badge.className = "answer-number";
+          badge.textContent = String(idx + 1);
+          p.appendChild(badge);
+        }
+        const txt = document.createElement("span");
+        txt.textContent = line;
+        p.appendChild(txt);
+        container.appendChild(p);
+      });
+    }
+
+    function render() {
+      renderSidebar();
+
+      const total = flashcards.length || 48;
+      const mCount = mastered.filter((id) => flashcards.some((c) => c.id === id)).length;
+      const pct = total > 0 ? Math.round((mCount / total) * 100) : 0;
+
+      progMasteredNum.textContent = String(mCount);
+      progTotalNum.textContent = " / " + total;
+      progBarFill.style.width = pct + "%";
+      progLeftTxt.textContent = (total - mCount) + " cards left to explore";
+      progPctTxt.textContent = pct + "% complete";
+      tabMasteredCnt.textContent = String(mCount);
+
+      document.querySelectorAll(".status-tabs button").forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-status") === activeStatus);
+      });
+
+      const isShuffled = shuffleOrder.length > 0;
+      shuffleBtn.classList.toggle("active", isShuffled);
+      shuffleBtn.setAttribute("aria-pressed", String(isShuffled));
+      shuffleLbl.textContent = isShuffled ? "Shuffled" : "Shuffle";
+
+      const deck = getFilteredDeck();
+      deckLenTxt.textContent = "of " + deck.length;
+
+      questionSelect.innerHTML = "";
+      deck.forEach((c) => {
+        const opt = document.createElement("option");
+        opt.value = String(c.id);
+        opt.textContent = "Q" + c.id;
+        questionSelect.appendChild(opt);
+      });
+      questionSelect.disabled = deck.length === 0;
+
+      if (deck.length === 0) {
+        deckStageWrap.style.display = "none";
+        emptyStateEl.style.display = "block";
+        activeTopicTxt.textContent = activeTopic === "all" ? "All topics" : activeTopic;
+        if (activeStatus === "mastered") {
+          emptyTitleEl.textContent = "Your first win is waiting.";
+          emptySubEl.textContent = "Mark any flashcard as mastered and you will find it right here.";
+        } else {
+          emptyTitleEl.textContent = "You're all caught up!";
+          emptySubEl.textContent = "Every card in this topic is already marked mastered.";
+        }
+        return;
+      }
+
+      deckStageWrap.style.display = "block";
+      emptyStateEl.style.display = "none";
+
+      let idx = deck.findIndex((c) => c.id === currentCardId);
+      if (idx < 0) {
+        idx = 0;
+        currentCardId = deck[0].id;
+      }
+      const current = deck[idx];
+      questionSelect.value = String(current.id);
+      activeTopicTxt.textContent = activeTopic === "all" ? current.topic : activeTopic;
+
+      const wm = String(current.id).padStart(2, "0");
+      qWatermark.textContent = wm;
+      aWatermark.textContent = wm;
+
+      cardQEl.classList.toggle("translated", qFlipped);
+      qTextBox.setAttribute("lang", qFlipped ? "en" : "ko");
+      renderParagraphLines(qTextBox, [qFlipped ? current.qEn : current.qKo], false);
+      qLangLbl.textContent = qFlipped ? "ENGLISH TRANSLATION" : "한국어 · KOREAN";
+      qFlipHint.textContent = qFlipped ? "Flip to Korean" : "Tap to see English";
+
+      cardAEl.classList.toggle("translated", aFlipped);
+      aTextBox.setAttribute("lang", aFlipped ? "en" : "ko");
+      renderParagraphLines(aTextBox, aFlipped ? current.aEn : current.aKo, true);
+      aLangLbl.textContent = aFlipped ? "ENGLISH TRANSLATION" : "한국어 · KOREAN";
+      aFlipHint.textContent = aFlipped ? "Flip to Korean" : "Tap to see English";
+
+      const isCardMastered = mastered.includes(current.id);
+      masterBtn.classList.toggle("is-mastered", isCardMastered);
+      masterBtn.innerHTML = isCardMastered
+        ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg><span>Mastered — tap to move back to review</span>'
+        : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>I’ve got this! Mark as mastered</span>';
+
+      notesVocab.textContent = current.vocab || "—";
+      notesGrammar.textContent = current.grammar || "—";
+      notesContent.classList.toggle("hidden", !notesOpen);
+      notesToggleBtn.setAttribute("aria-expanded", String(notesOpen));
+      notesChev.classList.toggle("rotate-180", notesOpen);
+    }
+
+    function stepCard(dir) {
+      const deck = getFilteredDeck();
+      if (!deck.length) return;
+      const idx = Math.max(0, deck.findIndex((c) => c.id === currentCardId));
+      const nextIdx = (idx + dir + deck.length) % deck.length;
+      currentCardId = deck[nextIdx].id;
+      resetFlips();
+      render();
+    }
+
+    function flipBoth() {
+      const target = !(qFlipped && aFlipped);
+      qFlipped = target;
+      aFlipped = target;
+      render();
+    }
+
+    function speakKorean(text, btnEl) {
+      if (!("speechSynthesis" in window)) {
+        showNotice("Korean voice playback is not supported in this browser. Try opening in Google Chrome.");
+        return;
+      }
+      const wasSpeakingThis = btnEl.classList.contains("speaking");
+      window.speechSynthesis.cancel();
+      document.getElementById("speak-q-btn").classList.remove("speaking");
+      document.getElementById("speak-a-btn").classList.remove("speaking");
+      if (wasSpeakingThis) return;
+
+      const cleanText = String(text || "").replace(/→/g, ", ");
+      const utter = new SpeechSynthesisUtterance(cleanText);
+      utter.lang = "ko-KR";
+      utter.rate = 0.92;
+      btnEl.classList.add("speaking");
+      utter.onend = () => btnEl.classList.remove("speaking");
+      utter.onerror = () => {
+        btnEl.classList.remove("speaking");
+        showNotice("Korean audio voice is unavailable on this device. Check your device TTS Korean voice pack.");
+      };
+      window.speechSynthesis.speak(utter);
+    }
+
+    // Event bindings
+    sidebarToggleBtn.addEventListener("click", () => setSidebar(!sidebarOpen));
+    document.getElementById("active-topic-btn").addEventListener("click", () => setSidebar(true));
+    document.getElementById("sidebar-close-btn").addEventListener("click", () => setSidebar(false));
+    scrimEl.addEventListener("click", () => setSidebar(false));
+
+    topicAllBtn.addEventListener("click", () => {
+      activeTopic = "all";
+      resetFlips();
+      setSidebar(false);
+      const nextDeck = getFilteredDeck();
+      if (nextDeck[0]) currentCardId = nextDeck[0].id;
+      render();
+    });
+
+    themeBtn.addEventListener("click", () => {
+      dark = !dark;
+      applyTheme();
+    });
+
+    document.querySelectorAll(".status-tabs button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeStatus = btn.getAttribute("data-status") || "all";
+        resetFlips();
+        const nextDeck = getFilteredDeck();
+        if (nextDeck[0]) currentCardId = nextDeck[0].id;
+        render();
+      });
+    });
+
+    shuffleBtn.addEventListener("click", () => {
+      if (shuffleOrder.length) {
+        shuffleOrder = [];
+      } else {
+        const ids = flashcards.map((c) => c.id);
+        for (let i = ids.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = ids[i];
+          ids[i] = ids[j];
+          ids[j] = tmp;
+        }
+        shuffleOrder = ids;
+      }
+      resetFlips();
+      const nextDeck = getFilteredDeck();
+      if (nextDeck[0]) currentCardId = nextDeck[0].id;
+      render();
+    });
+
+    questionSelect.addEventListener("change", (e) => {
+      currentCardId = Number(e.target.value);
+      resetFlips();
+      render();
+    });
+
+    document.getElementById("flip-q-btn").addEventListener("click", () => {
+      qFlipped = !qFlipped;
+      render();
+    });
+    document.getElementById("flip-a-btn").addEventListener("click", () => {
+      aFlipped = !aFlipped;
+      render();
+    });
+    document.getElementById("speak-q-btn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      const cur = getFilteredDeck().find((c) => c.id === currentCardId);
+      if (cur) speakKorean(cur.qKo, e.currentTarget);
+    });
+    document.getElementById("speak-a-btn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      const cur = getFilteredDeck().find((c) => c.id === currentCardId);
+      if (cur) speakKorean((cur.aKo || []).join(" "), e.currentTarget);
+    });
+
+    document.getElementById("prev-btn").addEventListener("click", () => stepCard(-1));
+    document.getElementById("next-btn").addEventListener("click", () => stepCard(1));
+    document.getElementById("flip-both-btn").addEventListener("click", flipBoth);
+
+    masterBtn.addEventListener("click", () => {
+      if (mastered.includes(currentCardId)) {
+        mastered = mastered.filter((id) => id !== currentCardId);
+      } else {
+        mastered = mastered.concat(currentCardId);
+      }
+      try { localStorage.setItem(STORAGE_MASTERED, JSON.stringify(mastered)); } catch (_) {}
+      render();
+    });
+
+    notesToggleBtn.addEventListener("click", () => {
+      notesOpen = !notesOpen;
+      render();
+    });
+
+    document.getElementById("empty-reset-btn").addEventListener("click", () => {
+      activeStatus = "all";
+      resetFlips();
+      const nextDeck = getFilteredDeck();
+      if (nextDeck[0]) currentCardId = nextDeck[0].id;
+      render();
+    });
+
+    document.getElementById("audio-notice-close").addEventListener("click", () => {
+      audioNotice.classList.remove("show");
+    });
+
+    // Touch horizontal swipe on cards-stage
+    const stageEl = document.getElementById("cards-stage");
+    let touchX = 0;
+    let touchY = 0;
+    stageEl.addEventListener("touchstart", (e) => {
+      if (e.touches[0]) {
+        touchX = e.touches[0].clientX;
+        touchY = e.touches[0].clientY;
+      }
+    }, { passive: true });
+    stageEl.addEventListener("touchend", (e) => {
+      if (e.changedTouches[0]) {
+        const dx = e.changedTouches[0].clientX - touchX;
+        const dy = e.changedTouches[0].clientY - touchY;
+        if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+          stepCard(dx < 0 ? 1 : -1);
+        }
+      }
+    }, { passive: true });
+
+    // Keyboard navigation
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && sidebarOpen) {
+        setSidebar(false);
+        return;
+      }
+      const tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : "";
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || tag === "BUTTON") return;
+      if (e.key === "ArrowRight") { e.preventDefault(); stepCard(1); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); stepCard(-1); }
+      else if (e.key === "q" || e.key === "Q" || e.key === "1") { qFlipped = !qFlipped; render(); }
+      else if (e.key === "a" || e.key === "A" || e.key === "2") { aFlipped = !aFlipped; render(); }
+      else if (e.code === "Space") { e.preventDefault(); flipBoth(); }
+    });
+
+    // Initial render from embedded data (0ms offline-safe)
+    applyTheme();
+    render();
+
+    // Background dataset sync (resolved via Hub IndexedDB / SW local ../data/KIIP/KIIP_Oral_Flashcards.json)
+    fetch(DATASET_URL + "?t=" + Date.now())
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d && Array.isArray(d.flashcards) && d.flashcards.length) {
+          flashcards = d.flashcards;
+          topics = Array.isArray(d.topics) && d.topics.length
+            ? d.topics
+            : Array.from(new Set(flashcards.map((c) => c.topic)));
+          render();
+        }
+      })
+      .catch(() => {});
+  })();
+  </script>
+</body>
+</html>
