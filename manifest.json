@@ -31,6 +31,18 @@
   ],
   "shortcuts": [
     {
+      "name": "KIIP Oral Practice (사회통합프로그램)",
+      "short_name": "KIIP Oral",
+      "url": "./index.html#kiip-oral-main",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
       "name": "Sequence Control",
       "short_name": "Sequence Ctr",
       "url": "./index.html#sequence-control-main",
@@ -58,18 +70,6 @@
       "name": "Basic Mechanics",
       "short_name": "Basic Mech.",
       "url": "./index.html#basic-mechanics-main",
-      "icons": [
-        {
-          "src": "./icons/icon-192.png",
-          "sizes": "192x192",
-          "type": "image/png"
-        }
-      ]
-    },
-    {
-      "name": "AutoCAD Y1",
-      "short_name": "AutoCAD Y1",
-      "url": "./index.html#autocad-y1-main",
       "icons": [
         {
           "src": "./icons/icon-192.png",
